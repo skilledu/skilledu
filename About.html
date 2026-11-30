@@ -1052,12 +1052,26 @@
     }
 
     .pg-tw .max-w-2xl h1 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      color: #0f172a;
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 36px;
+      font-weight: 700 !important;
+      line-height: 1.33;
+      letter-spacing: -0.75px;
+      color: var(--tg-heading-color, #161439);
+      text-transform: capitalize;
       margin: 0 0 14px !important
+    }
+
+    @media (max-width: 767.98px) {
+      .pg-tw .max-w-2xl h1 {
+        font-size: 29px;
+      }
+    }
+
+    @media only screen and (min-width: 576px) and (max-width: 767px) {
+      .pg-tw .max-w-2xl h1 {
+        font-size: 36px;
+      }
     }
 
     .pg-tw .max-w-2xl p {
@@ -2202,8 +2216,8 @@
 
       .pg-head h2,
       .pg-tw .max-w-2xl h1 {
-        font-size: clamp(24px, 7vw, 29px) !important;
-        line-height: 1.3;
+        font-size: 29px !important;
+        line-height: 1.33;
       }
 
       .pg-head p,
@@ -2214,7 +2228,7 @@
 
       .mv-title,
       .t {
-        font-size: 24px;
+        font-size: 29px;
       }
 
       .mv-card {
@@ -2501,24 +2515,41 @@
     .pg-tw .max-w-2xl>div.inline-flex,
     .leadership-showcase .lead-section-kicker {
       display: inline-block;
-      margin: 0 0 12px !important;
-      padding: 7px 17px;
+      margin: 0 0 14px !important;
+      padding: 3px 16px !important;
       border: 0 !important;
-      border-radius: 30px;
-      background: #dcecfb;
-      color: #0b5ed7 !important;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      line-height: 1.4;
-      text-transform: uppercase
+      border-radius: 30px !important;
+      background: var(--tg-common-color-gray-2, #EFEEFE) !important;
+      color: var(--tg-theme-primary, #0b66c3) !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      letter-spacing: normal !important;
+      line-height: 1.62 !important;
+      text-transform: capitalize !important;
     }
 
     .about-extra-heading h2 {
-      color: #16113f;
-      font: 700 32px/1.3 Poppins, sans-serif;
+      color: var(--tg-heading-color, #161439);
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 36px;
+      font-weight: 700 !important;
+      line-height: 1.33;
+      letter-spacing: -0.75px;
+      text-transform: capitalize;
       margin: 0 0 12px
+    }
+
+    @media (max-width: 767.98px) {
+      .about-extra-heading h2 {
+        font-size: 29px;
+      }
+    }
+
+    @media only screen and (min-width: 576px) and (max-width: 767px) {
+      .about-extra-heading h2 {
+        font-size: 36px;
+      }
     }
 
     .about-extra-heading p {
@@ -2564,8 +2595,25 @@
 
     .about-story__heading h2 {
       margin: 0;
-      color: #16113f;
-      font: 700 32px/1.3 Poppins, sans-serif
+      color: var(--tg-heading-color, #161439);
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 36px;
+      font-weight: 700 !important;
+      line-height: 1.33;
+      letter-spacing: -0.75px;
+      text-transform: capitalize;
+    }
+
+    @media (max-width: 767.98px) {
+      .about-story__heading h2 {
+        font-size: 29px;
+      }
+    }
+
+    @media only screen and (min-width: 576px) and (max-width: 767px) {
+      .about-story__heading h2 {
+        font-size: 36px;
+      }
     }
 
     .about-story__description {
@@ -2814,7 +2862,7 @@
       }
 
       .about-extra-heading h2 {
-        font-size: 26px
+        font-size: 29px
       }
 
       .about-story__heading {
@@ -2822,7 +2870,7 @@
       }
 
       .about-story__heading h2 {
-        font-size: 26px
+        font-size: 29px
       }
 
       .about-story__layout {
@@ -3005,13 +3053,13 @@
     /* About-page leadership headings */
     .leadership-showcase .lead-eyebrow.lead-section-title {
       margin: 0 0 10px;
-      color: #161439;
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(30px, 3.2vw, 38px);
-      font-weight: 700;
-      letter-spacing: -.04em;
-      line-height: 1.2;
-      text-transform: none
+      color: var(--tg-heading-color, #161439);
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 36px;
+      font-weight: 700 !important;
+      letter-spacing: -0.75px;
+      line-height: 1.33;
+      text-transform: capitalize
     }
 
     .leadership-showcase .lead-section-description {
@@ -3026,11 +3074,17 @@
 
     @media(max-width:767.98px) {
       .leadership-showcase .lead-eyebrow.lead-section-title {
-        font-size: clamp(28px, 6vw, 34px)
+        font-size: 29px
       }
 
       .leadership-showcase .lead-section-description {
         font-size: 15px
+      }
+    }
+
+    @media only screen and (min-width: 576px) and (max-width: 767px) {
+      .leadership-showcase .lead-eyebrow.lead-section-title {
+        font-size: 36px
       }
     }
 
@@ -3128,8 +3182,8 @@
 
     /* Mission & Vision cards share the careers banner's light Skilled.U palette. */
     .about-area .section__title .sub-title {
-      text-transform: uppercase;
-      letter-spacing: .08em
+      text-transform: capitalize;
+      letter-spacing: normal
     }
 
     .mv .mv-title {
