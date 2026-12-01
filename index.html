@@ -653,7 +653,7 @@
         width: 100% !important;
       }
 
-      #our_courses .courses__grid-wrap > [class*="col-"] {
+      #our_courses .courses__grid-wrap>[class*="col-"] {
         display: flex !important;
         align-items: stretch !important;
         width: 100% !important;
@@ -1158,15 +1158,6 @@
       }
 
       @media (max-width: 767.98px) {
-        #our_courses #all-tab-pane>.courses__nav {
-          position: static !important;
-          top: auto !important;
-          right: auto !important;
-          left: auto !important;
-          transform: none !important;
-          justify-content: center !important;
-          gap: 16px;
-          margin-top: 20px !important;
         /* Keep the desktop side-mounted arrangement on mobile. Reserve equal
            gutters for the arrows so no card image, text or button is covered. */
         #our_courses #all-tab-pane,
@@ -1213,6 +1204,7 @@
       }
 
       @media (max-width: 375px) {
+
         #our_courses #all-tab-pane,
         #our_courses .tab-pane:has(> .courses__nav) {
           padding-right: 46px !important;
@@ -1395,11 +1387,32 @@
 
 
       /* =========================================================
-       BUTTON HOVER UNIFICATION (Matching "See What Will Be The Next Topic")
-       Excludes header buttons. Preserves all layouts & alignments.
+       BUTTON HOVER UNIFICATION & STANDARDIZATION
+       White Arrow Color, Exact Spacing, Consistent Layout
        ========================================================= */
 
-      /* 1. Base transition smoothness for buttons & their arrows/icons */
+      /* Main hero section 'Learning' text highlight matching button color */
+      .highlight-learning {
+        color: #0b66c3 !important;
+      }
+
+      /* 1. Base display & spacing for all buttons & their arrows */
+      main .btn.arrow-btn,
+      main .arrow-btn,
+      .courses__explore-wrap .btn,
+      .hero-cta-wrap .btn,
+      .banner__btn-wrap .btn,
+      .tg-button-wrap .btn.arrow-btn,
+      .webinar-cta .btn.arrow-btn,
+      .blog__post-bottom .btn.arrow-btn,
+      .find-courses .btn.arrow-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 12px !important;
+      }
+
+      /* 1.1 Base transition smoothness for buttons & their arrows/icons */
       .hero-btn-pill,
       .mern-cta-btn,
       .docker__btn,
@@ -1408,16 +1421,58 @@
         transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
       }
 
-      .hero-btn-pill .hero-arrow-icon,
-      .hero-btn-pill svg,
-      .mern-cta-btn .mern-cta-arrow,
-      .docker__btn svg,
-      .docker__btn i,
-      main .arrow-btn img,
-      main .arrow-btn svg,
-      main .btn img,
-      main .btn svg {
-        transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease, filter 0.3s ease !important;
+      /* 1.2 Default Arrow & Icon styles: PURE WHITE ARROW & PROPER SPACING */
+      main .arrow-btn:not(.header-btn *):not(.login-btn *) img,
+      main .btn:not(.header-btn *):not(.login-btn *) img.injectable,
+      .courses__explore-wrap .btn img,
+      .hero-cta-wrap .btn img,
+      .banner__btn-wrap .btn img,
+      .tg-button-wrap .btn img,
+      .webinar-cta .btn img,
+      .blog__post-bottom .btn img,
+      .find-courses .btn img {
+        width: 16px !important;
+        height: auto !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        filter: brightness(0) invert(1) !important; /* Forces 100% Crisp White Arrow */
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+        transition: transform 0.3s ease, filter 0.3s ease !important;
+      }
+
+      main .arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+      main .btn:not(.header-btn *):not(.login-btn *) svg.injectable,
+      .courses__explore-wrap .btn svg,
+      .hero-cta-wrap .btn svg,
+      .banner__btn-wrap .btn svg,
+      .tg-button-wrap .btn svg,
+      .webinar-cta .btn svg,
+      .blog__post-bottom .btn svg,
+      .find-courses .btn svg {
+        width: 16px !important;
+        height: 14px !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        color: #ffffff !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+        transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease !important;
+      }
+
+      main .arrow-btn:not(.header-btn *):not(.login-btn *) svg path,
+      main .btn:not(.header-btn *):not(.login-btn *) svg path {
+        stroke: #ffffff !important;
+      }
+
+      main .arrow-btn:not(.header-btn *):not(.login-btn *) i,
+      main .btn:not(.header-btn *):not(.login-btn *) i {
+        color: #ffffff !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+        transition: transform 0.3s ease, color 0.3s ease !important;
       }
 
       /* 2. Unified Hover & Focus States (Excluding Header Buttons) */
@@ -1486,11 +1541,18 @@
       main .btn:not(.header-btn *):not(.login-btn *):hover svg,
       main .btn:not(.header-btn *):not(.login-btn *):focus-visible svg {
         color: var(--tg-heading-color, #161439) !important;
+        transform: translateX(4px) !important;
       }
 
       main .arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
       main .btn:not(.header-btn *):not(.login-btn *):hover svg path {
         stroke: var(--tg-heading-color, #161439) !important;
+      }
+
+      main .arrow-btn:not(.header-btn *):not(.login-btn *):hover i,
+      main .btn:not(.header-btn *):not(.login-btn *):hover i {
+        color: var(--tg-heading-color, #161439) !important;
+        transform: translateX(4px) !important;
       }
 
       /* 4. Navbar Action Buttons (Call Us & WhatsApp Us) â€” Matching Existing Homepage Buttons */
@@ -1901,9 +1963,10 @@
         padding-left: var(--space-6) !important;
       }
     }
-    .mb-30px{
-  margin-bottom: 30px;
-}
+
+    .mb-30px {
+      margin-bottom: 30px;
+    }
 
     /* 4. Breakpoint: Tablets Landscape & Small Laptops (min-width: 992px) */
     @media (min-width: 992px) {
@@ -2021,52 +2084,9 @@
       z-index: 6;
     }
 
-    #our_courses .explore-all-courses-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background-color: #0B66C3;
-      color: #ffffff;
-      border: 1px solid #0B66C3;
-      border-radius: 30px;
-      padding: 14px 32px;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1;
-      text-decoration: none;
-      box-shadow: 3px 3px 0 #000000;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-
-    #our_courses .explore-all-courses-btn:hover {
-      background-color: #FFC224;
-      color: #090454;
-      border-color: #000000;
-      box-shadow: 1px 1px 0 #000000;
-      transform: translate(2px, 2px);
-    }
-
-    #our_courses .explore-all-courses-btn i {
-      font-size: 14px;
-      transition: transform 0.3s ease, color 0.3s ease;
-      color: #ffffff;
-    }
-
-    #our_courses .explore-all-courses-btn:hover i {
-      color: #090454;
-      transform: translateX(3px);
-    }
-
     @media (max-width: 575.98px) {
       #our_courses .courses__explore-wrap {
         margin-top: 35px;
-      }
-
-      #our_courses .explore-all-courses-btn {
-        padding: 12px 26px;
-        font-size: 14px;
       }
     }
   </style>
@@ -2318,8 +2338,10 @@
 
 
                 <a href="#our_courses">
-                  <span class="btn arrow-btn">See Our Courses</span>
-
+                  <span class="btn arrow-btn">
+                    See Our Courses
+                    <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+                  </span>
                 </a>
               </div>
 
@@ -4168,9 +4190,9 @@
 
         <!-- Explore All Courses Button -->
         <div class="courses__explore-wrap">
-          <a href="all-courses.html" class="explore-all-courses-btn">
-            <span>Explore All Courses</span>
-            <i class="flaticon-arrow-right"></i>
+          <a href="all-courses.html" class="btn arrow-btn">
+            Explore All Courses
+            <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
           </a>
         </div>
 
@@ -4360,6 +4382,7 @@
               <div class="hero-cta-wrap">
                 <a href="Mern-stack-development.html" class="btn arrow-btn">
                   Explore Course
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                 </a>
               </div>
 
@@ -4521,12 +4544,12 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               </ul>
 
 
-              <a href="#our_courses" class="btn arrow-btn btn-four" style="    padding: 10px;
-    margin: 20px;
-    margin-left: 0px;">
-                Join Us
-
-              </a>
+              <div class="hero-cta-wrap" style="margin-top: 35px;">
+                <a href="#our_courses" class="btn arrow-btn btn-four">
+                  Join Us
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+                </a>
+              </div>
 
             </div>
           </div>
@@ -4966,9 +4989,10 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-12">
             <div class="section__title text-center mb-50">
               <div class="banner__btn-wrap">
-                <a href="https://www.google.com/maps/place/Skilled.u/@23.1770363,75.7888259,17z/data=!4m8!3m7!1s0xde22d6ed4c1dceb:0x386b788349ba3f7b!8m2!3d23.1770363!4d75.7888259!9m1!1b1!16s%2Fg%2F11w46nk977?authuser=0&entry=ttu&g_ep=EgoyMDI0MTIwOC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank" class="btn arrow-btn">Rate Us </a>
-                <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable" />-->
+                <a href="testimonial.html" class="btn arrow-btn">
+                  View Testimonials
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+                </a>
               </div>
             </div>
           </div>
@@ -5019,10 +5043,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
               <div class="tg-button-wrap">
                 <a href="https://skilledu.in/reviews/" target="_blank" rel="noopener noreferrer" class="btn arrow-btn">
-
                   Google Review
-
-
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                 </a>
               </div>
 
@@ -5154,7 +5176,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="tg-button-wrap">
                   <a href="https://docker.skilledu.in/" target="_blank" class="btn arrow-btn">
                     Master Docker
-                    <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
+                    <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                   </a>
                 </div>
                 <div class="blog__post-meta">
@@ -5225,7 +5247,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="tg-button-wrap">
                   <a href="https://github.com/skilledu/" target="_blank" class="btn arrow-btn">
                     SkilledU AI SDK
-                    <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
+                    <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                   </a>
                 </div>
                 <div class="blog__post-meta">
@@ -5295,7 +5317,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="tg-button-wrap">
                   <a href="https://skilledu.in/git/" target="_blank" class="btn arrow-btn">
                     GitMaster
-                    <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
+                    <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                   </a>
                 </div>
                 <div class="blog__post-meta">
@@ -5342,7 +5364,10 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 </div>
               </div>
               <div class="tg-button-wrap">
-                <a href="ssl.html" class="btn arrow-btn" target="_blank"> Explore Our SSL Journey </a>
+                <a href="ssl.html" class="btn arrow-btn" target="_blank">
+                  Explore Our SSL Journey
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+                </a>
               </div>
             </div>
           </div>
@@ -5440,7 +5465,10 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         </div>
 
         <div class="webinar-cta">
-          <a href="sss.html" class="btn arrow-btn">Join Our Next Webinar</a>
+          <a href="sss.html" class="btn arrow-btn">
+            Join Our Next Webinar
+            <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+          </a>
         </div>
 
       </div>
@@ -5471,6 +5499,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <div class="tg-button-wrap">
                 <a href="sms.html" class="btn arrow-btn" target="_blank">
                   Explore Our SMS Journey
+                  <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
                 </a>
               </div>
 
@@ -5594,7 +5623,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
     </section>
     <!-- end gallery  -->
     <!-- Event -->
-    <div class="section pt-90 pb-90" style="padding-bottom: 70px;">
+    <div class="section pt-90 pb-90" style=" padding-bottom : 0px; " >
 
       <div class="section__title pb-30" style="    margin-top: -60px;">
         <span class="sub-title">Glimpse Of</span>
@@ -5648,7 +5677,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         </div>
       </div>
     </div>
-         <!-- ==================== BLOG SECTION START ==================== -->
+    <!-- ==================== BLOG SECTION START ==================== -->
     <section class="blog__post-area home-blog-area" id="home-blog">
       <div class="container">
         <div class="row justify-content-center">
@@ -5662,88 +5691,108 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         </div>
         <div class="row gutter-20" id="home-blog-grid">
           <!-- Blog Card: why-some-applications-use-java-others-cpp -->
-          <div class="col-12 col-sm-6 mb-30px col-md-6 col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up" data-aos-delay="200">
-            <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='blog/why-some-applications-use-java-others-cpp';">
+          <div class="col-12 col-sm-6 mb-30px col-md-6 col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up"
+            data-aos-delay="200">
+            <article class="blog__post-item shine__animate-item"
+              onclick="if(!event.target.closest('a')) window.location.href='blog/why-some-applications-use-java-others-cpp';">
               <div class="blog__post-thumb">
                 <a href="blog/why-some-applications-use-java-others-cpp" class="shine__animate-link">
-                  <img src="assets/img/blog/why-some-applications-use-java-others-cpp.png" alt="Why Do Some Applications Need Java While Others Use C++?" />
+                  <img src="assets/img/blog/why-some-applications-use-java-others-cpp.png"
+                    alt="Why Do Some Applications Need Java While Others Use C++?" />
                 </a>
               </div>
               <div class="blog__post-content">
                 <div class="blog__post-meta">
                   <ul class="list-wrap">
                     <li><i class="flaticon-calendar"></i> 16 Nov, 2026</li>
-                    <li><i class="flaticon-user-1"></i> by <a href="blog/why-some-applications-use-java-others-cpp">Skilled.u</a></li>
+                    <li><i class="flaticon-user-1"></i> by <a
+                        href="blog/why-some-applications-use-java-others-cpp">Skilled.u</a></li>
                   </ul>
                 </div>
                 <h3 class="title">
-                  <a href="blog/why-some-applications-use-java-others-cpp">Why Do Some Applications Need Java While Others Use C++?</a>
+                  <a href="blog/why-some-applications-use-java-others-cpp">Why Do Some Applications Need Java While
+                    Others Use C++?</a>
                 </h3>
               </div>
             </article>
           </div>
 
           <!-- Blog Card: frontend-vs-backend-vs-full-stack -->
-          <div class="col-12 col-sm-6 mb-30px col-md-6 col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up" data-aos-delay="300">
-            <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='blog/frontend-vs-backend-vs-full-stack';">
+          <div class="col-12 col-sm-6 mb-30px col-md-6 col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up"
+            data-aos-delay="300">
+            <article class="blog__post-item shine__animate-item"
+              onclick="if(!event.target.closest('a')) window.location.href='blog/frontend-vs-backend-vs-full-stack';">
               <div class="blog__post-thumb">
                 <a href="blog/frontend-vs-backend-vs-full-stack" class="shine__animate-link">
-                  <img src="assets/img/blog/frontend-vs-backend-vs-full-stack.png" alt="Frontend vs Backend vs Full Stack: Which Web Development Path Should You Choose?" />
+                  <img src="assets/img/blog/frontend-vs-backend-vs-full-stack.png"
+                    alt="Frontend vs Backend vs Full Stack: Which Web Development Path Should You Choose?" />
                 </a>
               </div>
               <div class="blog__post-content">
                 <div class="blog__post-meta">
                   <ul class="list-wrap">
                     <li><i class="flaticon-calendar"></i> 16 Nov, 2026</li>
-                    <li><i class="flaticon-user-1"></i> by <a href="blog/frontend-vs-backend-vs-full-stack">Skilled.u</a></li>
+                    <li><i class="flaticon-user-1"></i> by <a
+                        href="blog/frontend-vs-backend-vs-full-stack">Skilled.u</a></li>
                   </ul>
                 </div>
                 <h3 class="title">
-                  <a href="blog/frontend-vs-backend-vs-full-stack">Frontend vs Backend vs Full Stack: Which Web Development Path Should You Choose?</a>
+                  <a href="blog/frontend-vs-backend-vs-full-stack">Frontend vs Backend vs Full Stack: Which Web
+                    Development Path Should You Choose?</a>
                 </h3>
               </div>
             </article>
           </div>
 
           <!-- Blog Card: how-apis-help-applications-communicate -->
-          <div class="col-12 col-sm-6 col-md-6 mb-30px col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up" data-aos-delay="400">
-            <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='blog/how-apis-help-applications-communicate';">
+          <div class="col-12 col-sm-6 col-md-6 mb-30px col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up"
+            data-aos-delay="400">
+            <article class="blog__post-item shine__animate-item"
+              onclick="if(!event.target.closest('a')) window.location.href='blog/how-apis-help-applications-communicate';">
               <div class="blog__post-thumb">
                 <a href="blog/how-apis-help-applications-communicate" class="shine__animate-link">
-                  <img src="assets/img/blog/how-apis-help-applications-communicate.png" alt="How Does an API Help Different Applications Communicate?" />
+                  <img src="assets/img/blog/how-apis-help-applications-communicate.png"
+                    alt="How Does an API Help Different Applications Communicate?" />
                 </a>
               </div>
               <div class="blog__post-content">
                 <div class="blog__post-meta">
                   <ul class="list-wrap">
                     <li><i class="flaticon-calendar"></i> 16 Nov, 2026</li>
-                    <li><i class="flaticon-user-1"></i> by <a href="blog/how-apis-help-applications-communicate">Skilled.u</a></li>
+                    <li><i class="flaticon-user-1"></i> by <a
+                        href="blog/how-apis-help-applications-communicate">Skilled.u</a></li>
                   </ul>
                 </div>
                 <h3 class="title">
-                  <a href="blog/how-apis-help-applications-communicate">How Does an API Help Different Applications Communicate?</a>
+                  <a href="blog/how-apis-help-applications-communicate">How Does an API Help Different Applications
+                    Communicate?</a>
                 </h3>
               </div>
             </article>
           </div>
 
           <!-- Blog Card: why-javascript-powers-interactive-websites -->
-          <div class="col-12 col-sm-6 col-md-6 mb-30px col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up" data-aos-delay="500">
-            <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='blog/why-javascript-powers-interactive-websites';">
+          <div class="col-12 col-sm-6 col-md-6 mb-30px col-lg-4 col-xl-3 col-xxl-3" data-aos="fade-up"
+            data-aos-delay="500">
+            <article class="blog__post-item shine__animate-item"
+              onclick="if(!event.target.closest('a')) window.location.href='blog/why-javascript-powers-interactive-websites';">
               <div class="blog__post-thumb">
                 <a href="blog/why-javascript-powers-interactive-websites" class="shine__animate-link">
-                  <img src="assets/img/blog/why-javascript-powers-interactive-websites.png" alt="Why Is JavaScript Behind Almost Every Interactive Website?" />
+                  <img src="assets/img/blog/why-javascript-powers-interactive-websites.png"
+                    alt="Why Is JavaScript Behind Almost Every Interactive Website?" />
                 </a>
               </div>
               <div class="blog__post-content">
                 <div class="blog__post-meta">
                   <ul class="list-wrap">
                     <li><i class="flaticon-calendar"></i> 16 Nov, 2026</li>
-                    <li><i class="flaticon-user-1"></i> by <a href="blog/why-javascript-powers-interactive-websites">Skilled.u</a></li>
+                    <li><i class="flaticon-user-1"></i> by <a
+                        href="blog/why-javascript-powers-interactive-websites">Skilled.u</a></li>
                   </ul>
                 </div>
                 <h3 class="title">
-                  <a href="blog/why-javascript-powers-interactive-websites">Why Is JavaScript Behind Almost Every Interactive Website?</a>
+                  <a href="blog/why-javascript-powers-interactive-websites">Why Is JavaScript Behind Almost Every
+                    Interactive Website?</a>
                 </h3>
               </div>
             </article>
@@ -5752,19 +5801,20 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         <div class="row">
           <div class="col-12 text-center" ">
             <div class="blog__post-bottom text-center mt-40 " style="margin-bottom: 60px" >
-              <a href="blog.html" class="btn btn-two  arrow-btn">
-                View All Blogs <i class="fas fa-arrow-right ms-2"></i>
+              <a href="blog.html" class="btn btn-two arrow-btn">
+                View All Blogs
+                <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
               </a>
             </div>
-          </div>
         </div>
+      </div>
       </div>
     </section>
 
     <script>
       // Centralized Blog Registry for Skilled.u Homepage
       // When adding new blogs, prepend them to this array (up to 4 will automatically display)
-      (function() {
+      (function () {
         const publishedBlogs = [
           {
             title: "Why Do Some Applications Need Java While Others Use C++?",
@@ -5876,7 +5926,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         if (!grid) return;
 
         // Card-level click handler to make anywhere on the card redirect to its page
-        document.addEventListener("click", function(e) {
+        document.addEventListener("click", function (e) {
           const card = e.target.closest(".home-blog-area .blog__post-item");
           if (card && !e.target.closest("a")) {
             const mainLink = card.querySelector(".title a") || card.querySelector("a.shine__animate-link");
@@ -5894,8 +5944,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
             const col = document.createElement("div");
             col.className = latestBlogs.length === 2
               ? "col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6"
-              : (latestBlogs.length === 3 
-                ? "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4" 
+              : (latestBlogs.length === 3
+                ? "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4"
                 : (latestBlogs.length === 1 ? "col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6" : "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-3"));
             col.setAttribute("data-aos", "fade-up");
             col.setAttribute("data-aos-delay", (200 + index * 100).toString());
@@ -6091,7 +6141,10 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <p>Make your learning smarter &mdash; this portal brings you the exact content that is most useful for your
             career and needs!</p>
         </div>
-        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn">Get Started </a>
+        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn">
+          Get Started
+          <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
+        </a>
       </div>
     </section>
 

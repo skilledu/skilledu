@@ -1579,9 +1579,11 @@ p.achievw-card {
     line-height: 1.3;
   }
 
-  .choose__content-four>.btn-four {
-    display: table;
-    margin: 20px auto !important;
+  .choose__content-four>.btn-four,
+  .choose__content-four .hero-cta-wrap {
+    display: flex !important;
+    justify-content: center !important;
+    margin: 25px auto 0 !important;
   }
 
   div[style*="padding-left: 71px"] {
@@ -2972,4 +2974,80 @@ img {
   code {
     max-width: 100% !important;
   }
+}
+
+/* Main hero section 'Learning' text highlight matching button color */
+.highlight-learning {
+  color: #0b66c3 !important;
+}
+
+/* =========================================================
+   STANDARDIZED BUTTONS: WHITE ARROW & CONSISTENT SPACING
+   ========================================================= */
+main .btn.arrow-btn,
+main .arrow-btn,
+.courses__explore-wrap .btn,
+.hero-cta-wrap .btn,
+.banner__btn-wrap .btn,
+.tg-button-wrap .btn.arrow-btn,
+.webinar-cta .btn.arrow-btn,
+.blog__post-bottom .btn.arrow-btn,
+.find-courses .btn.arrow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+main .arrow-btn:not(.header-btn *):not(.login-btn *) img,
+main .btn:not(.header-btn *):not(.login-btn *) img.injectable,
+.courses__explore-wrap .btn img,
+.hero-cta-wrap .btn img,
+.banner__btn-wrap .btn img,
+.tg-button-wrap .btn img,
+.webinar-cta .btn img,
+.blog__post-bottom .btn img,
+.find-courses .btn img {
+  width: 16px !important;
+  height: auto !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  filter: brightness(0) invert(1) !important; /* Pure White Arrow */
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.3s ease, filter 0.3s ease !important;
+}
+
+main .arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+main .btn:not(.header-btn *):not(.login-btn *) svg.injectable,
+.courses__explore-wrap .btn svg,
+.hero-cta-wrap .btn svg,
+.banner__btn-wrap .btn svg,
+.tg-button-wrap .btn svg,
+.webinar-cta .btn svg,
+.blog__post-bottom .btn svg,
+.find-courses .btn svg {
+  width: 16px !important;
+  height: 14px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  color: #ffffff !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease !important;
+}
+
+main .arrow-btn:not(.header-btn *):not(.login-btn *) svg path,
+main .btn:not(.header-btn *):not(.login-btn *) svg path {
+  stroke: #ffffff !important;
+}
+
+main .arrow-btn:not(.header-btn *):not(.login-btn *) i,
+main .btn:not(.header-btn *):not(.login-btn *) i {
+  color: #ffffff !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.3s ease, color 0.3s ease !important;
 }

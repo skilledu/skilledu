@@ -958,12 +958,12 @@
     /* moderate bottom gap */
 }
 
-.hero-banner-row > .col-xl-6:first-child {
+.hero-banner-row>.col-xl-6:first-child {
     position: relative;
     z-index: 3;
 }
 
-.hero-banner-row > .col-xl-6:last-child {
+.hero-banner-row>.col-xl-6:last-child {
     position: relative;
     z-index: 1;
 }
@@ -2039,13 +2039,13 @@ section.fact__area {
     padding: 24px;
 }
 
-.blog__post-area-seven .blog__post-content-five > .courses__item-tag {
+.blog__post-area-seven .blog__post-content-five>.courses__item-tag {
     align-self: flex-start;
     width: fit-content;
     max-width: 100%;
 }
 
-.blog__post-area-seven .blog__post-content-five > .courses__item-tag a {
+.blog__post-area-seven .blog__post-content-five>.courses__item-tag a {
     width: auto;
 }
 
@@ -3008,10 +3008,12 @@ section.fact__area {
         animation: none;
     }
 }
+
 /* Fix 4: Raise .badge-label to 14px below 767.98px using raised specificity (span.badge-label) without !important */
 @media (max-width: 767.98px) {
-  span.badge-label,
-  .badge-label {
-    font-size: 14px;
-  }
+
+    span.badge-label,
+    .badge-label {
+        font-size: 14px;
+    }
 }
