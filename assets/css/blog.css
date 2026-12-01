@@ -36,8 +36,19 @@
 }
 
 /* Vertical space between blog cards on all viewports (desktop, tablet, mobile) */
+#blog-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 #blog-grid .blog-card-col {
+  display: flex;
   margin-bottom: 30px;
+}
+
+#blog-grid .blog__post-item {
+  width: 100%;
+  margin-bottom: 0;
 }
 
 .blog__post-item:hover {
@@ -151,6 +162,13 @@
   list-style: none;
 }
 
+#blog-grid .blog__post-meta .list-wrap {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
 .blog__post-meta .list-wrap li {
   font-family: var(--tg-body-font-family, 'Inter', sans-serif);
   font-size: 13px;
@@ -245,24 +263,38 @@
   margin-left: 10px;
 }
 
-/* Desktop (≥992px): Sticky sidebar with both widgets */
+/* Desktop (≥992px): Sticky sidebar with both widgets (Listing + Detail pages) */
 @media (min-width: 992px) {
-  .blog-area .container {
+  main.main-area.fix:has(.blog-area, .blog-details-area) {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  .blog-area .container,
+  .blog-details-area .container {
     overflow: visible;
   }
 
-  .blog-area .row {
+  .blog-area > .container > .row,
+  .blog-details-area > .container > .row {
     display: flex;
     flex-wrap: nowrap;
     align-items: stretch;
     overflow: visible;
   }
 
-  .blog-area .col-xl-3.col-lg-4 {
+  .blog-area > .container > .row > .col-xl-9.col-lg-8,
+  .blog-details-area > .container > .row > .col-xl-9.col-lg-8 {
+    min-width: 0;
+  }
+
+  .blog-area .col-xl-3.col-lg-4,
+  .blog-details-area .col-xl-3.col-lg-4 {
     align-self: stretch;
   }
 
   .blog-sidebar {
+    position: -webkit-sticky;
     position: sticky;
     top: 100px; /* Stick below the navbar/header */
     align-self: flex-start;
