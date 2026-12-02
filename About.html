@@ -3983,6 +3983,420 @@
         text-align: center !important;
       }
     }
+}
+
+</style>
+
+<!-- Added About Us sections: scoped styles only; existing page styles remain unchanged. -->
+<style>
+.about-extra-section{padding:56px 0}
+.about-extra-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+.about-extra-heading{text-align:center;margin:0 auto 26px;max-width:760px}
+.about-story__badge,.about-extra-eyebrow,.about__content .section__title .sub-title,.pg-tw .max-w-2xl>div.inline-flex,.leadership-showcase .lead-section-kicker{display:inline-block;margin:0 0 12px!important;padding:7px 17px;border:0!important;border-radius:30px;background:#dcecfb;color:#0b5ed7!important;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase}
+.about-extra-heading h2{color:#16113f;font:700 32px/1.3 Poppins,sans-serif;margin:0 0 12px}
+.about-extra-heading p{color:#6b6b7b;font-size:16px;line-height:1.75;margin:0}
+.about-story{position:relative;isolation:isolate;overflow:hidden;background:#fff}
+.about-story:before,.about-story:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#eaf4ff 0,rgba(234,244,255,0) 72%)}
+.about-story:before{top:-150px;left:-120px}
+.about-story:after{right:-130px;bottom:-180px}
+.about-story__heading{text-align:center;margin:0 auto 34px}
+.about-story__heading h2{margin:0;color:#16113f;font:700 32px/1.3 Poppins,sans-serif}
+.about-story__description{max-width:760px;margin:12px auto 0;color:#6b6b7b;font-size:16px;line-height:1.75}
+.about-story__underline{display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;background:#f7b32b}
+.about-story__layout{display:grid;grid-template-columns:1fr;gap:44px;align-items:start}
+.about-story__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.about-story__image{margin:0;overflow:hidden;border:1px solid #dce6f3;border-radius:16px;background:#eaf4ff;box-shadow:0 12px 28px rgba(22,17,63,.1)}
+.about-story__image img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.about-story__copy h3{margin:0 0 16px;color:#16113f;font:700 24px/1.35 Poppins,sans-serif}
+.about-story__copy p{margin:0;color:#6b6b7b;font-size:16px;line-height:1.9}
+.about-story__timeline{position:relative;display:grid;gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.about-story__timeline:before{content:"";position:absolute;top:10px;bottom:10px;left:7px;width:2px;background:#dcecfb}
+.about-story__milestone{position:relative;padding-left:30px}
+.about-story__milestone:before{content:"";position:absolute;top:5px;left:0;width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:#f7b32b;box-shadow:0 0 0 2px #0b5ed7}
+.about-story__milestone time{display:block;color:#0b5ed7;font-size:14px;font-weight:700;line-height:1.4}
+.about-story__milestone h4{margin:3px 0 0;color:#16113f;font:600 16px/1.45 Inter,sans-serif}
+.about-careers a:focus-visible{outline:3px solid #f7b32b;outline-offset:3px}
+.about-stats{background:#fff}
+.about-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.about-stat{padding:26px 16px;text-align:center;border:1px solid #e3e6f0;border-radius:14px;background:#fff}
+.about-stat-value{display:block;color:#0b5ed7;font:700 34px/1.2 Poppins,sans-serif;margin-bottom:8px}
+.about-stat-label{color:#16113f;font-size:15px;font-weight:600}
+.about-careers{padding:48px 0;background:#f8f9fb}
+.about-careers-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 38px;border-radius:16px;background:#eef5ff}
+.about-careers-copy{max-width:650px}
+.about-careers-copy h2{font:700 30px/1.3 Poppins,sans-serif;color:#16113f;margin:0 0 10px}
+.about-careers-copy p{font-size:16px;line-height:1.7;color:#6b6b7b;margin:0}
+.about-careers-actions{display:flex;flex-wrap:wrap;gap:14px}
+.about-careers-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid #f7b32b;border-radius:30px;background:#f7b32b;color:#16113f;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 8px 18px rgba(247,179,43,.28);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.about-careers-actions a:hover{transform:translateY(-3px);background:#e8a11e;box-shadow:0 12px 24px rgba(247,179,43,.34)}
+@media(max-width:900px){.about-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-careers-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:991px){.about-story__row{gap:36px}}
+@media(max-width:767.98px){.about-story__row{grid-template-columns:1fr;gap:28px}.about-story__layout{gap:40px}}
+@media(max-width:640px){.about-extra-section{padding:44px 0}.about-extra-wrap{width:min(100% - 32px,1160px)}.about-extra-heading h2{font-size:26px}.about-story__heading{margin-bottom:26px}.about-story__heading h2{font-size:26px}.about-story__layout{gap:32px}.about-story__row{gap:24px}.about-story__copy h3{font-size:22px}.about-stat{padding:22px 12px}.about-stat-value{font-size:29px}.about-careers{padding:40px 0}.about-careers-inner{padding:26px 22px}.about-careers-copy h2{font-size:26px}.about-careers-actions{width:100%;flex-direction:column}.about-careers-actions a{text-align:center}}
+@media(prefers-reduced-motion:reduce){.about-careers-actions a{scroll-behavior:auto;transition:none}}
+
+/* Align the careers label beside its banner heading. */
+.find-courses{padding-top:0}
+.find-courses .find-right{text-align:left}
+.find-courses .find-courses-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;min-width:0}
+.find-courses .find-courses-heading>.newsletter__content{flex:0 0 auto;text-align:left}
+.find-courses .find-courses-heading .title{min-height:0;margin:0;line-height:1.2}
+.find-courses .find-courses-heading>h1{flex:1;min-width:0;width:100%;margin:0;color:#fff;text-align:left}
+.find-courses .career-opportunities-label{position:relative!important;top:auto;left:auto;z-index:3;display:flex!important;flex-direction:row;align-items:center;justify-content:center;width:max-content;max-width:calc(100vw - 80px);min-height:58px;margin:0;padding:8px 12px!important;transform:none;font-size:.63em;font-weight:var(--tg-fw-bold);color:var(--tg-common-color-white);letter-spacing:.04em;line-height:1.2;text-align:center;white-space:nowrap;vertical-align:middle}
+.find-courses .section__title .title .career-opportunities-label>svg{top:0;left:0;width:100%;height:100%;transform:none}
+.find-courses .find-courses-cta:hover,.find-courses .find-courses-cta:focus-visible{background:var(--tg-theme-secondary);color:var(--tg-heading-color);box-shadow:0 0 0 0 var(--tg-common-color-blue);border-color:transparent}
+@media(max-width:556px){.find-courses .career-opportunities-label{padding:8px 4px!important;font-size:clamp(6.3px,calc(4.725vw - 4.725px),21.42px)}}
+
+/* About-page leadership headings */
+.leadership-showcase .lead-eyebrow.lead-section-title{margin:0 0 10px;color:#161439;font-family:'Poppins',sans-serif;font-size:clamp(30px,3.2vw,38px);font-weight:700;letter-spacing:-.04em;line-height:1.2;text-transform:none}
+.leadership-showcase .lead-section-description{max-width:610px;margin:0 auto;color:#687386;font-family:'Inter',sans-serif;font-size:16px;font-weight:400;line-height:1.7}
+@media(max-width:767.98px){.leadership-showcase .lead-eyebrow.lead-section-title{font-size:clamp(28px,6vw,34px)}.leadership-showcase .lead-section-description{font-size:15px}}
+
+/* Skilled.U careers call-to-action refresh */
+.about-careers{padding:40px 0;background:#f5f5f5}
+.about-careers-inner{position:relative;isolation:isolate;overflow:hidden;min-height:220px;padding:0 25px;border:0;border-radius:15px;background:#1a1752 url('https://skillgro.websolutionus.com/frontend/img/bg/h7_cta_bg.jpg') center/cover no-repeat;box-shadow:0 8px 30px rgba(17,12,36,.15);color:#fff}
+.about-careers-copy,.about-careers-actions{position:relative;z-index:1}
+.about-careers-copy{max-width:500px}
+.about-careers-copy .about-extra-eyebrow{padding:0;background:none;color:#ffc224!important}
+.about-careers-copy h2{color:#fff;font-size:clamp(28px,3vw,36px);letter-spacing:-.03em}
+.about-careers-copy h2::after{display:none}
+.about-careers-copy p{max-width:500px;color:#e6e6ee}
+@media(max-width:900px){.about-careers-inner{align-items:center;flex-direction:column;padding:20px;text-align:center}.about-careers-copy{max-width:100%}.about-careers-actions{width:auto;justify-content:center}}
+@media(max-width:640px){.about-careers-inner{padding:20px}.about-careers-actions{flex-direction:row}.about-careers-actions a{width:auto}}
+@media(prefers-reduced-motion:reduce){.about-careers-actions a{transition:none}.about-careers-actions a:hover{transform:none}}
+
+/* Mission & Vision cards share the careers banner's light Skilled.U palette. */
+.about-area .section__title .sub-title{text-transform:uppercase;letter-spacing:.08em}
+.mv .mv-title{margin-bottom:12px;color:#16113f}
+.mv .mv-title::after{content:"";display:block;width:48px;height:3px;margin:12px auto 0;border-radius:3px;background:#f7b32b}
+.mv .mv-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+.mv .mv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:250px;overflow:hidden;padding:32px 34px;border:1px solid #d9e7f8;border-radius:20px;background:linear-gradient(135deg,#fff 0%,#f2f7ff 100%);box-shadow:0 12px 30px rgba(20,54,104,.08);transition:transform .25s ease,box-shadow .25s ease}
+.mv .mv-card:first-child{background:linear-gradient(135deg,#fff 0%,#f1f7ff 100%)}
+.mv .mv-card:last-child{background:linear-gradient(135deg,#fff 0%,#f5f4ff 100%)}
+.mv .mv-card::before{content:"";position:absolute;z-index:0;top:-95px;right:-84px;width:215px;height:215px;border:1px solid rgba(11,94,215,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(11,94,215,.035),0 0 0 46px rgba(11,94,215,.025);pointer-events:none}
+.mv .mv-card::after{content:"";position:absolute;z-index:0;inset:0;background-image:radial-gradient(circle,rgba(11,94,215,.2) .8px,transparent 1.3px);background-size:20px 20px;opacity:.12;pointer-events:none}
+.mv .mv-card:last-child::before{border-color:rgba(99,102,241,.18);box-shadow:0 0 0 22px rgba(99,102,241,.04),0 0 0 46px rgba(99,102,241,.025)}
+.mv .mv-card:last-child::after{background-image:radial-gradient(circle,rgba(99,102,241,.2) .8px,transparent 1.3px)}
+.mv .mv-head,.mv .mv-card p{position:relative;z-index:1}
+.mv .mv-head{gap:16px;margin-bottom:18px}
+.mv .mv-icon{width:58px;height:58px;border:1px solid #cfe0fb;border-radius:18px;background:#eaf2ff;box-shadow:inset 0 0 0 5px rgba(11,94,215,.035)}
+.mv .mv-icon.vision{border-color:#d9d7fb;background:#f0efff;box-shadow:inset 0 0 0 5px rgba(99,102,241,.04)}
+.mv .mv-icon svg{width:27px;height:27px}
+.mv .mv-icon.mission svg{stroke:#0b5ed7}
+.mv .mv-icon.vision svg{stroke:#6259cf}
+.mv .mv-card h3{margin:0;color:#16113f;font:700 23px/1.35 Poppins,sans-serif}
+.mv .mv-card p{margin:0;color:#647085;font-size:16px;line-height:1.75}
+.mv .mv-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(20,54,104,.13)}
+@media(max-width:767.98px){.mv .mv-grid{grid-template-columns:1fr;gap:20px}.mv .mv-card{min-height:0}}
+@media(max-width:575px){.mv .mv-card{padding:24px}.mv .mv-icon{width:52px;height:52px}.mv .mv-head{gap:13px}}
+@media(prefers-reduced-motion:reduce){.mv .mv-card{transition:none}.mv .mv-card:hover{transform:none}}
+
+/* Mission and Vision image decorations */
+.instructor__area-four{padding-top:48px}
+.instructor__area-four .instructor__thumb-two .shape-one svg{display:block;width:224px;height:158px;color:#ffc224;transition:color .3s ease}
+.instructor__area-four .instructor__item-two:hover .instructor__thumb-two .shape-one svg{color:#0b5ed7}
+.instructor__area-four .instructor__thumb-two .shape-two::before,.instructor__area-four .instructor__thumb-two .shape-two::after{position:absolute;left:0;width:38px;height:2px;border-radius:2px;background:#ffc224;content:"";transform:rotate(-38deg)}
+.instructor__area-four .instructor__thumb-two .shape-two::before{top:14px}
+.instructor__area-four .instructor__thumb-two .shape-two::after{top:26px}
+.instructor__area-four .instructor__content-two .title a,.instructor__area-four .instructor__content-two .title a:hover,.instructor__area-four .instructor__content-two .title a:focus-visible{color:#16113f}
+#cards-container .tg-button-wrap{justify-content:flex-start}
+
+/* Unified founders and team layout */
+.team-showcase .lead-container{padding-top:56px;padding-bottom:56px}
+.team-showcase .lead-head{margin-bottom:32px}
+.team-showcase .lead-people-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;column-gap:80px}
+.team-showcase .lead-people-grid>.lead-team-card:nth-child(-n+2){grid-column:span 2}
+.team-showcase .lead-people-grid .lead-team-card{width:100%;max-width:none;min-width:0}
+.team-showcase .lead-people-grid .lead-portrait-frame{width:min(100%,220px);height:230px}
+.team-showcase .lead-people-grid .lead-name{font-size:1.35rem;line-height:1.35}
+@media(min-width:1340px){
+  .team-showcase .lead-people-grid{width:min(1300px,calc(100vw - 40px));column-gap:0}
+  .team-showcase .lead-people-grid>.lead-team-card:nth-child(-n+2){width:490px;justify-self:center}
+  .team-showcase .lead-people-grid>.lead-team-card:nth-child(1){transform:translateX(40px)}
+  .team-showcase .lead-people-grid>.lead-team-card:nth-child(2){transform:translateX(-40px)}
+  .team-showcase .lead-people-grid>.lead-team-card:nth-child(n+3){width:205px;justify-self:center}
+}
+@media(max-width:1024px){.team-showcase .lead-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.team-showcase .lead-people-grid>.lead-team-card:nth-child(-n+2){grid-column:span 1}}
+@media(max-width:575px){.team-showcase .lead-container{padding-top:40px;padding-bottom:40px}.team-showcase .lead-head{margin-bottom:24px}.team-showcase .lead-people-grid{grid-template-columns:1fr;column-gap:24px}}
+
+/*marquee*/
+.webinar__marquee {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 100px;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("assets/img/banner/parallex.png") center / cover no-repeat;
+}
+.marquee-container {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 1rem 0 1rem;
+  color: #fff;
+}
+.marquee-container h2{
+  font-size: 40px;
+}
+.marquee-content{
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  animation: scroll 40s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+.img-wrapper {
+  border: 1px solid #888;
+  border-radius: 12px;
+  margin: 0 20px;
+  flex-shrink: 0;
+  transform: translateZ(0);
+}
+.img-wrapper img {
+  width: 355px;
+  border-radius: 12px;
+  display: block;
+}
+@media (max-width: 1024px) {
+  .img-wrapper img {
+    max-width: 250px;
+  }
+  .marquee-container{
+    padding: 0;
+  }
+  .marquee-content{
+    max-height: 60vh;
+  }
+  .marquee-container h2 {
+    font-size: 38px;
+  }
+}
+@media (max-width: 768px) {
+  .img-wrapper img {
+    max-width: 220px;
+  }
+  .marquee-content{
+    max-height: 45vh;
+  }
+  .marquee-container h2 {
+    font-size: 32px;
+  }
+  .img-wrapper {
+    margin: 0 0.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .webinar__marquee{
+  margin-bottom: 20px;   
+  }
+  .img-wrapper img {
+    max-width: 150px;
+  }
+  .marquee-content{
+    max-height: 35vh;
+    animation-duration: 50s;
+  }
+  .marquee-container h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/*marquee end*/
+
+.blog__post-area-two > .row.gutter-20 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 24px;
+  width: min(1760px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.blog__post-area-two > .row.gutter-20 > [class*="col-"] {
+  display: flex;
+  width: auto;
+  max-width: none;
+  flex: none;
+  padding: 0;
+}
+
+.blog__post-area-two .blog__post-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 25px 32px 35px;
+  margin: 0;
+}
+
+.blog__post-area-two .blog__post-thumb img {
+  height: auto;
+  aspect-ratio: 1.28;
+}
+
+@media (max-width: 1199.98px) {
+  .blog__post-area-two > .row.gutter-20 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .blog__post-area-two > .row.gutter-20 {
+    grid-template-columns: 1fr;
+    width: calc(100% - 32px);
+    gap: 20px;
+  }
+
+  .blog__post-area-two .blog__post-item {
+    padding: 22px 24px 28px;
+  }
+}
+
+.webinar__marquee {
+  height: 750px;
+  min-height: 0;
+  padding-top: 120px;
+}
+
+.webinar__marquee .marquee-container {
+  padding: 20px 0 0;
+}
+
+.webinar__marquee .marquee-container h2 {
+  margin-top: 0 !important;
+  margin: 0 0 120px;
+}
+
+.webinar__marquee .marquee-content {
+  width: max-content;
+  height: auto;
+  max-height: none;
+  justify-content: flex-start;
+  animation: webinar-spacing-scroll 50s linear infinite;
+}
+
+.webinar__marquee .img-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 390px;
+  height: 328px;
+  box-sizing: border-box;
+  flex: 0 0 390px;
+  margin: 0 21px;
+  overflow: hidden;
+}
+
+.webinar__marquee .img-wrapper img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@keyframes webinar-spacing-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 991px) {
+  .webinar__marquee {
+    height: 640px;
+    padding-top: 100px;
+  }
+
+  .webinar__marquee .marquee-container {
+    padding-top: 10px;
+  }
+
+  .webinar__marquee .marquee-container h2 {
+    margin-bottom: 100px;
+  }
+
+  .webinar__marquee .img-wrapper {
+    width: 330px;
+    height: 280px;
+    flex-basis: 330px;
+    margin: 0 12.5px;
+  }
+}
+
+@media (max-width: 767px) {
+  .webinar__marquee {
+    height: 545px;
+    padding-top: 75px;
+  }
+
+  .webinar__marquee .marquee-container h2 {
+    margin-bottom: 85px;
+  }
+
+  .webinar__marquee .img-wrapper {
+    width: 290px;
+    height: 245px;
+    flex-basis: 290px;
+    margin: 0 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .webinar__marquee {
+    height: 490px;
+    padding-top: 65px;
+  }
+
+  .webinar__marquee .marquee-container h2 {
+    margin-bottom: 75px;
+  }
+
+  .webinar__marquee .marquee-content {
+    animation-duration: 50s;
+  }
+
+  .webinar__marquee .img-wrapper {
+    width: 250px;
+    height: 220px;
+    flex-basis: 250px;
+    margin: 0 8px;
+  }
+}
+
+.blog__post-area.blog__post-area-two {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.fact__area {
+  padding: 40px 0;
+}
+
+@media (max-width: 767.98px) {
+  .blog__post-area.blog__post-area-two {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  section.fact__area {
+    margin-top: 0 !important;
+    padding: 32px 0 !important;
+  }
+}
+</style>
+  <link rel="stylesheet" href="assets/css/global-header-footer.css" />
+</head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="chart" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="22" rx="2"/><polyline points="14,25 20,18 25,22 33,13"/><path d="M24 30v4M16 42l5-8M32 42l-5-8"/></symbol>
+<symbol id="cap" viewBox="0 0 48 48"><polygon points="24,10 6,19 24,28 42,19"/><path d="M13 24v8c0 3 5 6 11 6s11-3 11-6v-8M42 19v11"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></symbol>
+<symbol id="book" viewBox="0 0 48 48"><path d="M8 10h14a4 4 0 0 1 4 4v24a3 3 0 0 0-3-3H8zM40 10H26v28h14z"/></symbol>
+<symbol id="mic" viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 24a12 12 0 0 0 24 0M24 36v7M17 43h14"/></symbol>
+<symbol id="map" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><polygon points="30,18 26,26 18,30 22,22"/></symbol>
+</defs></svg>
+
+<!-- header-area -->
   </style>
 </head>
 
@@ -4022,7 +4436,7 @@
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap">
+            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
               <li>
                 <img src="assets/img/icons/map_marker.svg" alt="Icon" />
                 <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
@@ -4035,7 +4449,7 @@
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right">
+            <div class="tg-header__top-right" style="margin-right: 20px;">
               <div class="tg-header__phone">
                 <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
@@ -4051,10 +4465,12 @@
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                      class="fab fa-linkedin-in"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/skilled.u_"><i class="fab fa-instagram"></i></a>
+                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i
+                      class="fab fa-instagram"></i></a>
                 </li>
               </ul>
             </div>
@@ -4063,37 +4479,40 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1" style="height: 81px;">
+    <div id="sticky-header" class="tg-header__area py-1">
       <div class="container custom-container">
         <div class="row">
-          <div class="col-12" style="margin-top: -13px;">
+          <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      style="margin-left: 20px;" /></a>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex"
-                  style="margin-top: 10px;">
+                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item" style="color: #000;">
+                    <li class="active menu-item">
                       <a href="index.html">Home</a>
-
                     </li>
-                    <li><a href="all-courses.html">All Courses</a></li>
+                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
-
                     </li>
                     <li class="menu-item">
-                      <a href="sms.html">SMS</a>
+                      <a href="ceremony.html">Events</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="about.html">About Us</a>
                     </li>
                   </ul>
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap">
+                  <ul class="list-wrap" style="margin-right: 20px;">
 
                     <li class="header-btn login-btn">
+                      <a href="tel:+918989099962" class="btn">
+                        <i class="fa fa-phone px-2"></i>Call Us</a>
                       <a href="tel:+918989099962" class="btn" style="gap: 0;">
                         <i class="fa fa-phone px-2" style="font-family: FontAwesome; font-size: 15px; line-height: 1;"
                           aria-hidden="true"></i>Call Us</a>
@@ -4101,11 +4520,11 @@
 
                     <li class="header-btn login-btn">
                       <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
-                          class="fab fa-whatsapp px-2" aria-hidden="true"></i>whatsApp Us</a>
+                          class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
                     </li>
                   </ul>
                 </div>
-                <div class="mobile-nav-toggler">
+                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
                   <i class="tg-flaticon-menu-1"></i>
                 </div>
               </nav>
@@ -4113,11 +4532,11 @@
             <!-- Mobile Menu  -->
             <div class="tgmobile__menu">
               <nav class="tgmobile__menu-box">
-                <div class="close-btn">
+                <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo">
-                  <a href="#"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
+                      alt="Logo" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -4134,9 +4553,10 @@
                           class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a>
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                          class="fab fa-linkedin-in"></i></a>
                     </li>
                     <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                   </ul>
@@ -4882,11 +5302,15 @@
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
+                  <li><a href="index.html#about">About Us</a></li>
+                  <li><a href="testimonial.html">Testimonials</a></li>
+                  <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="#about">About Us</a></li>
                   <li><a href="testimonial.html">Testimonials</a></li>
                   <li><a href="#faq">FAQ</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
+                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
               </div>
             </div>
@@ -4969,7 +5393,7 @@
           <div class="col-md-7 col-12 text-center text-md-start mb-2 mb-md-0">
             <div class="copy-right-text">
               <p>
-                © 2026 <a href="index.html">Skilled.u</a> All rights reserved.
+                &copy; 2026 <a href="index.html">Skilled.u</a> All rights reserved.
               </p>
             </div>
           </div>
@@ -4978,6 +5402,7 @@
               <ul class="list-wrap">
                 <li><a href="Term-of-Use.html">Term of Use</a></li>
                 <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="Refund-Policy.html">Refund Policy</a></li>
               </ul>
             </div>
           </div>
