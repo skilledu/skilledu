@@ -221,10 +221,9 @@
 
       .tgmenu__navbar-wrap ul.navigation>li>a,
       .tgmenu__main-menu ul li a,
-      .mobile-menu .navigation li a,
-      .tgmobile__menu .navigation li > a {
+      .mobile-menu .navigation li a {
         font-family: 'Poppins', sans-serif !important;
-        font-weight: 500 !important;
+        font-weight: 700 !important;
       }
 
       /* 3. Main Banners & Headings (Poppins Bold) */
@@ -449,8 +448,7 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 12px 25px;
+        gap: 25px;
         margin: 0;
         padding: 0;
       }
@@ -459,7 +457,6 @@
         font-size: 14px;
         color: var(--tg-neutral-400);
         transition: color 0.3s ease;
-        white-space: nowrap;
       }
 
       .footer__bottom-menu .list-wrap li a:hover {
@@ -2029,6 +2026,10 @@
         padding: 4px 0 !important;
       }
 
+      #sticky-header.sticky-menu {
+        animation: none;
+      }
+
       #sticky-header .logo {
         flex: 0 0 auto;
       }
@@ -2086,48 +2087,6 @@
     @media (max-width: 575.98px) {
       #our_courses .courses__explore-wrap {
         margin-top: 35px;
-      }
-    }
-
-    /* Navbar vertical alignment & zero-shift sticky transition */
-    #sticky-header.tg-header__area {
-      background-color: #ffffff;
-    }
-
-    #sticky-header .logo,
-    #sticky-header .logo a {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    #sticky-header .logo img {
-      display: block;
-    }
-
-    @media (min-width: 1200px) {
-      #sticky-header .tgmenu__action {
-        display: flex;
-        align-items: center;
-      }
-
-      #header-fixed-height.active-height {
-        height: 98px;
-      }
-    }
-
-    @media (min-width: 992px) and (max-width: 1199.98px) {
-      #header-fixed-height.active-height {
-        height: 57px;
-      }
-    }
-
-    @media (max-width: 991.98px) {
-      #sticky-header .tgmenu__nav {
-        min-height: 52px;
-      }
-
-      #header-fixed-height.active-height {
-        height: 68px;
       }
     }
   </style>
@@ -2239,7 +2198,7 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
@@ -2247,7 +2206,7 @@
               <nav class="tgmenu__nav">
                 <div class="logo">
                   <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
-                      style="margin-left: 20px;" /></a>
+                      style="margin-left: 20px;     margin-bottom: 20px;" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
@@ -5169,8 +5128,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://docker.skilledu.in/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="Master Docker"></a>
+                <a href="https://skillgro.websolutionus.com/blog/top-classroom-resources-for-teachers"
+                  class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
                 <li class="courses__item-tag hide-git">
@@ -5230,8 +5189,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://github.com/skilledu/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/github1.png" alt="SkilledU AI SDK"></a>
+                <a href="https://skillgro.websolutionus.com/blog/latest-research-in-educational-technology"
+                  class="shine__animate-link"><img src="assets/img/ai courses/github1.png" alt=" img"></a>
               </div>
               <div class="blog__post-content-five">
                 <li class="courses__item-tag hide-git">
@@ -5300,8 +5259,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://skilledu.in/git/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="GitMaster"></a>
+                <a href="https://skillgro.websolutionus.com/blog/promoting-health-and-wellbeing-in-schools"
+                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
 
@@ -6405,7 +6364,6 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <ul class="list-wrap">
                 <li><a href="Term-of-Use.html">Term of Use</a></li>
                 <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
-                <li><a href="Refund-Policy.html">Refund Policy</a></li>
               </ul>
             </div>
           </div>
