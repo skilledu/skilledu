@@ -291,6 +291,21 @@
         font-weight: 500 !important;
       }
 
+      #our_courses .section__title .sub-title {
+        display: inline-block !important;
+        width: fit-content;
+        text-align: center !important;
+        background: var(--tg-common-color-gray-2, #efeefe) !important;
+        color: var(--tg-theme-primary, #0b66c3) !important;
+        font-family: 'Inter', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        line-height: 1.62 !important;
+        padding: 3px 16px !important;
+        border-radius: 30px !important;
+        margin: 0 0 14px !important;
+      }
+
       /* =========================================================
        FOOTER ELEMENT ALIGNMENT & SPACING SETUP
        ========================================================= */
@@ -1213,6 +1228,41 @@
           width: 38px !important;
           height: 38px !important;
           font-size: 14px !important;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        #our_courses .courses__item {
+          height: auto !important;
+          min-height: 400px !important;
+        }
+
+        #our_courses .courses__item-thumb,
+        #our_courses .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
+        #our_courses .courses__item-thumb:has(img[src*="python ds img new.png"]),
+        #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
+        #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.png"]) {
+          width: 100% !important;
+          height: auto !important;
+          aspect-ratio: 1.47 !important;
+          flex-shrink: 0 !important;
+          margin: 0 0 12px !important;
+          overflow: hidden !important;
+          border-radius: 7px !important;
+        }
+
+        #our_courses .courses__item-thumb img,
+        #our_courses .courses__item-thumb img[src*="python ds img new.png"],
+        #our_courses .courses__item-thumb img[src*="Mern stack development img.png"],
+        #Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
+        #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
+        #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.png"] {
+          width: 100% !important;
+          height: 100% !important;
+          aspect-ratio: 1.47 !important;
+          object-fit: cover !important;
+          object-position: center !important;
+          display: block !important;
         }
       }
 
