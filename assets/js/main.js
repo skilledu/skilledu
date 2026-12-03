@@ -65,17 +65,45 @@ if ($('.tgmobile__menu').length) {
 /*===========================================
 	=     Menu sticky & Scroll to top      =
 =============================================*/
+var stickyHeaderTransitionTimer;
+var $stickyHeader = $("#sticky-header");
+var $stickyHeaderSpacer = $("#header-fixed-height");
+
 $(window).on('scroll', function () {
 	var scroll = $(window).scrollTop();
 	if (scroll < 245) {
-		$("#sticky-header").removeClass("sticky-menu");
 		$('.scroll-to-target').removeClass('open');
-        $("#header-fixed-height").removeClass("active-height");
+		if ($stickyHeader.hasClass("sticky-menu") && !$stickyHeader.hasClass("sticky-menu-leaving")) {
+			$stickyHeader.removeClass("sticky-menu-settled sticky-menu-entering").addClass("sticky-menu-leaving");
+			stickyHeaderTransitionTimer = window.setTimeout(function () {
+				if ($(window).scrollTop() < 245) {
+					$stickyHeader.removeClass("sticky-menu sticky-menu-entering sticky-menu-leaving sticky-menu-settled");
+					$stickyHeaderSpacer.removeClass("active-height");
+				}
+			}, 320);
+		} else if (!$stickyHeader.hasClass("sticky-menu")) {
+			$stickyHeader.removeClass("sticky-menu-entering sticky-menu-leaving sticky-menu-settled");
+			$stickyHeaderSpacer.removeClass("active-height");
+		}
 
 	} else {
-		$("#sticky-header").addClass("sticky-menu");
+		window.clearTimeout(stickyHeaderTransitionTimer);
+		if ($stickyHeader.hasClass("sticky-menu-leaving")) {
+			$stickyHeader.removeClass("sticky-menu-leaving sticky-menu-entering").addClass("sticky-menu-settled");
+		} else if (!$stickyHeader.hasClass("sticky-menu")) {
+			$stickyHeader.addClass("sticky-menu sticky-menu-entering");
+			window.requestAnimationFrame(function () {
+				window.requestAnimationFrame(function () {
+					if ($stickyHeader.hasClass("sticky-menu-entering")) {
+						$stickyHeader.removeClass("sticky-menu-entering").addClass("sticky-menu-settled");
+					}
+				});
+			});
+		} else {
+			$stickyHeader.removeClass("sticky-menu-entering").addClass("sticky-menu-settled");
+		}
 		$('.scroll-to-target').addClass('open');
-        $("#header-fixed-height").addClass("active-height");
+		$stickyHeaderSpacer.addClass("active-height");
 	}
 });
 

@@ -77,6 +77,9 @@ $conn->close();
      <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
     <meta name="description" content="Skilled.u - Empowering Future Developers">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon/skilledU_Icon.png">
     <!-- Place favicon.ico in the root directory -->
@@ -215,9 +218,6 @@ $conn->close();
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
@@ -226,7 +226,7 @@ $conn->close();
                       <a href="ceremony.html">Events</a>
                     </li>
                     <li class="menu-item">
-                      <a href="about.html">About Us</a>
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
@@ -417,8 +417,8 @@ $conn->close();
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="index.html#about">About Us</a></li>
-                  <li><a href="testimonial.html">Testimonials</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career & Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>

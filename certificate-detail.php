@@ -560,9 +560,6 @@ if ($conn && !$conn->connect_errno) {
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
@@ -571,7 +568,7 @@ if ($conn && !$conn->connect_errno) {
                       <a href="ceremony.html">Events</a>
                     </li>
                     <li class="menu-item">
-                      <a href="about.html">About Us</a>
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
@@ -860,8 +857,8 @@ if ($conn && !$conn->connect_errno) {
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="index.html#about">About Us</a></li>
-                  <li><a href="testimonial.html">Testimonials</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career & Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>

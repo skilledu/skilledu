@@ -246,7 +246,7 @@
 .mobile-menu .navigation li a,
 .tgmobile__menu .navigation li > a {
   font-family: 'Poppins', sans-serif !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
 }
 
 #sticky-header .tgmenu__navbar-wrap ul li a {
@@ -318,7 +318,7 @@
   border: medium none !important;
   background: #FFC224 !important;
   font-family: 'Poppins', sans-serif !important;
-  font-size: 16px !important;
+  font-size: 15px !important;
   color: #161439 !important;
   font-weight: 600 !important;
   line-height: 1.12 !important;
@@ -356,32 +356,6 @@
 }
 
 /* 4. Sticky Scroll Behavior & Animation */
-@-webkit-keyframes stickySlideDown {
-  0% {
-    opacity: 0;
-    -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
-  }
-  100% {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes stickySlideDown {
-  0% {
-    opacity: 0;
-    -webkit-transform: translate3d(0, -100%, 0);
-    transform: translate3d(0, -100%, 0);
-  }
-  100% {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 #sticky-header.tg-header__area.sticky-menu {
   position: fixed !important;
   left: 0 !important;
@@ -390,8 +364,6 @@
   width: 100% !important;
   z-index: 99 !important;
   background: #ffffff !important;
-  -webkit-animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running stickySlideDown !important;
-  animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running stickySlideDown !important;
   -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
   box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
   border-radius: 0 !important;
@@ -399,9 +371,32 @@
   backface-visibility: hidden;
 }
 
+#sticky-header.tg-header__area.sticky-menu,
+#sticky-header.tg-header__area.sticky-menu-entering,
+#sticky-header.tg-header__area.sticky-menu-leaving,
+#sticky-header.tg-header__area.sticky-menu-settled {
+  -webkit-animation: none !important;
+  animation: none !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+#sticky-header.sticky-menu-entering,
+#sticky-header.sticky-menu-leaving {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+}
+
+#sticky-header.sticky-menu-settled {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #sticky-header.tg-header__area.sticky-menu {
-    animation: none !important;
+  #sticky-header.tg-header__area.sticky-menu,
+  #sticky-header.tg-header__area.sticky-menu-entering,
+  #sticky-header.tg-header__area.sticky-menu-leaving,
+  #sticky-header.tg-header__area.sticky-menu-settled {
+    transition: none;
   }
 }
 
