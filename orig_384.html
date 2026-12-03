@@ -73,7 +73,7 @@
   <link rel="stylesheet" href="assets/css/my_css.css" />
 
   <!-- font awesome icons  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
   <style>
@@ -856,7 +856,7 @@
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap">
+            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
               <li>
                 <img src="assets/img/icons/map_marker.svg" alt="Icon" />
                 <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
@@ -869,7 +869,7 @@
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right">
+            <div class="tg-header__top-right" style="margin-right: 20px;">
               <div class="tg-header__phone">
                 <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
@@ -885,10 +885,12 @@
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                      class="fab fa-linkedin-in"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/skilled.u_"><i class="fab fa-instagram"></i></a>
+                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i
+                      class="fab fa-instagram"></i></a>
                 </li>
               </ul>
             </div>
@@ -897,27 +899,34 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      style="margin-left: 20px;" /></a>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex"
-                 >
+                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
+                 
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                    <li class="menu-item"><a href="contact.html">Contact US</a></li>
-                    <li class="menu-item"><a href="ceremony.html">Events</a></li>
-                    <li class="menu-item"><a href="About.html">About Us</a></li>
+                    <li class="menu-item">
+                      <a href="contact.html">Contact US</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="ceremony.html">Events</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="About.html">About Us</a>
+                    </li>
                   </ul>
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap">
+                  <ul class="list-wrap" style="margin-right: 20px;">
 
                     <li class="header-btn login-btn">
                       <a href="tel:+918989099962" class="btn">
@@ -930,7 +939,7 @@
                     </li>
                   </ul>
                 </div>
-                <div class="mobile-nav-toggler">
+                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
                   <i class="tg-flaticon-menu-1"></i>
                 </div>
               </nav>
@@ -938,11 +947,11 @@
             <!-- Mobile Menu  -->
             <div class="tgmobile__menu">
               <nav class="tgmobile__menu-box">
-                <div class="close-btn">
+                <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo">
-                  <a href="#"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
+                      alt="Logo" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -959,9 +968,10 @@
                           class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a>
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                          class="fab fa-linkedin-in"></i></a>
                     </li>
                     <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                   </ul>
@@ -4126,10 +4136,10 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
                   <li><a href="About.html">About Us</a></li>
-                  <li><a href="career-internship.html">Career & Internship</a></li>
-                  <li><a href="#faq">FAQ</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
+                  <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
-                                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
+                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
               </div>
             </div>
@@ -4211,7 +4221,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-md-7 col-12 text-center text-md-start mb-2 mb-md-0">
             <div class="copy-right-text">
               <p>
-                © 2026 <a href="index.html">Skilled.u</a> All rights reserved.
+                &copy; 2026 <a href="index.html">Skilled.u</a> All rights reserved.
               </p>
             </div>
           </div>

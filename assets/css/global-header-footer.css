@@ -50,21 +50,6 @@
   list-style: none;
 }
 
-.tg-header__top-info li::after {
-  content: "";
-  position: absolute;
-  right: -13px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1px;
-  height: 15px;
-  background: #55595C;
-}
-
-.tg-header__top-info li:last-child::after {
-  display: none;
-}
-
 .tg-header__top-info li img {
   opacity: 0.6;
 }
