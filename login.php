@@ -77,6 +77,9 @@ $conn->close();
      <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
     <meta name="description" content="Skilled.u - Empowering Future Developers">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon/skilledU_Icon.png">
     <!-- Place favicon.ico in the root directory -->
@@ -210,6 +213,53 @@ $conn->close();
           </div>
         </div>
       </div>
+<<<<<<< HEAD
+    </div>
+    <div id="header-fixed-height"></div>
+    <div id="sticky-header" class="tg-header__area py-1">
+      <div class="container custom-container">
+        <div class="row">
+          <div class="col-12">
+            <div class="tgmenu__wrap">
+              <nav class="tgmenu__nav">
+                <div class="logo">
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      style="margin-left: 20px;" /></a>
+                </div>
+                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
+                  <ul class="navigation">
+                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
+                    <li class="menu-item">
+                      <a href="contact.html">Contact US</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="ceremony.html">Events</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="About.html">About Us</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="tgmenu__action">
+                  <ul class="list-wrap" style="margin-right: 20px;">
+
+                    <li class="header-btn login-btn">
+                      <a href="tel:+918989099962" class="btn">
+                        <i class="fa fa-phone px-2"></i>Call Us</a>
+                    </li>
+
+                    <li class="header-btn login-btn">
+                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
+                          class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
+                  <i class="tg-flaticon-menu-1"></i>
+                </div>
+              </nav>
+=======
       <div id="header-fixed-height"></div>
       <div id="sticky-header" class="tg-header__area py-1">
         <div class="container custom-container">
@@ -354,6 +404,7 @@ $conn->close();
               </div>
               <div class="tgmobile__menu-backdrop"></div>
               <!-- End Mobile Menu -->
+>>>>>>> origin/dev
             </div>
           </div>
         </div>
@@ -634,8 +685,17 @@ $conn->close();
             <div class="col-md-5">
               <div class="footer__bottom-menu">
                 <ul class="list-wrap">
+<<<<<<< HEAD
+                  <li><a href="contact.html">Contact Us</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career & Internship</a></li>
+                  <li><a href="index.html#faq">FAQ</a></li>
+                  <li><a href="https://sss.skilledu.in">SSS</a></li>
+                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
+=======
                   <li><a href="#">Term of Use</a></li>
                   <li><a href="#">Privacy Policy</a></li>
+>>>>>>> origin/dev
                 </ul>
               </div>
             </div>
