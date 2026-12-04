@@ -5,6 +5,13 @@
    ========================================================================== */
 
 /* 1. Header Top Bar */
+@font-face {
+  font-family: "FontAwesome";
+  src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/fonts/fontawesome-webfont.woff2?v=4.7.0") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
 .tg-header__top {
   background-color: #161439 !important;
   padding: 11px 0 !important;
@@ -126,6 +133,10 @@
 
 .tg-header__top-social li a:hover {
   color: #ffffff;
+}
+
+header .fa-facebook-f::before {
+  content: "\f09a" !important;
 }
 
 @media (max-width: 991.98px) {
@@ -338,6 +349,20 @@
 #sticky-header .header-btn.login-btn a:hover i,
 #sticky-header .tgmenu__action > ul li.login-btn a:hover i {
   color: #ffffff !important;
+}
+
+#sticky-header .tgmenu__action .header-btn .btn {
+  gap: 0 !important;
+}
+
+#sticky-header .tgmenu__action .header-btn .btn i {
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+
+#sticky-header .tgmenu__action .fa-phone {
+  font-family: "FontAwesome" !important;
+  font-weight: 400 !important;
 }
 
 /* 4. Sticky Scroll Behavior & Animation */
