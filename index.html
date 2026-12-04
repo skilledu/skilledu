@@ -223,7 +223,7 @@
       .tgmenu__main-menu ul li a,
       .mobile-menu .navigation li a {
         font-family: 'Poppins', sans-serif !important;
-        font-weight: 500 !important;
+        font-weight: 400 !important;
       }
 
       /* 3. Main Banners & Headings (Poppins Bold) */
@@ -2026,10 +2026,6 @@
         padding: 4px 0 !important;
       }
 
-      #sticky-header.sticky-menu {
-        animation: 300ms ease-out 0s 1 both fadeInDown;
-      }
-
       #sticky-header .logo {
         flex: 0 0 auto;
       }
@@ -2087,6 +2083,101 @@
     @media (max-width: 575.98px) {
       #our_courses .courses__explore-wrap {
         margin-top: 35px;
+      }
+    }
+  </style>
+  <style>
+    #sticky-header .logo,
+    #sticky-header .logo a {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #sticky-header .logo img {
+      display: block;
+      max-height: none;
+    }
+
+    #sticky-header .tgmenu__action .header-btn .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.12 !important;
+    }
+
+    #sticky-header .tgmenu__action > ul {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    #sticky-header .tgmenu__action > ul li.login-btn {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    #sticky-header .tgmenu__action .fa-phone {
+      font-family: FontAwesome !important;
+      font-weight: 400 !important;
+    }
+
+    header .fa-facebook-f::before {
+      content: "\f09a" !important;
+    }
+
+    #sticky-header .tgmenu__action {
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 1199.98px) {
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      #sticky-header .tgmenu__nav {
+        flex-wrap: nowrap;
+        min-height: 52px;
+      }
+
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+
+    #sticky-header.tg-header__area.sticky-menu {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    #sticky-header.tg-header__area.sticky-menu,
+    #sticky-header.tg-header__area.sticky-menu-entering,
+    #sticky-header.tg-header__area.sticky-menu-leaving,
+    #sticky-header.tg-header__area.sticky-menu-settled {
+      animation: none !important;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    #sticky-header.sticky-menu-entering,
+    #sticky-header.sticky-menu-leaving {
+      transform: translate3d(0, -100%, 0);
+      opacity: 0;
+    }
+
+    #sticky-header.sticky-menu-settled {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #sticky-header.tg-header__area.sticky-menu,
+      #sticky-header.tg-header__area.sticky-menu-entering,
+      #sticky-header.tg-header__area.sticky-menu-leaving,
+      #sticky-header.tg-header__area.sticky-menu-settled {
+        transition: none;
       }
     }
   </style>
