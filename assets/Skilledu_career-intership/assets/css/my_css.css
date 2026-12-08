@@ -35,7 +35,7 @@
 }
 
 .QR_parent_my img {
-  background: linear-gradient(90deg, rgba(255, 194, 36, 1) 0%, rgba(87, 81, 225, 1) 100%);
+  background: linear-gradient(90deg, rgba(255, 194, 36, 1) 0%, rgba(11, 102, 195, 1) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,8 +122,8 @@ p.achievw-card {
 }
 
 #certification-form .form-control:focus {
-  border-color: #5751e1;
-  box-shadow: 0 0 10px rgba(87, 81, 225, 0.3);
+  border-color: #0B66C3;
+  box-shadow: 0 0 10px rgba(11, 102, 195, 0.3);
 }
 
 #certification-form textarea {
@@ -140,7 +140,7 @@ p.achievw-card {
 }
 
 #certification-form button:hover {
-  background-color: #5751e1;
+  background-color: #0B66C3;
   color: #ffffff;
 }
 
@@ -289,13 +289,13 @@ p.achievw-card {
 }
 
 .fact__content-wrap .arrow-btn {
-  background: #5751e1;
+  background: #0B66C3;
   color: #ffffff;
   padding: 16px 36px;
   border-radius: 50px;
   font-weight: 600;
   font-size: 16px;
-  box-shadow: 0 10px 25px rgba(87, 81, 225, 0.28);
+  box-shadow: 0 10px 25px rgba(11, 102, 195, 0.28);
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -328,8 +328,8 @@ p.achievw-card {
 
 .fact__item-two:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(87, 81, 225, 0.12);
-  border-color: #dcdffd;
+  box-shadow: 0 18px 40px rgba(11, 102, 195, 0.12);
+  border-color: #B5B5C3;
 }
 
 .fact__item-two::before {
@@ -337,7 +337,7 @@ p.achievw-card {
 }
 
 .fact__item-two .count {
-  color: #5751e1 !important;
+  color: #0B66C3 !important;
   font-size: 68px;
   line-height: 1;
   font-weight: 700;
@@ -483,12 +483,12 @@ p.achievw-card {
   gap: 8px;
   padding: 6px 16px;
   border-radius: 30px;
-  background: #efeefe;
-  color: #5751e1;
+  background: #F7F7F9;
+  color: #0B66C3;
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 18px;
-  border: 1px solid rgba(87, 81, 225, 0.2);
+  border: 1px solid rgba(11, 102, 195, 0.2);
 }
 
 .docker__tag-badge i {
@@ -506,7 +506,7 @@ p.achievw-card {
 
 .docker__title .position-relative {
   display: inline-block;
-  color: #5751e1;
+  color: #0B66C3;
 }
 
 .docker__title .position-relative svg {
@@ -568,14 +568,14 @@ p.achievw-card {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 16px rgba(87, 81, 225, 0.06);
-  border: 1px solid #e6e4f0;
+  box-shadow: 0 4px 16px rgba(11, 102, 195, 0.06);
+  border: 1px solid #B5B5C3;
   transition: all 0.3s ease;
 }
 
 .docker__feature-pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(87, 81, 225, 0.12);
+  box-shadow: 0 8px 20px rgba(11, 102, 195, 0.12);
   border-color: #cbd5e1;
 }
 
@@ -591,7 +591,7 @@ p.achievw-card {
 }
 
 .docker__feature-icon.icon-code {
-  background: #5751e1;
+  background: #0B66C3;
 }
 
 .docker__feature-icon.icon-rocket {
@@ -600,7 +600,7 @@ p.achievw-card {
 }
 
 .docker__feature-icon.icon-users {
-  background: #5751e1;
+  background: #0B66C3;
 }
 
 .docker__feature-info {
@@ -635,7 +635,7 @@ p.achievw-card {
   height: 100%;
   top: 5%;
   left: 5%;
-  background: radial-gradient(circle at center, rgba(87, 81, 225, 0.15) 0%, rgba(255, 194, 36, 0.12) 50%, transparent 75%);
+  background: radial-gradient(circle at center, rgba(11, 102, 195, 0.15) 0%, rgba(255, 194, 36, 0.12) 50%, transparent 75%);
   filter: blur(28px);
   z-index: 0;
   pointer-events: none;
@@ -658,7 +658,7 @@ p.achievw-card {
   border-radius: 24px;
   overflow: hidden;
   border: 4px solid #ffffff;
-  box-shadow: 0 20px 48px rgba(87, 81, 225, 0.15), 0 4px 14px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 20px 48px rgba(11, 102, 195, 0.15), 0 4px 14px rgba(0, 0, 0, 0.04);
   z-index: 1;
 }
 
@@ -685,7 +685,7 @@ p.achievw-card {
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 12px 30px rgba(87, 81, 225, 0.14), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 30px rgba(11, 102, 195, 0.14), 0 2px 6px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(225, 239, 252, 0.9);
   z-index: 3;
   animation: dockerBadgeFloat 4.5s ease-in-out infinite;
@@ -897,7 +897,7 @@ p.achievw-card {
     display: block !important;
     font-size: 26px !important;
     cursor: pointer !important;
-    color: var(--tg-theme-primary, #5751e1) !important;
+    color: var(--tg-theme-primary, #0B66C3) !important;
     padding: 6px !important;
   }
 }
@@ -1790,7 +1790,7 @@ p.achievw-card {
 }
 
 .QR_parent_my img{
-  background: linear-gradient(90deg, rgba(255, 194, 36, 1) 0%, rgba(87, 81, 225, 1) 100%);
+  background: linear-gradient(90deg, rgba(255, 194, 36, 1) 0%, rgba(11, 102, 195, 1) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1967,8 +1967,8 @@ p.achievw-card {
 }
 
 #certification-form .form-control:focus {
-  border-color: #5751e1;
-  box-shadow: 0 0 10px rgba(87, 81, 225, 0.3);
+  border-color: #0B66C3;
+  box-shadow: 0 0 10px rgba(11, 102, 195, 0.3);
 }
 
 #certification-form textarea {
@@ -1985,7 +1985,7 @@ p.achievw-card {
 }
 
 #certification-form button:hover {
-  background-color: #5751e1;
+  background-color: #0B66C3;
   color: #ffffff;
 }
 .error-message {
@@ -2079,14 +2079,14 @@ border-radius: 15px;
     height: 17px;
     flex: 0 0 17px;
     margin: 0;
-    accent-color: #5751f5;
+    accent-color: #0B66C3;
     cursor: pointer;
 }
 
 #our_courses .sk-show-more {
     border: 0;
     background: transparent;
-    color: #5751f5;
+    color: #0B66C3;
     font-size: 15px;
     font-weight: 600;
     padding: 3px 0;
@@ -2127,7 +2127,7 @@ border-radius: 15px;
 #our_courses #skSortCourses {
     min-height: 42px;
     padding: 8px 12px;
-    border: 1px solid #dedee8;
+    border: 1px solid #B5B5C3;
     border-radius: 5px;
     background: #fff;
     color: #161439;
@@ -2140,15 +2140,15 @@ border-radius: 15px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #5751f5;
+    border: 1px solid #0B66C3;
     border-radius: 4px;
     background: #fff;
-    color: #5751f5;
+    color: #0B66C3;
     cursor: pointer;
 }
 
 #our_courses .sk-view-button.active {
-    background: #5751f5;
+    background: #0B66C3;
     color: #fff;
 }
 
@@ -2162,7 +2162,7 @@ border-radius: 15px;
 #our_courses .sk-course-card {
     min-width: 0;
     height: 100%;
-    border: 1px solid #c9c9d7;
+    border: 1px solid #B5B5C3;
     border-radius: 11px;
     padding: 26px;
     background: #fff;
@@ -2291,8 +2291,8 @@ border-radius: 15px;
 @media (max-width: 991.98px) {
   .about-area-four .about__content-four .about__content-inner .about__info-list-item i {
     background: #f7b731 !important;
-    color: #1e1b4b !important;
-    border: 1px solid #282568 !important;
+    color: #000000 !important;
+    border: 1px solid #0B66C3 !important;
     box-shadow: 4px 3px 0 rgba(0, 0, 0, 0.25) !important;
   }
 }
@@ -2370,8 +2370,8 @@ border-radius: 15px;
 .tgmobile__menu .navigation li.active > a,
 .tgmobile__menu .navigation li > a:hover,
 .tgmobile__menu .navigation li > a:focus {
-  color: #5751e1 !important;
-  background: #f8f7ff !important;
+  color: #0B66C3 !important;
+  background: #FFFFFF !important;
   padding-left: 28px !important;
 }
 
@@ -2382,8 +2382,8 @@ border-radius: 15px;
 
 .tgmobile__menu .navigation li ul li.active > a,
 .tgmobile__menu .navigation li ul li > a:hover {
-  color: #5751e1 !important;
-  background: #f8f7ff !important;
+  color: #0B66C3 !important;
+  background: #FFFFFF !important;
 }
 
 .tgmobile__menu .navigation li.menu-item-has-children .dropdown-btn {
@@ -2403,7 +2403,7 @@ border-radius: 15px;
 }
 
 .tgmobile__menu .navigation li.menu-item-has-children .dropdown-btn.open {
-  background-color: #5751e1 !important;
+  background-color: #0B66C3 !important;
   color: #ffffff !important;
 }
 
@@ -2427,9 +2427,9 @@ border-radius: 15px;
 }
 
 .tgmobile__menu .close-btn:hover {
-  background-color: #5751e1 !important;
+  background-color: #0B66C3 !important;
   color: #ffffff !important;
-  border-color: #5751e1 !important;
+  border-color: #0B66C3 !important;
 }
 
 .tgmobile__menu .social-links ul.list-wrap {
@@ -2454,9 +2454,9 @@ border-radius: 15px;
 }
 
 .tgmobile__menu .social-links ul.list-wrap li a:hover {
-  background: #5751e1 !important;
+  background: #0B66C3 !important;
   color: #ffffff !important;
-  border-color: #5751e1 !important;
+  border-color: #0B66C3 !important;
 }
 
 /* Fix 5: Raise course-card topic tags to 14px below 767.98px using scoped ID specificity without !important */

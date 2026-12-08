@@ -59,6 +59,9 @@
 
 .brand-area.brand-area-two .marquee_mode.lang_stripe .brand__item a img.lang_st {
   height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .courses__curriculum-wrap .course-item .item-name.item-name1::before {
@@ -943,15 +946,18 @@ p.achievw-card {
   }
 
   .hero-sparkle.top-sparkle {
-    position: absolute;
-    top: -36px;
-    left: 0;
+    position: absolute !important;
+    top: -22px !important;
+    left: 15px !important;
     align-self: auto;
     width: 34px;
     height: 34px;
     flex: 0 0 34px;
+    display: block !important;
+    visibility: visible !important;
+    z-index: 5 !important;
     margin: 0 !important;
-    animation: none !important;
+    animation: sparklePulse 3s ease-in-out infinite alternate !important;
   }
 
   .hero-sparkle.top-sparkle svg {
@@ -960,7 +966,6 @@ p.achievw-card {
     height: 34px;
     margin: 0 !important;
     transform-origin: center;
-    animation: none !important;
   }
 
   .hero-card {
@@ -1078,7 +1083,8 @@ p.achievw-card {
 
 @media (max-width: 575.98px) {
   .hero-sparkle.top-sparkle {
-    left: 36px;
+    top: -20px !important;
+    left: 10px !important;
   }
 }
 
@@ -1542,20 +1548,42 @@ p.achievw-card {
   }
 }
 
-/* 8. SSS Section */
+/* 8. SSS & SMS Sections */
 @media (max-width: 991.98px) {
-  #sms .tg-button-wrap {
+  #sms .work__content,
+  #sss .work__content {
+    overflow: visible !important;
+  }
+
+  #sms .tg-button-wrap,
+  #sss .tg-button-wrap {
     display: flex !important;
     justify-content: center !important;
+    width: 100%;
+    padding: 0 8px 12px !important;
+    margin-bottom: 16px !important;
+    overflow: visible !important;
+    box-sizing: border-box;
   }
 
-  #sss .tg-button-wrap {
+  #sms .tg-button-wrap .btn.arrow-btn,
+  #sss .tg-button-wrap .btn.arrow-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .choose__content-four>.btn-four,
+  .choose__content-four .hero-cta-wrap {
+    display: flex !important;
     justify-content: center !important;
-  }
-
-  .choose__content-four>.btn-four {
-    display: table;
-    margin: 20px auto !important;
+    margin: 25px auto 0 !important;
   }
 
   div[style*="padding-left: 71px"] {
@@ -1567,6 +1595,21 @@ p.achievw-card {
   div[style*="margin-left: -50px"] {
     margin-left: 0 !important;
     margin-top: 30px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #sms .tg-button-wrap,
+  #sss .tg-button-wrap {
+    padding: 0 8px 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  #sms .tg-button-wrap .btn.arrow-btn,
+  #sss .tg-button-wrap .btn.arrow-btn {
+    padding: 13px 22px !important;
+    font-size: 14px !important;
+    max-width: calc(100% - 8px);
   }
 }
 
@@ -1733,6 +1776,13 @@ p.achievw-card {
     padding-right: 15px !important;
     text-align: center !important;
     margin-bottom: 15px !important;
+  }
+
+  .cta__area .feedback-points {
+    display: inline-block;
+    text-align: left;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .cta__area .section__title {
@@ -2925,3 +2975,603 @@ img {
     max-width: 100% !important;
   }
 }
+
+/* Ceremony page styles (scoped) */
+:root:where(.ceremony-page) {
+      --tg-body-font-family: 'Inter', sans-serif;
+      --tg-heading-font-family: 'Poppins', sans-serif;
+      --tg-theme-primary: #0b66c3;
+      --tg-theme-secondary: #090454;
+      --tg-theme-accent: #ffc224;
+      --tg-heading-color: #161439;
+      --tg-body-color: #52565b;
+      --sk-navy-dark: #0c0a2a;
+      --sk-navy-deep: #090454;
+      --sk-yellow: #ffc224;
+      --sk-yellow-hover: #f7b81b;
+      --sk-blue: #0b66c3;
+      --sk-text-dark: #161439;
+    }
+
+    :where(html.ceremony-page), :where(html.ceremony-page) *,
+      :where(html.ceremony-page)::before, :where(html.ceremony-page) *::before,
+      :where(html.ceremony-page)::after, :where(html.ceremony-page) *::after {
+      box-sizing: border-box;
+    }
+
+    html:where(.ceremony-page) {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    :where(html.ceremony-page) body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      position: relative;
+      font-family: var(--tg-body-font-family);
+      color: var(--tg-body-color);
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    :where(html.ceremony-page) h1,
+      :where(html.ceremony-page) h2,
+      :where(html.ceremony-page) h3,
+      :where(html.ceremony-page) h4,
+      :where(html.ceremony-page) h5,
+      :where(html.ceremony-page) h6,
+      :where(html.ceremony-page) .section__title .title,
+      :where(html.ceremony-page) .breadcrumb__content .title {
+      font-family: var(--tg-heading-font-family);
+      font-weight: 700;
+      color: var(--tg-heading-color);
+    }
+
+    :where(html.ceremony-page) p,
+      :where(html.ceremony-page) .section__title p,
+      :where(html.ceremony-page) .section__title .desc,
+      :where(html.ceremony-page) .ceremony-hero__intro {
+      font-family: var(--tg-body-font-family);
+      font-weight: 400;
+    }
+
+    :where(html.ceremony-page) .section__title .sub-title,
+      :where(html.ceremony-page) .copy-right-text,
+      :where(html.ceremony-page) .footer__link ul li a,
+      :where(html.ceremony-page) .footer__content p {
+      font-family: var(--tg-body-font-family);
+      font-weight: 500;
+    }
+
+    :where(html.ceremony-page) img,
+      :where(html.ceremony-page) iframe,
+      :where(html.ceremony-page) video,
+      :where(html.ceremony-page) svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    :where(html.ceremony-page) main.main-area.fix.ceremony-page,
+      :where(html.ceremony-page) main.main-area.ceremony-page {
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      overflow: clip visible !important;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       Breadcrumb banner with title, navigation & decorative shapes
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-hero.breadcrumb__bg {
+      padding: 90px 0;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) .ceremony-hero__intro {
+      margin: 12px 0 0;
+      color: #587084;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    :where(html.ceremony-page) .breadcrumb__shape-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden !important;
+      max-width: 100% !important;
+      pointer-events: none;
+    }
+
+    :where(html.ceremony-page) .breadcrumb__shape-wrap img:nth-child(5) {
+      max-width: 100% !important;
+      right: 0 !important;
+    }
+
+    /* ==========================================================================
+       4. MAIN GALLERY CONTAINER
+       Section title, 2-column layout wrapper and content area
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-showcase-gallery {
+      padding: 40px 0 90px;
+      background: #f8fbfe;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) .ceremony-main-heading.section__title {
+      margin-bottom: 40px;
+    }
+
+    :where(html.ceremony-page) .ceremony-main-heading .sub-title {
+      display: inline-block;
+      line-height: 1.62;
+      background: #d6ecfa;
+      border-radius: 30px;
+      padding: 3px 16px;
+      font-family: var(--tg-body-font-family);
+      font-weight: 500;
+      color: var(--tg-theme-primary);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 0 0 14px;
+    }
+
+    :where(html.ceremony-page) .ceremony-main-heading .sub-title i {
+      font-size: 13px;
+      color: var(--tg-theme-primary);
+    }
+
+    :where(html.ceremony-page) .ceremony-main-heading .title {
+      font-family: var(--tg-heading-font-family);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.33;
+      letter-spacing: -0.75px;
+      text-transform: capitalize;
+      color: var(--tg-heading-color);
+      margin: 0 0 12px;
+    }
+
+    :where(html.ceremony-page) .ceremony-main-heading .desc {
+      font-family: var(--tg-body-font-family);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--tg-body-color);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 2-Column Layout: Left Sticky Navigation (60px) + Right Galleries */
+    :where(html.ceremony-page) .ceremony-layout-wrapper {
+      display: grid;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) .ceremony-content-area {
+      min-width: 0;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) .ceremony-showcase-block {
+      scroll-margin-top: 110px;
+      margin-bottom: 56px;
+    }
+
+    :where(html.ceremony-page) .ceremony-showcase-block:last-child {
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       5. CEREMONY NAVIGATION SIDEBAR
+       Vertical sticky navigation rail on left with simple circular buttons 1, 2, 3
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-sidebar-nav {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 100px;
+      z-index: 20;
+      width: 100%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    :where(html.ceremony-page) .ceremony-nav-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    :where(html.ceremony-page) .ceremony-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #dcebf8;
+      text-decoration: none;
+      color: var(--tg-heading-color);
+      font-family: var(--tg-heading-font-family);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(9, 4, 84, 0.05);
+      box-sizing: border-box;
+    }
+
+    :where(html.ceremony-page) .ceremony-nav-btn:hover {
+      background: #f0f7fd;
+      border-color: var(--tg-theme-primary);
+      color: var(--tg-theme-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.2);
+    }
+
+    :where(html.ceremony-page) .ceremony-nav-btn.active {
+      background: var(--tg-theme-primary);
+      border-color: var(--tg-theme-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(11, 102, 195, 0.35);
+      transform: none;
+    }
+
+    :where(html.ceremony-page) .ceremony-nav-btn.active:hover {
+      background: #0954a5;
+      border-color: #0954a5;
+      color: #ffffff;
+      transform: none;
+    }
+
+    /* Keyboard Focus-Visible Accessibility */
+    :where(html.ceremony-page) .ceremony-nav-btn:focus-visible {
+      outline: 3px solid var(--tg-theme-primary);
+      outline-offset: 2px;
+    }
+
+    :where(html.ceremony-page) .ceremony-card:focus-visible {
+      outline: 3px solid var(--tg-theme-primary);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+
+    /* ==========================================================================
+       6. CEREMONY SECTION HEADINGS
+       Clean heading bar with icon, title, and photo count badge
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-main-heading .title,
+      :where(html.ceremony-page) .section__title.ceremony-main-heading .title {
+      font-size: 32px;
+      line-height: 1.3;
+      color: var(--tg-theme-secondary);
+      font-family: var(--tg-heading-font-family);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    :where(html.ceremony-page) .ceremony-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #eaf3fb;
+    }
+
+    :where(html.ceremony-page) .ceremony-section-header__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    :where(html.ceremony-page) .ceremony-section-header__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--tg-theme-secondary);
+      color: var(--tg-theme-accent);
+      border-radius: 8px;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    :where(html.ceremony-page) .ceremony-section-header__title {
+      font-family: var(--tg-heading-font-family);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tg-theme-secondary);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    :where(html.ceremony-page) .ceremony-section-header__count {
+      font-family: var(--tg-body-font-family);
+      font-size: 12px;
+      font-weight: 600;
+      background: #eaf3fb;
+      color: var(--tg-theme-primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       7. CEREMONY SHOWCASE GALLERY GRID (COLLAGE LAYOUT)
+       Exact diagram layout:
+       - Image 1 (50% width on left spanning 2 rows)
+       - Images 2 & 3 (right row 1)
+       - Images 4 & 5 (right row 2)
+       - Images 6, 7, 8, 9 (bottom 4-column row)
+       - Images 10 onwards (continuing 4-column grid)
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       8. IMAGE HOVER EFFECTS AND CARD STYLING
+       Clean card elevations, aspect ratio preservation, hover zoom & overlay
+       ========================================================================== */
+    :where(html.ceremony-page) .ceremony-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(9, 4, 84, 0.06);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    :where(html.ceremony-page) .ceremony-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(9, 4, 84, 0.14);
+    }
+
+    :where(html.ceremony-page) .ceremony-card__inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #eaf3fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    :where(html.ceremony-page) .ceremony-card__img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease-in-out;
+    }
+
+    :where(html.ceremony-page) .ceremony-card:hover .ceremony-card__img {
+      transform: scale(1.04);
+    }
+
+    /* Image 1: Left side approx 50% width spanning 2 columns and 2 rows */
+    :where(html.ceremony-page) .ceremony-gallery-grid>.ceremony-card:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      height: 100%;
+      min-height: 0;
+    }
+
+    :where(html.ceremony-page) .ceremony-gallery-grid>.ceremony-card:first-child .ceremony-card__inner {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+      flex: 1 1 auto;
+      position: relative;
+    }
+
+    :where(html.ceremony-page) .ceremony-gallery-grid>.ceremony-card:first-child .ceremony-card__img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* ==========================================================================
+       CEREMONY 2 PHOTO ARRANGEMENT (EXACT CEREMONY 1 MATCH)
+       Image sizes, widths, heights, grid columns, rows, gaps, spacing & alignment
+       ========================================================================== */
+    :where(html.ceremony-page) #gallery-c2.ceremony-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card {
+      width: 100%;
+      min-height: 0;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card .ceremony-card__inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #eaf3fb;
+      min-height: 0;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card .ceremony-card__img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      height: 100%;
+      min-height: 0;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card:first-child .ceremony-card__inner {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 0;
+      flex: 1 1 auto;
+      position: relative;
+    }
+
+    :where(html.ceremony-page) #gallery-c2>.ceremony-card:first-child .ceremony-card__img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Card Overlay and Captions */
+    :where(html.ceremony-page) .ceremony-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 4, 84, 0.85) 0%, rgba(9, 4, 84, 0.25) 50%, transparent 75%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    :where(html.ceremony-page) .ceremony-card:hover .ceremony-card__overlay {
+      opacity: 1;
+    }
+
+    :where(html.ceremony-page) .ceremony-card__caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    :where(html.ceremony-page) .ceremony-card__tag {
+      font-family: var(--tg-body-font-family);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    :where(html.ceremony-page) .ceremony-card__zoom {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--tg-theme-accent);
+      color: var(--tg-theme-secondary);
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    :where(html.ceremony-page) .ceremony-card:hover .ceremony-card__zoom {
+      transform: scale(1.1);
+    }
+
+    /* ==========================================================================
+       11. LIGHTBOX
+       Magnific Popup customizations for gallery viewing
+       ========================================================================== */
+    :where(html.ceremony-page) .mfp-bg {
+      background: #090454;
+      opacity: 0.94;
+    }
+
+    :where(html.ceremony-page) .mfp-image-holder .mfp-close,
+      :where(html.ceremony-page) .mfp-iframe-holder .mfp-close {
+      color: #ffffff;
+      right: 10px;
+      top: 10px;
+      padding-right: 0;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      text-align: center;
+      font-size: 28px;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    :where(html.ceremony-page) .mfp-image-holder .mfp-close:hover {
+      opacity: 1;
+      transform: scale(1.1);
+      color: var(--tg-theme-accent);
+    }
+
+    :where(html.ceremony-page) .mfp-title {
+      font-family: var(--tg-heading-font-family);
+      font-size: 14px;
+      line-height: 1.4;
+      color: #ffffff;
+      padding-right: 40px;
+    }
+
+    :where(html.ceremony-page) .mfp-counter {
+      font-family: var(--tg-body-font-family);
+      font-size: 12px;
+      color: #b2bbcc;
+    }
+
+    /* ==========================================================================
+12. FOOTER AND BACK TO TOP
+Skilled.U footer layout, widgets, social icons and smooth back-to-top
