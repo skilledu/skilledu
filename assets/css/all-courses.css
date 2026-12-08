@@ -41598,12 +41598,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     #our_courses .sk-course-main .courses__item-thumb {
       width: 100% !important;
       height: auto !important;
-      aspect-ratio: 16 / 9 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: #f8fafc !important;
-      border: 1px solid rgba(0, 0, 0, 0.05) !important;
+      aspect-ratio: 1.46 / 1 !important;
+      display: block !important;
       border-radius: 8px !important;
       overflow: hidden !important;
       margin: 0 0 16px 0 !important;
@@ -41611,15 +41607,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     #our_courses .sk-course-main .courses__item-thumb a.shine__animate-link {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
+      display: block !important;
       width: 100% !important;
       height: 100% !important;
       overflow: hidden !important;
       position: relative !important;
       border-radius: 8px !important;
-      background: transparent !important;
     }
 
     #our_courses .sk-course-main .courses__item-thumb img {
@@ -41627,11 +41620,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       height: 100% !important;
       max-width: 100% !important;
       max-height: 100% !important;
-      object-fit: contain !important;
+      object-fit: cover !important;
       object-position: center !important;
       border-radius: 6px !important;
       display: block !important;
-      aspect-ratio: auto !important;
+      aspect-ratio: 1.46 / 1 !important;
+    }
+
+    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
+    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"] {
+      object-position: 5% center !important;
     }
   }
 
@@ -41649,7 +41647,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     #our_courses .sk-course-main .courses__item-thumb {
       height: auto !important;
-      aspect-ratio: 16 / 9 !important;
+      aspect-ratio: 1.46 / 1 !important;
       margin-bottom: 14px !important;
     }
 
@@ -41658,10 +41656,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       height: 100% !important;
       max-width: 100% !important;
       max-height: 100% !important;
-      object-fit: contain !important;
+      object-fit: cover !important;
       object-position: center !important;
       border-radius: 6px !important;
       display: block !important;
-      aspect-ratio: auto !important;
+      aspect-ratio: 1.46 / 1 !important;
     }
   }

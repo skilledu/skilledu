@@ -2219,6 +2219,22 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="assets/css/course-cta.css" />
+  <style>
+    #home-course-cta .btn:hover,
+    #home-course-cta .btn:focus-visible {
+      color: #ffffff !important;
+      background: #0b66c3 !important;
+      background-color: #0b66c3 !important;
+      border-color: #082a5e !important;
+      box-shadow: 4px 4px 0 0 #082a5e !important;
+    }
+
+    #home-course-cta .btn:hover img,
+    #home-course-cta .btn:focus-visible img {
+      filter: brightness(0) invert(1) !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -6204,8 +6220,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
             
         </section> -->
-    <section class="find-courses" style="padding-top: 0px;">
-      <div class="find-courses-wrapper">
+    <section class="find-courses">
+      <div class="find-courses-wrapper" id="home-course-cta">
         <div class="find-left">
           <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" onerror="this.style.display='none'">
 
@@ -6229,7 +6245,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <h2 style="color: #fff;">Your Learning Journey Starts With Us!</h2>
           <p>Have questions or need support? Connect with our team and get the guidance you need to move forward with confidence.</p>
         </div>
-        <a href="contact.html" target="_blank" class="btn btn-two arrow-btn" style="color: #fff;">
+        <a href="contact.html" target="_blank" class="btn btn-two arrow-btn">
           Contact Us
           <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
         </a>
