@@ -711,6 +711,10 @@ header .fa-facebook-f::before {
   padding: 80px 0 50px !important;
 }
 
+.footer__top .row {
+  row-gap: 0 !important;
+}
+
 .footer__top .row [class*=col-]:nth-child(2) .footer__widget,
 .footer__top .row [class*=col-]:nth-child(3) .footer__widget {
   margin-left: 0 !important;
@@ -794,6 +798,10 @@ header .fa-facebook-f::before {
   color: #ffffff !important;
 }
 
+footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
+  color: #ffffff !important;
+}
+
 .footer__social {
   display: flex !important;
   align-items: center !important;
@@ -817,7 +825,7 @@ header .fa-facebook-f::before {
   border-radius: 50% !important;
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
-  font-size: 16px !important;
+  font-size: 14px !important;
   transition: all 0.3s ease !important;
   text-decoration: none !important;
 }
@@ -863,8 +871,8 @@ header .fa-facebook-f::before {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 12px 25px;
+  flex-wrap: nowrap;
+  gap: 25px;
   margin: 0;
   padding: 0;
 }
@@ -887,15 +895,15 @@ header .fa-facebook-f::before {
 
 @media (max-width: 991.98px) {
   .footer__top {
-    padding: 50px 0 25px !important;
+    padding: 80px 0 50px !important;
   }
 
   .footer__widget {
-    margin-bottom: 35px !important;
+    margin-bottom: 30px !important;
   }
 
   .footer__widget .logo {
-    margin-bottom: 16px !important;
+    margin-bottom: 22px !important;
   }
 
   .logo_footer img,
@@ -905,9 +913,9 @@ header .fa-facebook-f::before {
   }
 
   .footer__widget-title {
-    margin-bottom: 18px !important;
-    padding-bottom: 10px !important;
-    font-size: 19px !important;
+    margin-bottom: 22px !important;
+    padding-bottom: 12px !important;
+    font-size: 20px !important;
   }
 
   .footer__content p {
@@ -916,7 +924,7 @@ header .fa-facebook-f::before {
   }
 
   .footer__link .list-wrap li {
-    margin-bottom: 10px !important;
+    margin-bottom: 12px !important;
   }
 
   .footer__content .list-wrap li {
@@ -924,8 +932,8 @@ header .fa-facebook-f::before {
   }
 
   .footer__social {
-    margin-top: 18px !important;
-    gap: 12px !important;
+    margin-top: 20px !important;
+    gap: 10px !important;
   }
 
   .footer__map-wrapper iframe {
@@ -933,7 +941,7 @@ header .fa-facebook-f::before {
   }
 
   .footer__bottom {
-    padding: 20px 0 !important;
+    padding: 24px 0 !important;
   }
 
   .footer__bottom-menu .list-wrap {
