@@ -2095,6 +2095,10 @@ textarea {
   color: var(--tg-common-color-white);
 }
 
+#sticky-header {
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+
 .sticky-menu {
   position: fixed;
   left: 0;
@@ -2103,8 +2107,8 @@ textarea {
   width: 100%;
   z-index: 99;
   background: var(--tg-common-color-white);
-  -webkit-animation: 1000ms ease-in-out 0s normal none 1 running fadeInDown;
-  animation: 1000ms ease-in-out 0s normal none 1 running fadeInDown;
+  -webkit-animation: 300ms ease-out 0s 1 both fadeInDown;
+  animation: 300ms ease-out 0s 1 both fadeInDown;
   -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
   box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
   border-radius: 0;
@@ -4356,8 +4360,8 @@ textarea {
     display: -ms-flexbox;
     display: -webkit-flex;
     display: flex;
-    justify-content: center;
-    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
   }
 }
 
@@ -4407,12 +4411,8 @@ textarea {
 @media (max-width: 767.98px) {
   .courses__nav .courses-button-prev {
     position: relative;
-    -webkit-transform: translateY(0);
-    -moz-transform: translateY(0);
-    -ms-transform: translateY(0);
-    -o-transform: translateY(0);
-    transform: translateY(0);
-    left: 0;
+    transform: none;
+    left: auto;
   }
 }
 
@@ -4474,12 +4474,8 @@ textarea {
 @media (max-width: 767.98px) {
   .courses__nav .courses-button-next {
     position: relative;
-    -webkit-transform: translateY(0);
-    -moz-transform: translateY(0);
-    -ms-transform: translateY(0);
-    -o-transform: translateY(0);
-    transform: translateY(0);
-    right: 0;
+    transform: none;
+    right: auto;
   }
 }
 
@@ -9639,6 +9635,7 @@ textarea {
   line-height: 1;
 }
 
+
 .blog__post-meta .list-wrap li i {
   font-size: 20px;
   color: var(--tg-theme-primary);
@@ -9647,7 +9644,7 @@ textarea {
 
 .blog__post-meta .list-wrap li a {
   color: var(--tg-body-color);
-  margin-left: 5px;
+  margin-left:1px;
 }
 
 .blog__post-meta .list-wrap li a:hover {
@@ -11978,12 +11975,12 @@ i.fa-whatsapp {
 }
 
 .tgmenu__action > ul {
-  padding-bottom: 8px !important;
+  padding-bottom: 0 !important;
   padding-right: 10px !important;
 }
 
 .tgmenu__action > ul li.login-btn {
-  margin-bottom: 2px !important;
+  margin-bottom: 0 !important;
   padding-right: 6px !important;
 }
 

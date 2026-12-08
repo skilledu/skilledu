@@ -1,102 +1,289 @@
 <!doctype html>
+
 <html class="no-js" lang="en">
 
 <head>
+
     <meta charset="utf-8">
+
     <meta http-equiv="x-ua-compatible" content="ie=edge">
+
     <title>Contact SkillEdU Academy | Enroll, Visit, or Get in Touch</title>
+
   <meta name="description" content="Connect with SkillEdU admissions, course advisors, and technical trainers. Visit our Ujjain academy campus, call our desk, or request a counseling call.">
+
   <link rel="canonical" href="https://skilledu.in/contact.html">
-  
+
   <!-- Open Graph / Social Media Meta -->
+
   <meta property="og:type" content="website">
+
   <meta property="og:site_name" content="SkillEdU Academy">
+
   <meta property="og:title" content="Contact SkillEdU Academy | Enroll, Visit, or Get in Touch">
+
   <meta property="og:description" content="Connect with SkillEdU admissions, course advisors, and technical trainers. Visit our Ujjain academy campus, call our desk, or request a counseling call.">
+
   <meta property="og:url" content="https://skilledu.in/contact.html">
+
   <meta property="og:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
 
   <!-- Twitter Cards -->
+
   <meta name="twitter:card" content="summary_large_image">
+
   <meta name="twitter:title" content="Contact SkillEdU Academy | Enroll, Visit, or Get in Touch">
+
   <meta name="twitter:description" content="Connect with SkillEdU admissions, course advisors, and technical trainers. Visit our Ujjain academy campus, call our desk, or request a counseling call.">
+
   <meta name="twitter:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
+
      <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link rel="icon" type="image/x-icon" href="assets/img/favicon/skilledU_Icon.png">
 
     <!-- CSS here -->
+
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
     <link rel="stylesheet" href="assets/css/animate.min.css">
+
     <link rel="stylesheet" href="assets/css/magnific-popup.css">
+
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+
     <link rel="stylesheet" href="assets/css/flaticon-skillgro.css">
+
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+
     <link rel="stylesheet" href="assets/css/default-icons.css">
+
     <link rel="stylesheet" href="assets/css/select2.min.css">
+
     <link rel="stylesheet" href="assets/css/odometer.css">
+
     <link rel="stylesheet" href="assets/css/aos.css">
+
     <link rel="stylesheet" href="assets/css/spacing.css">
+
     <link rel="stylesheet" href="assets/css/tg-cursor.css">
+
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- additional css  -->
+
     <link rel="stylesheet" href="assets/css/my_css.css">
 
     <!-- font awesome icons  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <style>
-        .footer__content .list-wrap li a.f_contact {
-            color: #ffc224 !important;
-        }
-        .footer__content .list-wrap li a.f_contact:hover {
-            color: #1c1ab8 !important;
-        }
-/*.footer__widget .footer__contact-content .footer__content .list-wrap a.f_contact {*/
-/*    color: red !important;*/
-/*}*/
 
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <style>
+
+        .footer__content .list-wrap li a.f_contact {
+
+            color: #ffc224 !important;
+
+        }
+
+        .footer__content .list-wrap li a.f_contact:hover {
+
+            color: #1c1ab8 !important;
+
+        }
+
+        /* Contact Form Styles */
+
+        .contact-form-wrap .form-grp input,
+
+        .contact-form-wrap .form-grp textarea {
+
+            background-color: #ffffff !important;
+
+            border: 1px solid #E1E4E7 !important;
+
+        }
+
+        .contact-form-wrap .form-grp input:focus,
+
+        .contact-form-wrap .form-grp textarea:focus {
+
+            background-color: #ffffff !important;
+
+            border-color: var(--tg-theme-primary, #0b66c3) !important;
+
+            outline: 1px solid var(--tg-theme-primary, #0b66c3) !important;
+
+        }
+
+        .contact-form-wrap .form-grp label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            color: var(--tg-heading-color, #161439);
+
+            font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
+
+        }
+
+        .contact-form-wrap .form-grp label .required {
+
+            color: #dc3545;
+
+        }
+
+        .contact-form-wrap .ajax-response {
+
+            display: none;
+
+            margin-top: 20px !important;
+
+            padding: 14px 18px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            line-height: 1.5;
+
+        }
+
+        .contact-form-wrap .ajax-response.success {
+
+            display: block;
+
+            color: #0f5132;
+
+            background-color: #d1e7dd;
+
+            border: 1px solid #badbcc;
+
+        }
+
+        .contact-form-wrap .ajax-response.error {
+
+            display: block;
+
+            color: #842029;
+
+            background-color: #f8d7da;
+
+            border: 1px solid #f5c2c7;
+
+        }
+
+        .contact-form-wrap .btn.loading {
+
+            pointer-events: none;
+
+            opacity: 0.85;
+
+        }
+
+        /* Submit Message button - match View All Blogs styling */
+        #submit-btn {
+
+            background: var(--tg-theme-primary) !important;
+
+            border: none !important;
+
+            color: var(--tg-common-color-white) !important;
+
+        }
+
+        #submit-btn:hover,
+
+        #submit-btn:focus-visible {
+
+            background: var(--tg-theme-secondary) !important;
+
+            border: none !important;
+
+            color: #000000 !important;
+
+            border-color: transparent !important;
+
+        }
+
+        </style>
+
   <!-- Schema.org Structured Data -->
+
   <script type="application/ld+json">
+
 {
+
   "@context": "https://schema.org",
+
   "@type": "WebPage",
+
   "name": "Contact SkillEdU Academy | Enroll, Visit, or Get in Touch",
+
   "description": "Connect with SkillEdU admissions, course advisors, and technical trainers. Visit our Ujjain academy campus, call our desk, or request a counseling call.",
+
   "url": "https://skilledu.in/contact.html"
+
 }
+
   </script>
+<link rel="stylesheet" href="assets/css/global-header-footer.css" />
+
 </head>
 
 <body>
+
   <h1 class="visually-hidden">Contact SkillEdU Academy & Talk with Our Course Counselors</h1>
+
   <!--Preloader-->
+
   <div id="preloader">
+
     <div id="loader" class="loader">
+
       <div class="loader-container">
+
         <div class="loader-icon">
+
           <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" />
+
         </div>
+
       </div>
+
     </div>
+
   </div>
+
   <!--Preloader-end -->
 
   <!-- Scroll-top -->
+
   <button class="scroll__top scroll-to-target" data-target="html" aria-label="Scroll to top of page">
+
     <i class="tg-flaticon-arrowhead-up"></i>
+
   </button>
+
   <!-- Scroll-top-end-->
 
   <!-- header-area -->
+
   <header>
     <div class="tg-header__top">
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap">
+            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
               <li>
                 <img src="assets/img/icons/map_marker.svg" alt="Icon" />
                 <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
@@ -109,7 +296,7 @@
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right">
+            <div class="tg-header__top-right" style="margin-right: 20px;">
               <div class="tg-header__phone">
                 <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
@@ -125,10 +312,12 @@
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                      class="fab fa-linkedin-in"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a>
+                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i
+                      class="fab fa-instagram"></i></a>
                 </li>
               </ul>
             </div>
@@ -137,33 +326,34 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1" style="height: 81px;">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
-          <div class="col-12" style="margin-top: -13px;">
+          <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      style="margin-left: 20px;" /></a>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex"
-                  style="margin-top: 10px;">
+                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
+                 
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                    <li class="active menu-item">
+                    <li class="menu-item">
                       <a href="contact.html">Contact US</a>
                     </li>
                     <li class="menu-item">
-                      <a href="sms.html">SMS</a>
+                      <a href="ceremony.html">Events</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap">
+                  <ul class="list-wrap" style="margin-right: 20px;">
 
                     <li class="header-btn login-btn">
                       <a href="tel:+918989099962" class="btn">
@@ -187,7 +377,8 @@
                 <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
+                      alt="Logo" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -204,9 +395,10 @@
                           class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                          class="fab fa-linkedin-in"></i></a>
                     </li>
                     <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                   </ul>
@@ -220,99 +412,264 @@
       </div>
     </div>
   </header>
+
   <!-- header-area-end -->
 
   <!-- main-area -->
+
   <main class="main-area fix">
 
         <!-- breadcrumb-area -->
+
         <section class="breadcrumb__area breadcrumb__bg bread_bg" >
+
             <div class="container">
+
                 <div class="row">
+
                     <div class="col-12">
+
                         <div class="breadcrumb__content">
+
                             <h3 class="title">Contact With Us</h3>
+
                             <nav class="breadcrumb">
+
                                 <span property="itemListElement" typeof="ListItem">
+
                                     <a href="index.html">Home</a>
+
                                 </span>
+
                                 <span class="breadcrumb-separator"><i class="fas fa-angle-right"></i></span>
+
                                 <span property="itemListElement" typeof="ListItem">Contact Us</span>
+
                             </nav>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
             <div class="breadcrumb__shape-wrap">
+
                 <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown">
+
                 <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300">
+
                 <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400">
+
                 <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400">
+
                 <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400">
+
             </div>
+
         </section>
+
         <!-- breadcrumb-area-end -->
 
         <!-- contact-area -->
+
         <section class="contact-area section-py-120">
+
             <div class="container">
+
                 <div class="row">
+
                     <div class="col-lg-4">
+
                         <div class="contact-info-wrap">
+
                             <ul class="list-wrap">
+
                                 <li>
+
                                     <div class="icon">
+
                                         <img src="assets/img/icons/map.svg" alt="img" class="injectable">
+
                                     </div>
+
                                     <div class="content">
+
                                         <h4 class="title">Address</h4>
+
                                         <p>201, Navkar Complex Teen Batti Chauraha, Ujjain, Madhya Pradesh 456010</p>
+
                                     </div>
+
                                 </li>
+
                                 <li>
+
                                     <div class="icon">
+
                                         <img src="assets/img/icons/contact_phone.svg" alt="img" class="injectable">
+
                                     </div>
+
                                     <div class="content">
+
                                         <h4 class="title">Phone</h4>
+
                                         <a href="tel:+918989099962">+91 89890 99962</a>
+
                                         <!-- <a href="tel:+918989099962">+91 88897 30993</a> -->
+
                                     </div>
+
                                 </li>
+
                                 <li>
+
                                     <div class="icon">
+
                                         <img src="assets/img/icons/emial.svg" alt="img" class="injectable">
+
                                     </div>
+
                                     <div class="content">
+
                                         <h4 class="title">E-mail Address</h4>
+
                                         <a href="mailto:info@skilledu.in">info@skilledu.in</a>
+
                                         <!-- <a href="mailto:info@skilledu.in">info@skilledu.in</a> -->
+
                                     </div>
+
                                 </li>
+
+                                <li>
+
+                                    <div class="icon">
+
+                                        <img src="assets/img/icons/calendar.svg" alt="img" class="injectable">
+
+                                    </div>
+
+                                    <div class="content">
+
+                                        <h4 class="title">Business Hours</h4>
+
+                                        <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+
+                                        <p>Sunday: Closed</p>
+
+                                    </div>
+
+                                </li>
+
                             </ul>
+
                         </div>
+
                     </div>
-                    <!-- contact-map -->
+
+                    <!-- contact-form -->
+
                     <div class="col-lg-8">
-                        <div class="contact-map contact-map-my mt-0">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                            <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.789967024331!2d75.79115987520692!3d23.177864610515304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3963746e12ce4aa3%3A0xa1750b64d2e93edc!2sNavkar%20Complex!5e0!3m2!1sen!2sin!4v1715408806345!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>  -->
+
+                        <div class="contact-form-wrap">
+
+                            <h4 class="title">Send Us Message</h4>
+
+                            <p>Your email address will not be published. Required fields are marked *</p>
+
+                            <form id="contact-form" action="mail.php" method="POST">
+
+                                <div class="row">
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-grp">
+
+                                            <label for="name">Full Name <span class="required">*</span></label>
+
+                                            <input type="text" id="name" name="name" placeholder="Enter your full name *" required>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-grp">
+
+                                            <label for="email">Email Address <span class="required">*</span></label>
+
+                                            <input type="email" id="email" name="email" placeholder="Enter your email address *" required>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-12">
+
+                                        <div class="form-grp">
+
+                                            <label for="phone">Phone Number <span class="required">*</span></label>
+
+                                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number *" required>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-grp">
+
+                                    <label for="message">Message <span class="required">*</span></label>
+
+                                    <textarea id="message" name="message" placeholder="Type your message here *" required></textarea>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-two arrow-btn" id="submit-btn">
+
+                                    <span>Submit Message</span>
+
+                                    <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable">
+
+                                </button>
+
+                                                        </form>
+                            <p class="ajax-response mb-0"></p>
                         </div>
                     </div>
-                    <!-- contact-map-end -->
-               
+                    <!-- contact-form-end -->
                 </div>
-                
+
+                <!-- contact-map -->
+
+                <div class="contact-map contact-map-my">
+
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                    <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.789967024331!2d75.79115987520692!3d23.177864610515304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3963746e12ce4aa3%3A0xa1750b64d2e93edc!2sNavkar%20Complex!5e0!3m2!1sen!2sin!4v1715408806345!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>  -->
+
+                </div>
+
+                <!-- contact-map-end -->
+
             </div>
+
         </section>
+
         <!-- contact-area-end -->
 
     </main>
+
     <!-- main-area-end -->
 
-
-
     <!-- footer-area -->
+
   <footer class="footer__area">
     <div class="footer__top">
       <div class="container">
@@ -340,11 +697,11 @@
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="index.html#about">About Us</a></li>
-                  <li><a href="index.html#testimonial">Testimonials</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
-                                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
+                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
               </div>
             </div>
@@ -426,7 +783,7 @@
           <div class="col-md-7 col-12 text-center text-md-start mb-2 mb-md-0">
             <div class="copy-right-text">
               <p>
-                © 2026 <a href="index.html">Skilled.u</a> All rights reserved.
+                &copy; 2026 <a href="index.html">Skilled.u</a> All rights reserved.
               </p>
             </div>
           </div>
@@ -435,6 +792,7 @@
               <ul class="list-wrap">
                 <li><a href="Term-of-Use.html">Term of Use</a></li>
                 <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="Refund-Policy.html">Refund Policy</a></li>
               </ul>
             </div>
           </div>
@@ -442,30 +800,56 @@
       </div>
     </div>
   </footer>
+
   <!-- footer-area-end -->
 
-
     <!-- JS here -->
+
     <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
+
     <script src="assets/js/bootstrap.min.js"></script>
+
     <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+
     <script src="assets/js/jquery.magnific-popup.min.js"></script>
+
     <script src="assets/js/jquery.odometer.min.js"></script>
+
     <script src="assets/js/jquery.appear.js"></script>
+
     <script src="assets/js/tween-max.min.js"></script>
+
     <script src="assets/js/select2.min.js"></script>
+
     <script src="assets/js/swiper-bundle.min.js"></script>
+
     <script src="assets/js/jquery.marquee.min.js"></script>
+
     <script src="assets/js/tg-cursor.min.js"></script>
+
     <script src="assets/js/vivus.min.js"></script>
+
     <script src="assets/js/ajax-form.js"></script>
+
     <script src="assets/js/svg-inject.min.js"></script>
+
     <script src="assets/js/jquery.circleType.js"></script>
+
     <script src="assets/js/jquery.lettering.min.js"></script>
+
+    <script src="assets/js/wow.min.js"></script>
+
+    <script src="assets/js/aos.js"></script>
+
     <script src="assets/js/main.js"></script>
+
     <script>
+
         SVGInject(document.querySelectorAll("img.injectable"));
+
     </script>
+
 </body>
 
 </html>
+

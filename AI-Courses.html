@@ -76,16 +76,48 @@
   <link rel="stylesheet" href="assets/css/my_css.css" />
 
   <!-- font awesome icons  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
   <style>
-    /* Thumbnail consistency across all 5 cards matching standard aspect ratio */
+    /* Course Card & Grid Styling matching all-courses.html */
+    #our_courses .courses__grid-wrap {
+      row-gap: 30px;
+    }
+
+    #our_courses .courses__grid-wrap > [class*="col-"] {
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 0;
+    }
+
+    #our_courses .courses__item {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: var(--tg-common-color-white);
+      border-radius: 10px;
+      padding: 25px 25px 30px;
+      border: 1px solid #B5B5C3;
+      transition: all 0.2s ease-out;
+      cursor: pointer;
+    }
+
+    #our_courses .courses__item:hover {
+      filter: drop-shadow(10px 10px 0px #CAC9D6);
+    }
+
+    #our_courses .courses__item * {
+      cursor: pointer;
+    }
+
     #our_courses .courses__item-thumb {
       aspect-ratio: 1.47;
       overflow: hidden;
       border-radius: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     #our_courses .courses__item-thumb a,
@@ -94,6 +126,128 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    #our_courses .courses__item-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    #our_courses .courses__item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+
+    #our_courses .courses__item-meta .avg-rating {
+      white-space: nowrap;
+      font-size: 13px;
+      color: #6C6C80;
+    }
+
+    #our_courses .courses__item-meta .avg-rating i {
+      color: #F8BC24 !important;
+      letter-spacing: 0;
+      margin-right: 5px;
+    }
+
+    #our_courses .courses__item-content .title {
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    #our_courses .courses__item-content .title a {
+      color: var(--tg-heading-color);
+      transition: all 0.3s ease;
+    }
+
+    #our_courses .courses__item-content .title a:hover {
+      color: var(--tg-theme-primary);
+    }
+
+    #our_courses .course-card-topics {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      color: var(--tg-body-color);
+      font-size: 13px;
+    }
+
+    #our_courses .course-card-topics li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin: 0 0 5px;
+      line-height: 1.35;
+    }
+
+    #our_courses .course-card-topics li:last-child {
+      margin-bottom: 0;
+    }
+
+    #our_courses .course-card-topics i {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      color: var(--tg-theme-primary);
+      font-size: 10px;
+    }
+
+    #our_courses .course-card-topics li span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #our_courses .courses__item-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    #our_courses .courses__item-bottom .button a {
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      padding: 10px 19px;
+      align-items: center;
+      gap: 6px;
+      border-radius: 50px;
+      border: 1px solid #000;
+      background: var(--tg-theme-secondary);
+      box-shadow: 4px 4px 0px 0px #3D3D3D;
+      font-family: var(--tg-heading-font-family);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: var(--tg-fw-semi-bold);
+      color: var(--tg-heading-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    #our_courses .courses__item-bottom .button a:hover {
+      box-shadow: none;
+    }
+
+    @media (max-width: 767.98px) {
+      #our_courses .courses__item {
+        padding: 20px 18px 24px;
+      }
+      #our_courses .courses__item-content .title {
+        font-size: 17px;
+      }
+      #our_courses .courses__item-bottom .button a {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
     }
 
     .footer__content .list-wrap li a.f_contact {
@@ -183,6 +337,7 @@
   "url": "https://skilledu.in/AI-Courses.html"
 }
   </script>
+<link rel="stylesheet" href="assets/css/global-header-footer.css" />
 </head>
 
 
@@ -211,7 +366,7 @@
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap">
+            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
               <li>
                 <img src="assets/img/icons/map_marker.svg" alt="Icon" />
                 <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
@@ -224,7 +379,7 @@
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right">
+            <div class="tg-header__top-right" style="margin-right: 20px;">
               <div class="tg-header__phone">
                 <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
@@ -240,10 +395,12 @@
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                      class="fab fa-linkedin-in"></i></a>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a>
+                  <a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i
+                      class="fab fa-instagram"></i></a>
                 </li>
               </ul>
             </div>
@@ -252,33 +409,34 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1" style="height: 81px;">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
-          <div class="col-12" style="margin-top: -13px;">
+          <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      style="margin-left: 20px;" /></a>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex"
-                  style="margin-top: 10px;">
+                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
-                    <li class="active menu-item"><a href="all-courses.html">All Courses</a></li>
+                 
+                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
                     </li>
                     <li class="menu-item">
-                      <a href="sms.html">SMS</a>
+                      <a href="ceremony.html">Events</a>
+                    </li>
+                    <li class="menu-item">
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap">
+                  <ul class="list-wrap" style="margin-right: 20px;">
 
                     <li class="header-btn login-btn">
                       <a href="tel:+918989099962" class="btn">
@@ -302,7 +460,8 @@
                 <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" /></a>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
+                      alt="Logo" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -319,9 +478,10 @@
                           class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                          class="fab fa-linkedin-in"></i></a>
                     </li>
                     <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                   </ul>
@@ -362,7 +522,7 @@
             <div class="courses__item shine__animate-item">
               <div class="courses__item-thumb">
                 <a href="generative-AI-builder.html" class="shine__animate-link">
-                  <img src="assets/img/new-course-img/genai.webp" alt="img">
+                  <img src="assets/img/course-details/ai and genrative.png" alt="Generative AI Builder" loading="lazy" decoding="async" />
                 </a>
               </div>
               <div class="courses__item-content">
@@ -377,10 +537,15 @@
                 <h5 class="title">
                   <a href="generative-AI-builder.html">Generative AI Builder</a>
                 </h5>
-                <p class="author">By <a href="index.html">Skilled.u</a></p>
+                <ul class="course-card-topics" aria-label="Key learning points">
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>AI, Machine Learning & Deep Learning</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>LLMs & Prompt Engineering</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>API Integration & n8n</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>AI Applications & Multi-Agent Systems</span></li>
+                </ul>
                 <div class="courses__item-bottom">
                   <div class="button">
-                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Generative-AI-Builder" target="_blank">
+                    <a href="https://wa.me/918989099962?text=I%20want%20to%20Learn%20Generative%20AI" target="_blank">
                       <span class="text">Enroll Now</span>
                       <i class="flaticon-arrow-right"></i>
                     </a>
@@ -394,26 +559,31 @@
           <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
             <div class="courses__item shine__animate-item">
               <div class="courses__item-thumb">
-                <a href="Next-Gen AI.html" class="shine__animate-link">
-                  <img src="assets/img/new-course-img/next-gen.webp" alt="img">
+                <a href="Next-Gen-AI.html" class="shine__animate-link">
+                  <img src="assets/img/course-details/ai and next-gen ai.png" alt="Next-Gen AI" loading="lazy" decoding="async" />
                 </a>
               </div>
               <div class="courses__item-content">
                 <ul class="courses__item-meta list-wrap">
                   <li class="courses__item-tag">
-                    <a href="Next-Gen AI.html">AI</a>
+                    <a href="Next-Gen-AI.html">AI</a>
                   </li>
                   <li class="avg-rating">
                     <i class="fas fa-star"></i> (4.5 Reviews)
                   </li>
                 </ul>
                 <h5 class="title">
-                  <a href="Next-Gen AI.html">Next-Gen AI</a>
+                  <a href="Next-Gen-AI.html">Next-Gen AI</a>
                 </h5>
-                <p class="author">By <a href="index.html">Skilled.u</a></p>
+                <ul class="course-card-topics" aria-label="Key learning points">
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>AI Fundamentals & Prompt Engineering</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>ChatGPT & Gemini</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>AI Content Creation</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Canva AI, ElevenLabs & Perplexity</span></li>
+                </ul>
                 <div class="courses__item-bottom">
                   <div class="button">
-                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Next-Gen%20AI" target="_blank">
+                    <a href="https://wa.me/918989099962?text=I%20want%20to%20Learn%20Next-Gen%20AI" target="_blank">
                       <span class="text">Enroll Now</span>
                       <i class="flaticon-arrow-right"></i>
                     </a>
@@ -427,26 +597,31 @@
           <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
             <div class="courses__item shine__animate-item">
               <div class="courses__item-thumb">
-                <a href="Advance-AI-Engineering.html" class="shine__animate-link">
-                  <img src="assets/img/new-course-img/advance-ai.webp" alt="img">
+                <a href="Advanced-AI-Engineering.html" class="shine__animate-link">
+                  <img src="assets/img/course-details/Ai advance eng. img.png" alt="Advanced AI Engineering" loading="lazy" decoding="async" />
                 </a>
               </div>
               <div class="courses__item-content">
                 <ul class="courses__item-meta list-wrap">
                   <li class="courses__item-tag">
-                    <a href="Advance-AI-Engineering.html">AI</a>
+                    <a href="Advanced-AI-Engineering.html">AI</a>
                   </li>
                   <li class="avg-rating">
                     <i class="fas fa-star"></i> (4.8 Reviews)
                   </li>
                 </ul>
                 <h5 class="title">
-                  <a href="Advance-AI-Engineering.html">Advanced AI Engineering</a>
+                  <a href="Advanced-AI-Engineering.html">Advanced AI Engineering</a>
                 </h5>
-                <p class="author">By <a href="index.html">Skilled.u</a></p>
+                <ul class="course-card-topics" aria-label="Key learning points">
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>LLMs & Advanced Prompt Engineering</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Retrieval-Augmented Generation (RAG)</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Model Fine-Tuning</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>AI Agent Development & Tools</span></li>
+                </ul>
                 <div class="courses__item-bottom">
                   <div class="button">
-                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Advance-AI-Engineering" target="_blank">
+                    <a href="https://wa.me/918989099962?text=I%20want%20to%20Advanced-AI-Engineering" target="_blank">
                       <span class="text">Enroll Now</span>
                       <i class="flaticon-arrow-right"></i>
                     </a>
@@ -461,7 +636,7 @@
             <div class="courses__item shine__animate-item">
               <div class="courses__item-thumb">
                 <a href="Mern-stack-development.html" class="shine__animate-link">
-                  <img src="assets/img/course-details/Mern stack development img.png" alt="MERN Stack Full Stack Web Development">
+                  <img src="assets/img/course-details/Mern stack development img.png" alt="MERN Stack Full Stack Web Development" loading="lazy" decoding="async" />
                 </a>
               </div>
               <div class="courses__item-content">
@@ -476,7 +651,12 @@
                 <h5 class="title">
                   <a href="Mern-stack-development.html">MERN Stack</a>
                 </h5>
-                <p class="author">By <a href="index.html">Skilled.u</a></p>
+                <ul class="course-card-topics" aria-label="Key learning points">
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>HTML, CSS & JavaScript</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>React.js</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Node.js & Express.js</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>MongoDB & REST APIs</span></li>
+                </ul>
                 <div class="courses__item-bottom">
                   <div class="button">
                     <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20MERN%20Stack" target="_blank">
@@ -494,7 +674,7 @@
             <div class="courses__item shine__animate-item">
               <div class="courses__item-thumb">
                 <a href="Master-Python-Data-Science-ML.html" class="shine__animate-link">
-                  <img src="assets/img/course-details/python ds img new.png" alt="Python, Data Science and Machine Learning">
+                  <img src="assets/img/course-details/python ds img new.png" alt="Python, Data Science and Machine Learning" loading="lazy" decoding="async" />
                 </a>
               </div>
               <div class="courses__item-content">
@@ -509,7 +689,12 @@
                 <h5 class="title">
                   <a href="Master-Python-Data-Science-ML.html">Python</a>
                 </h5>
-                <p class="author">By <a href="index.html">Skilled.u</a></p>
+                <ul class="course-card-topics" aria-label="Key learning points">
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Python Programming</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>NumPy & Pandas</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Matplotlib & Seaborn</span></li>
+                  <li><i class="fas fa-check" aria-hidden="true"></i><span>Scikit-learn & Machine Learning</span></li>
+                </ul>
                 <div class="courses__item-bottom">
                   <div class="button">
                     <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank">
@@ -558,11 +743,11 @@
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="index.html#about">About Us</a></li>
-                  <li><a href="index.html#testimonial">Testimonials</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
-                                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
+                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
               </div>
             </div>
@@ -644,7 +829,7 @@
           <div class="col-md-7 col-12 text-center text-md-start mb-2 mb-md-0">
             <div class="copy-right-text">
               <p>
-                © 2026 <a href="index.html">Skilled.u</a> All rights reserved.
+                &copy; 2026 <a href="index.html">Skilled.u</a> All rights reserved.
               </p>
             </div>
           </div>
@@ -653,6 +838,7 @@
               <ul class="list-wrap">
                 <li><a href="Term-of-Use.html">Term of Use</a></li>
                 <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="Refund-Policy.html">Refund Policy</a></li>
               </ul>
             </div>
           </div>

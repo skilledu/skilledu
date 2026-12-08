@@ -65,17 +65,45 @@ if ($('.tgmobile__menu').length) {
 /*===========================================
 	=     Menu sticky & Scroll to top      =
 =============================================*/
+var stickyHeaderTransitionTimer;
+var $stickyHeader = $("#sticky-header");
+var $stickyHeaderSpacer = $("#header-fixed-height");
+
 $(window).on('scroll', function () {
 	var scroll = $(window).scrollTop();
 	if (scroll < 245) {
-		$("#sticky-header").removeClass("sticky-menu");
 		$('.scroll-to-target').removeClass('open');
-        $("#header-fixed-height").removeClass("active-height");
+		if ($stickyHeader.hasClass("sticky-menu") && !$stickyHeader.hasClass("sticky-menu-leaving")) {
+			$stickyHeader.removeClass("sticky-menu-settled sticky-menu-entering").addClass("sticky-menu-leaving");
+			stickyHeaderTransitionTimer = window.setTimeout(function () {
+				if ($(window).scrollTop() < 245) {
+					$stickyHeader.removeClass("sticky-menu sticky-menu-entering sticky-menu-leaving sticky-menu-settled");
+					$stickyHeaderSpacer.removeClass("active-height");
+				}
+			}, 320);
+		} else if (!$stickyHeader.hasClass("sticky-menu")) {
+			$stickyHeader.removeClass("sticky-menu-entering sticky-menu-leaving sticky-menu-settled");
+			$stickyHeaderSpacer.removeClass("active-height");
+		}
 
 	} else {
-		$("#sticky-header").addClass("sticky-menu");
+		window.clearTimeout(stickyHeaderTransitionTimer);
+		if ($stickyHeader.hasClass("sticky-menu-leaving")) {
+			$stickyHeader.removeClass("sticky-menu-leaving sticky-menu-entering").addClass("sticky-menu-settled");
+		} else if (!$stickyHeader.hasClass("sticky-menu")) {
+			$stickyHeader.addClass("sticky-menu sticky-menu-entering");
+			window.requestAnimationFrame(function () {
+				window.requestAnimationFrame(function () {
+					if ($stickyHeader.hasClass("sticky-menu-entering")) {
+						$stickyHeader.removeClass("sticky-menu-entering").addClass("sticky-menu-settled");
+					}
+				});
+			});
+		} else {
+			$stickyHeader.removeClass("sticky-menu-entering").addClass("sticky-menu-settled");
+		}
 		$('.scroll-to-target').addClass('open');
-        $("#header-fixed-height").addClass("active-height");
+		$stickyHeaderSpacer.addClass("active-height");
 	}
 });
 
@@ -524,3 +552,331 @@ $(window).on("load", function () {
 });
 
 })(jQuery);
+
+// Ceremony page behavior
+(() => {
+      'use strict';
+      if (!document.documentElement.classList.contains('ceremony-page')) return;
+
+      // 1. Lightbox integration on static ceremony showcase galleries
+      function initGalleryLightbox() {
+        if (window.jQuery && typeof window.jQuery.fn.magnificPopup === 'function') {
+          // Detach global un-scoped click handler from main.js so each ceremony maintains independent gallery navigation
+          window.jQuery('.popup-image').off('click.magnificPopup click');
+
+          ['gallery-c1', 'gallery-c2', 'gallery-c3'].forEach((galleryId) => {
+            const $gal = window.jQuery('#' + galleryId);
+            if ($gal.length) {
+              $gal.magnificPopup({
+                delegate: '.popup-image',
+                type: 'image',
+                gallery: {
+                  enabled: true,
+                  navigateByImgClick: true,
+                  preload: [1, 2]
+                },
+                image: {
+                  tError: '<a href="%url%">The photo</a> could not be loaded.',
+                  titleSrc: function (item) {
+                    return item.el.attr('title') || 'Certificate Ceremony Photo';
+                  }
+                },
+                zoom: {
+                  enabled: true,
+                  duration: 250,
+                  easing: 'ease-in-out'
+                }
+              });
+            }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGalleryLightbox);
+      } else {
+        initGalleryLightbox();
+      }
+
+      // 2. Progressive image loading and GPU-accelerated reveal
+      function revealCeremonyImage(img) {
+        if (!img) return;
+        const src = img.getAttribute('data-src');
+        const srcset = img.getAttribute('data-srcset');
+        if (src) {
+          img.src = src;
+          img.removeAttribute('data-src');
+        }
+        if (srcset) {
+          img.srcset = srcset;
+          img.removeAttribute('data-srcset');
+        }
+        img.addEventListener('load', function () {
+          img.classList.add('is-loaded');
+        }, { once: true });
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add('is-loaded');
+        }
+      }
+      window.revealCeremonyImage = revealCeremonyImage;
+
+      let ceremonyImgObserver = null;
+      function initCeremonyLazyLoading() {
+        const lazyImgs = document.querySelectorAll('.ceremony-card__img[data-src]');
+        if ('IntersectionObserver' in window && lazyImgs.length > 0) {
+          ceremonyImgObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                revealCeremonyImage(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          }, {
+            rootMargin: '350px 0px 350px 0px',
+            threshold: 0.01
+          });
+
+          lazyImgs.forEach((img) => ceremonyImgObserver.observe(img));
+        } else {
+          lazyImgs.forEach(revealCeremonyImage);
+        }
+
+        // Handle images that already have src
+        document.querySelectorAll('.ceremony-card__img:not([data-src])').forEach((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add('is-loaded');
+          } else {
+            img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+          }
+        });
+      }
+      window.initCeremonyLazyLoading = initCeremonyLazyLoading;
+
+      // Pre-load ceremony section images when a quick-jump button is clicked
+      window.loadCeremonySectionImages = function (sectionSelector) {
+        const section = document.querySelector(sectionSelector);
+        if (section) {
+          const sectionImgs = section.querySelectorAll('.ceremony-card__img');
+          sectionImgs.forEach((img) => {
+            if (img.loading === 'lazy') {
+              img.loading = 'eager';
+            }
+          });
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCeremonyLazyLoading);
+      } else {
+        initCeremonyLazyLoading();
+      }
+
+      // 3. Ceremony Navigation Buttons (Left-Sided) with Smooth Scroll & Header Offset
+      const ceremonyNavBtns = document.querySelectorAll('.ceremony-nav-btn[href^="#"]');
+      const ceremonyBlocks = document.querySelectorAll('.ceremony-showcase-block');
+
+      function setActiveNavBtn(targetId) {
+        ceremonyNavBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('href') === targetId;
+          if (isActive) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            btn.setAttribute('tabindex', '0');
+          } else {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+            btn.setAttribute('tabindex', '-1');
+          }
+        });
+      }
+
+      function getHeaderOffset() {
+        const isCompact = window.innerWidth < 992;
+        const stickyHeader = document.querySelector('#sticky-header') || document.querySelector('.tg-header__area');
+        const headerH = stickyHeader && stickyHeader.classList.contains('sticky-menu')
+          ? stickyHeader.offsetHeight
+          : (isCompact ? 70 : 80);
+
+        return headerH + 20;
+      }
+
+      ceremonyNavBtns.forEach((link) => {
+        link.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (typeof window.loadCeremonySectionImages === 'function') {
+            window.loadCeremonySectionImages(targetId);
+          }
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - getHeaderOffset();
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+            setActiveNavBtn(targetId);
+            if (window.history && window.history.pushState) {
+              window.history.pushState(null, null, targetId);
+            }
+          }
+        });
+      });
+
+      // Handle direct hash navigation on page load
+      if (window.location.hash && window.location.hash.startsWith('#ceremony-')) {
+        const initialHash = window.location.hash;
+        if (typeof window.loadCeremonySectionImages === 'function') {
+          window.loadCeremonySectionImages(initialHash);
+        }
+        setActiveNavBtn(initialHash);
+        setTimeout(function () {
+          const targetEl = document.querySelector(initialHash);
+          if (targetEl) {
+            const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - getHeaderOffset();
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }, 150);
+      }
+
+      // Update active navigation button on scroll (Throttled with requestAnimationFrame)
+      let isTicking = false;
+      function updateActiveNavOnScroll() {
+        if (!ceremonyBlocks.length || !ceremonyNavBtns.length) return;
+        const scrollPosition = window.pageYOffset + getHeaderOffset() + 30;
+        let activeSectionId = null;
+
+        ceremonyBlocks.forEach((block) => {
+          const top = block.offsetTop;
+          const height = block.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            activeSectionId = '#' + block.id;
+          }
+        });
+
+        if (!activeSectionId && ceremonyBlocks.length > 0) {
+          if (scrollPosition < ceremonyBlocks[0].offsetTop) {
+            activeSectionId = '#' + ceremonyBlocks[0].id;
+          } else if (scrollPosition >= ceremonyBlocks[ceremonyBlocks.length - 1].offsetTop) {
+            activeSectionId = '#' + ceremonyBlocks[ceremonyBlocks.length - 1].id;
+          }
+        }
+
+        if (activeSectionId) {
+          setActiveNavBtn(activeSectionId);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!isTicking) {
+          window.requestAnimationFrame(() => {
+            updateActiveNavOnScroll();
+            isTicking = false;
+          });
+          isTicking = true;
+        }
+      }, { passive: true });
+
+      // 4. Smooth Back to Top
+      const scrollTopBtn = document.querySelector('.scroll-to-target');
+      if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 250) {
+            scrollTopBtn.classList.add('open');
+          } else {
+            scrollTopBtn.classList.remove('open');
+          }
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      // 5. Arrow key navigation for Ceremony tablist (WAI-ARIA Tabs Pattern)
+      const ceremonyNavList = document.querySelector('.ceremony-nav-list[role="tablist"]');
+      if (ceremonyNavList) {
+        ceremonyNavList.addEventListener('keydown', (e) => {
+          const tabs = Array.from(ceremonyNavBtns);
+          const currentIdx = tabs.indexOf(document.activeElement);
+          if (currentIdx === -1) return;
+
+          let targetIdx = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            targetIdx = (currentIdx + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            targetIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            targetIdx = 0;
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            targetIdx = tabs.length - 1;
+          }
+
+          if (targetIdx !== null) {
+            tabs[targetIdx].focus();
+            tabs[targetIdx].click();
+          }
+        });
+      }
+
+      // 6. Mobile menu accessibility and Escape key support
+      const menuToggler = document.querySelector('.mobile-nav-toggler');
+      const menuCloseButton = document.querySelector('.tgmobile__menu .close-btn');
+      const menuBackdrop = document.querySelector('.tgmobile__menu-backdrop');
+
+      function activateButtonOnKeydown(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          event.currentTarget.click();
+        }
+      }
+
+      if (menuToggler) {
+        menuToggler.addEventListener('keydown', activateButtonOnKeydown);
+        menuToggler.addEventListener('click', () => {
+          window.requestAnimationFrame(() => {
+            menuToggler.setAttribute(
+              'aria-expanded',
+              String(document.body.classList.contains('mobile-menu-visible'))
+            );
+          });
+        });
+      }
+      if (menuCloseButton) {
+        menuCloseButton.addEventListener('keydown', activateButtonOnKeydown);
+      }
+      [menuCloseButton, menuBackdrop].forEach((element) => {
+        if (element) {
+          element.addEventListener('click', () => {
+            if (menuToggler) menuToggler.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      // Escape key handler to close mobile menu
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && document.body.classList.contains('mobile-menu-visible')) {
+          if (menuCloseButton) {
+            menuCloseButton.click();
+          } else {
+            document.body.classList.remove('mobile-menu-visible');
+          }
+          if (menuToggler) {
+            menuToggler.setAttribute('aria-expanded', 'false');
+            menuToggler.focus();
+          }
+        }
+      });
+    })();
