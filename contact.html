@@ -44,6 +44,8 @@
     <!-- additional css  -->
     <link rel="stylesheet" href="assets/css/my_css.css">
 
+    <link rel="stylesheet" href="assets/css/sai.css">
+
     <!-- font awesome icons  -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <style>
@@ -57,7 +59,252 @@
 /*    color: red !important;*/
 /*}*/
 
+<<<<<<< Updated upstream
     </style>
+=======
+        /* Contact Form Styles */
+
+        .contact-form-wrap .form-grp input,
+
+        .contact-form-wrap .form-grp textarea {
+
+            background-color: #ffffff !important;
+
+            border: 1px solid #E1E4E7 !important;
+
+        }
+
+        .contact-form-wrap .form-grp input:focus,
+
+        .contact-form-wrap .form-grp textarea:focus {
+
+            background-color: #ffffff !important;
+
+            border-color: var(--tg-theme-primary, #0b66c3) !important;
+
+            outline: 1px solid var(--tg-theme-primary, #0b66c3) !important;
+
+        }
+
+        .contact-form-wrap .form-grp label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            color: var(--tg-heading-color, #161439);
+
+            font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
+
+        }
+
+        .contact-form-wrap .form-grp label .required {
+
+            color: #dc3545;
+
+        }
+
+        .contact-form-wrap .ajax-response {
+
+            display: none;
+
+            margin-top: 20px !important;
+
+            padding: 14px 18px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            line-height: 1.5;
+
+        }
+
+        .contact-form-wrap .ajax-response.success {
+
+            display: block;
+
+            color: #0f5132;
+
+            background-color: #d1e7dd;
+
+            border: 1px solid #badbcc;
+
+        }
+
+        .contact-form-wrap .ajax-response.error {
+
+            display: block;
+
+            color: #842029;
+
+            background-color: #f8d7da;
+
+            border: 1px solid #f5c2c7;
+
+        }
+
+        .contact-form-wrap .btn.loading {
+
+            pointer-events: none;
+
+            opacity: 0.85;
+
+        }
+
+        /* Submit Message button - match View All Blogs styling */
+        #submit-btn {
+
+            background: var(--tg-theme-primary) !important;
+
+            border: none !important;
+
+            color: var(--tg-common-color-white) !important;
+
+        }
+
+        #submit-btn:hover,
+
+        #submit-btn:focus-visible {
+
+            background: var(--tg-theme-secondary) !important;
+
+            border: none !important;
+
+            color: #000000 !important;
+
+            border-color: transparent !important;
+
+        }
+
+        /* WhatsApp CTA Banner (matches Skilled.U banner UI) */
+        .find-courses {
+            background: #ffffff !important;
+            padding: 30px 40px 50px !important;
+        }
+
+        .find-courses .find-courses-wrapper {
+            width: 1160px;
+            max-width: 100%;
+            min-height: 220px;
+            padding: 0 35px;
+        }
+
+        .find-courses .find-right {
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .find-courses .newsletter__content.section__title {
+            margin-bottom: 6px !important;
+            text-align: left;
+        }
+
+        .find-courses .newsletter__content .title {
+            margin-bottom: 0 !important;
+            line-height: 1.15 !important;
+            display: inline-block;
+        }
+
+        .find-courses .section__title .title span.position-relative {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            white-space: nowrap !important;
+            color: #ffffff !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 32px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            padding: 8px 26px 10px 26px !important;
+            z-index: 1 !important;
+        }
+
+        .find-courses .section__title .title span.position-relative > svg {
+            position: absolute !important;
+            left: 0 !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 54px !important;
+            z-index: -1 !important;
+            color: var(--tg-theme-secondary, #ffc224) !important;
+            pointer-events: none;
+        }
+
+        .find-courses .find-right > h2 {
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 28px !important;
+            font-weight: 700 !important;
+            line-height: 1.3 !important;
+            color: #ffffff !important;
+            margin: 0 !important;
+        }
+
+        .find-courses .find-right p {
+            font-family: 'Inter', sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.6 !important;
+            color: #e6e6ee !important;
+            max-width: 540px;
+        }
+
+        .find-courses .find-courses-wrapper > a.find-courses-cta {
+            background: #ffc224 !important;
+            color: #161439 !important;
+            border: 2px solid #161439 !important;
+            border-radius: 50px !important;
+            box-shadow: 4px 4px 0 #161439 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            padding: 14px 24px !important;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+        }
+
+        .find-courses .find-courses-wrapper > a.find-courses-cta:hover,
+        .find-courses .find-courses-wrapper > a.find-courses-cta:focus-visible {
+            background: #ffb703 !important;
+            color: #161439 !important;
+            transform: translate(-2px, -2px) !important;
+            box-shadow: 6px 6px 0 #161439 !important;
+        }
+
+        @media (max-width: 900px) {
+            .find-courses {
+                padding: 15px 15px 40px !important;
+            }
+            .find-courses .find-courses-wrapper {
+                padding: 20px;
+            }
+            .find-courses .find-right {
+                align-items: center;
+                text-align: center;
+            }
+            .find-courses .newsletter__content.section__title {
+                text-align: center;
+            }
+            .find-courses .section__title .title span.position-relative {
+                font-size: 24px !important;
+                padding: 6px 18px 8px 18px !important;
+            }
+            .find-courses .find-right > h2 {
+                font-size: 22px !important;
+            }
+        }
+
+        </style>
+
+>>>>>>> Stashed changes
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
 {
@@ -306,6 +553,36 @@
             </div>
         </section>
         <!-- contact-area-end -->
+
+        <!-- whatsapp-cta-area -->
+        <section class="find-courses">
+            <div class="find-courses-wrapper">
+                <div class="find-left">
+                    <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" onerror="this.style.display='none'">
+                    <img src="assets/evant/AI-study.png" alt="SkillEdU Student">
+                </div>
+                <div class="find-right">
+                    <div class="col-lg-8">
+                        <div class="newsletter__content section__title">
+                            <h2 class="title"><span class="position-relative"> <svg x="0px" y="0px" preserveAspectRatio="none"
+                                        viewBox="0 0 209 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M4.74438 7.70565C69.7006 -1.18799 136.097 -2.38304 203.934 4.1205C207.178 4.48495 209.422 7.14626 208.933 10.0534C206.793 23.6481 205.415 36.5704 204.801 48.8204C204.756 51.3291 202.246 53.5582 199.213 53.7955C136.093 59.7623 74.1922 60.5985 13.5091 56.3043C10.5653 56.0924 7.84371 53.7277 7.42158 51.0325C5.20725 38.2627 2.76333 25.6511 0.0898448 13.1978C-0.465589 10.5873 1.61173 8.1379 4.73327 7.70565"
+                                            fill="currentcolor" />
+                                    </svg>
+                                    Skilled.U </span>
+                            </h2>
+                        </div>
+                    </div>
+                    <h2 style="color: #fff;">Connect With Us on WhatsApp</h2>
+                    <p>Have questions about courses, batch timings, or admissions? Message our counselors directly on WhatsApp for quick guidance.</p>
+                </div>
+                <a href="https://api.whatsapp.com/send/?phone=%2B918989099962&text=I+want+to+code&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn btn-two arrow-btn find-courses-cta">
+                    Chat Now →
+                </a>
+            </div>
+        </section>
+        <!-- whatsapp-cta-area-end -->
 
     </main>
     <!-- main-area-end -->
