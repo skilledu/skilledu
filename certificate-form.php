@@ -630,7 +630,7 @@ $conn->close();
                                 <ul class="list-wrap">
                                     <li><a href="contact.html">Contact Us</a></li>
                                     <li><a href="index.html#about">About Us</a></li>
-                                    <li><a href="index.html#testimonial">Testimonials</a></li>
+                                    <li><a href="career-internship.html">Career &amp; Internship</a></li>
                                     <li><a href="index.html#faq">FAQ</a></li>
                                 </ul>
                             </div>
