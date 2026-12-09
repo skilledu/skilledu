@@ -88,7 +88,7 @@
   <link rel="stylesheet" href="assets/css/my_css.css?v=4" />
 
   <!-- font awesome icons  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
   <style>
@@ -223,7 +223,7 @@
       .tgmenu__main-menu ul li a,
       .mobile-menu .navigation li a {
         font-family: 'Poppins', sans-serif !important;
-        font-weight: 700 !important;
+        font-weight: 400 !important;
       }
 
       /* 3. Main Banners & Headings (Poppins Bold) */
@@ -2026,10 +2026,6 @@
         padding: 4px 0 !important;
       }
 
-      #sticky-header.sticky-menu {
-        animation: none;
-      }
-
       #sticky-header .logo {
         flex: 0 0 auto;
       }
@@ -2090,6 +2086,101 @@
       }
     }
   </style>
+  <style>
+    #sticky-header .logo,
+    #sticky-header .logo a {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #sticky-header .logo img {
+      display: block;
+      max-height: none;
+    }
+
+    #sticky-header .tgmenu__action .header-btn .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.12 !important;
+    }
+
+    #sticky-header .tgmenu__action > ul {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    #sticky-header .tgmenu__action > ul li.login-btn {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    #sticky-header .tgmenu__action .fa-phone {
+      font-family: FontAwesome !important;
+      font-weight: 400 !important;
+    }
+
+    header .fa-facebook-f::before {
+      content: "\f09a" !important;
+    }
+
+    #sticky-header .tgmenu__action {
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 1199.98px) {
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      #sticky-header .tgmenu__nav {
+        flex-wrap: nowrap;
+        min-height: 52px;
+      }
+
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+
+    #sticky-header.tg-header__area.sticky-menu {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    #sticky-header.tg-header__area.sticky-menu,
+    #sticky-header.tg-header__area.sticky-menu-entering,
+    #sticky-header.tg-header__area.sticky-menu-leaving,
+    #sticky-header.tg-header__area.sticky-menu-settled {
+      animation: none !important;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    #sticky-header.sticky-menu-entering,
+    #sticky-header.sticky-menu-leaving {
+      transform: translate3d(0, -100%, 0);
+      opacity: 0;
+    }
+
+    #sticky-header.sticky-menu-settled {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #sticky-header.tg-header__area.sticky-menu,
+      #sticky-header.tg-header__area.sticky-menu-entering,
+      #sticky-header.tg-header__area.sticky-menu-leaving,
+      #sticky-header.tg-header__area.sticky-menu-settled {
+        transition: none;
+      }
+    }
+  </style>
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
 {
@@ -2128,6 +2219,22 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="assets/css/course-cta.css" />
+  <style>
+    #home-course-cta .btn:hover,
+    #home-course-cta .btn:focus-visible {
+      color: #ffffff !important;
+      background: #0b66c3 !important;
+      background-color: #0b66c3 !important;
+      border-color: #082a5e !important;
+      box-shadow: 4px 4px 0 0 #082a5e !important;
+    }
+
+    #home-course-cta .btn:hover img,
+    #home-course-cta .btn:focus-visible img {
+      filter: brightness(0) invert(1) !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -2206,13 +2313,11 @@
               <nav class="tgmenu__nav">
                 <div class="logo">
                   <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
-                      style="margin-left: 20px;     margin-bottom: 20px;" /></a>
+                      style="margin-left: 20px;" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
+                 
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
@@ -2221,7 +2326,7 @@
                       <a href="ceremony.html">Events</a>
                     </li>
                     <li class="menu-item">
-                      <a href="about.html">About Us</a>
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
@@ -5128,7 +5233,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://skillgro.websolutionus.com/blog/top-classroom-resources-for-teachers"
+                <a href="https://docker.skilledu.in/"
                   class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
@@ -5189,7 +5294,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://skillgro.websolutionus.com/blog/latest-research-in-educational-technology"
+                <a href="https://github.com/skilledu/"
                   class="shine__animate-link"><img src="assets/img/ai courses/github1.png" alt=" img"></a>
               </div>
               <div class="blog__post-content-five">
@@ -5259,7 +5364,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://skillgro.websolutionus.com/blog/promoting-health-and-wellbeing-in-schools"
+                <a href="https://skilledu.in/git/"
                   class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
@@ -5465,7 +5570,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         </div>
 
         <div class="webinar-cta">
-          <a href="sss.html" class="btn arrow-btn">
+          <a href="ssl.html" class="btn arrow-btn">
             Join Our Next Webinar
             <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
           </a>
@@ -6115,8 +6220,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
             
         </section> -->
-    <section class="find-courses" style="padding-top: 0px;">
-      <div class="find-courses-wrapper">
+    <section class="find-courses">
+      <div class="find-courses-wrapper" id="home-course-cta">
         <div class="find-left">
           <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" onerror="this.style.display='none'">
 
@@ -6133,20 +6238,21 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       d="M4.74438 7.70565C69.7006 -1.18799 136.097 -2.38304 203.934 4.1205C207.178 4.48495 209.422 7.14626 208.933 10.0534C206.793 23.6481 205.415 36.5704 204.801 48.8204C204.756 51.3291 202.246 53.5582 199.213 53.7955C136.093 59.7623 74.1922 60.5985 13.5091 56.3043C10.5653 56.0924 7.84371 53.7277 7.42158 51.0325C5.20725 38.2627 2.76333 25.6511 0.0898448 13.1978C-0.465589 10.5873 1.61173 8.1379 4.73327 7.70565"
                       fill="currentcolor" />
                   </svg>
-                  skilled.U AI </span>
+                  Let's Connect </span>
               </h2>
             </div>
           </div>
-          <h2 style="color: #fff;">Your Personal Tutorial</h2>
-          <p>Make your learning smarter &mdash; this portal brings you the exact content that is most useful for your
-            career and needs!</p>
+          <h2 style="color: #fff;">Your Learning Journey Starts With Us!</h2>
+          <p>Have questions or need support? Connect with our team and get the guidance you need to move forward with confidence.</p>
         </div>
-        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn">
-          Get Started
+        <a href="contact.html" target="_blank" class="btn btn-two arrow-btn">
+          Contact Us
           <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
         </a>
       </div>
     </section>
+
+    <!-- https://sai.skilledu.in -->
 
     <!-- perks third -->
     <!-- <section class="features__area">
@@ -6269,9 +6375,9 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="#about">About Us</a></li>
-                  <li><a href="testimonial.html">Testimonials</a></li>
-                  <li><a href="#faq">FAQ</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
+                  <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
@@ -6364,6 +6470,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <ul class="list-wrap">
                 <li><a href="Term-of-Use.html">Term of Use</a></li>
                 <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="Refund-Policy.html">Refund Policy</a></li>
               </ul>
             </div>
           </div>
