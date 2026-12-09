@@ -640,7 +640,6 @@ if ($conn && !$conn->connect_errno) {
                         <!-- End Mobile Menu -->
                     </div>
                 </div>
-<<<<<<< HEAD
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
@@ -674,8 +673,6 @@ if ($conn && !$conn->connect_errno) {
                   <i class="tg-flaticon-menu-1"></i>
                 </div>
               </nav>
-=======
->>>>>>> origin/dev
             </div>
         </div>
     </header>
@@ -877,7 +874,6 @@ if ($conn && !$conn->connect_errno) {
     <canvas id="suConfettiCanvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999; display: none;"></canvas>
     
      <footer class="footer__area">
-<<<<<<< HEAD
     <div class="footer__top">
       <div class="container">
         <div class="row">
@@ -909,32 +905,6 @@ if ($conn && !$conn->connect_errno) {
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
-=======
-        <div class="footer__top">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-3 col-lg-4 col-md-6">
-                        <div class="footer__widget">
-                            <div class="logo logo_footer">
-                                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="img"></a>
-                            </div>
-                            <div class="footer__content">
-                                <p>Skilled.u aims to empower learners nationwide in frontend,
-                                     backend development, machine learning, and more.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-                        <div class="footer__widget">
-                            <h4 class="footer__widget-title">Quick Links</h4>
-                            <div class="footer__link">
-                                <ul class="list-wrap">
-                                    <li><a href="contact.html">Contact Us</a></li>
-                                    <li><a href="index.html#about">About Us</a></li>
-                                    <li><a href="career-internship.html">Career &amp; Internship</a></li>
-                                    <li><a href="index.html#faq">FAQ</a></li>
-                                                  <li><a href="certificate-detail.php">Verify Certificate</a></li>
->>>>>>> origin/dev
                 </ul>
                             </div>
                         </div>
