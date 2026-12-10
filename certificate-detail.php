@@ -533,16 +533,16 @@ if ($conn && !$conn->connect_errno) {
             </div>
         </div>
         <div id="header-fixed-height"></div>
-        <div id="sticky-header" class="tg-header__area py-1" style="height: 81px;">
+        <div id="sticky-header" class="tg-header__area py-1">
             <div class="container custom-container">
                 <div class="row">
-                    <div class="col-12" style="margin-top: -13px;">
+                    <div class="col-12">
                         <div class="tgmenu__wrap">
                             <nav class="tgmenu__nav">
                                 <div class="logo">
                                     <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"></a>
                                 </div>
-                                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex" style="margin-top: 10px;">
+                                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                                     <ul class="navigation">
                                         <li class="menu-item">
                                             <a href="index.html">Home</a>

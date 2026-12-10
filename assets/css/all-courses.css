@@ -28644,9 +28644,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     00. Scroll Top
 ===============================*/
   .scroll__top {
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
     text-align: center;
     position: fixed;
     bottom: -10%;
@@ -28678,9 +28678,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   @media (max-width: 767.98px) {
     .scroll__top {
       right: 15px;
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
+      width: 45px;
+      height: 45px;
+      line-height: 45px;
       text-align: center;
     }
   }
@@ -29200,7 +29200,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   }
 
   .tgmenu__navbar-wrap>ul>li.active a {
-    color: #000000;
+    color: #0b66c3;
   }
 
   .tgmenu__navbar-wrap>ul>li:hover a {

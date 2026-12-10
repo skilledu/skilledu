@@ -1346,7 +1346,7 @@
 
       .about-box-2 {
         position: relative;
-        background: url('assets/img/skilleduAI/bg.jpg') center/cover no-repeat;
+        background: url('assets/img/skilleduAI/bg.webp') center/cover no-repeat;
         border-radius: 20px;
         padding: 40px;
         overflow: hidden;
@@ -1626,7 +1626,7 @@
         inset: 0 !important;
         width: 100% !important;
         height: 100% !important;
-        background-image: url("assets/img/banner/skilleduteam.jpeg") !important;
+        background-image: url("assets/img/banner/skilleduteam.webp") !important;
         background-position: center 35% !important;
         background-size: cover !important;
         background-repeat: no-repeat !important;
@@ -2015,8 +2015,8 @@
       header #sticky-header>.container.custom-container {
         width: 100%;
         max-width: none;
-        padding-right: 0;
-        padding-left: 0;
+        padding-right: 15px;
+        padding-left: 15px;
       }
 
       #sticky-header .tgmenu__nav {
@@ -2053,7 +2053,7 @@
       #sticky-header .tgmenu__action {
         flex: 0 0 auto;
         margin-left: auto;
-        margin-right: -16px;
+        margin-right: 0;
         transform: none;
       }
     }
@@ -2143,46 +2143,21 @@
     }
 
     @media (max-width: 991.98px) {
+      #sticky-header.tg-header__area {
+        height: auto !important;
+        min-height: 68px !important;
+        padding: 8px 0 !important;
+      }
+
       #sticky-header .tgmenu__nav {
         flex-wrap: nowrap;
+        justify-content: space-between;
         min-height: 52px;
+        gap: 12px;
       }
 
       #sticky-header .tgmenu__action {
         display: none !important;
-      }
-    }
-
-    #sticky-header.tg-header__area.sticky-menu {
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-    }
-
-    #sticky-header.tg-header__area.sticky-menu,
-    #sticky-header.tg-header__area.sticky-menu-entering,
-    #sticky-header.tg-header__area.sticky-menu-leaving,
-    #sticky-header.tg-header__area.sticky-menu-settled {
-      animation: none !important;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-    }
-
-    #sticky-header.sticky-menu-entering,
-    #sticky-header.sticky-menu-leaving {
-      transform: translate3d(0, -100%, 0);
-      opacity: 0;
-    }
-
-    #sticky-header.sticky-menu-settled {
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #sticky-header.tg-header__area.sticky-menu,
-      #sticky-header.tg-header__area.sticky-menu-entering,
-      #sticky-header.tg-header__area.sticky-menu-leaving,
-      #sticky-header.tg-header__area.sticky-menu-settled {
-        transition: none;
       }
     }
   </style>
@@ -2226,6 +2201,18 @@
   </script>
   <link rel="stylesheet" href="assets/css/course-cta.css" />
   <style>
+    #home-course-cta .btn img {
+      filter: brightness(0) !important;
+    }
+
+    #home-course-cta .btn svg {
+      color: #000000 !important;
+    }
+
+    #home-course-cta .btn svg path {
+      stroke: #000000 !important;
+    }
+
     #home-course-cta .btn:hover,
     #home-course-cta .btn:focus-visible {
       color: #ffffff !important;
@@ -2238,6 +2225,16 @@
     #home-course-cta .btn:hover img,
     #home-course-cta .btn:focus-visible img {
       filter: brightness(0) invert(1) !important;
+    }
+
+    #home-course-cta .btn:hover svg,
+    #home-course-cta .btn:focus-visible svg {
+      color: #ffffff !important;
+    }
+
+    #home-course-cta .btn:hover svg path,
+    #home-course-cta .btn:focus-visible svg path {
+      stroke: #ffffff !important;
     }
   </style>
 </head>
@@ -3129,7 +3126,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Frontend-Advance.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-frontend advance.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-frontend advance.webp" alt="img" />
 
                       </a>
                     </div>
@@ -3168,7 +3165,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Electron.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-electron.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-electron.webp" alt="img" />
 
                       </a>
                     </div>
@@ -3247,7 +3244,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="node-js.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3286,7 +3283,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="IOT.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-iot.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-iot.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3321,7 +3318,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="python-ml.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-python with ml.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-python with ml.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3719,7 +3716,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Frontend-Advance.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-frontend advance.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-frontend advance.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3798,7 +3795,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3919,7 +3916,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -4041,7 +4038,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-cordova.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -4134,7 +4131,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-cordova.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -5170,8 +5167,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
     <!-- cta-area -->
     <section class="cta__area feedback-experience">
-      <div class="cta__bg" data-background="assets/img/banner/skilleduteam.jpeg"
-        style="background-image: url('assets/img/banner/skilleduteam.jpeg');">
+      <div class="cta__bg" data-background="assets/img/banner/skilleduteam.webp"
+        style="background-image: url('assets/img/banner/skilleduteam.webp');">
       </div>
 
       <div class="container">
@@ -5548,7 +5545,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
     <!-- Previous Webinars Section Copy -->
     <section class="webinar__marquee webinar__marquee-copy">
-      <div class="webinar-bg-motion" data-background="assets/img/banner/skilleduteam.jpeg" aria-hidden="true"></div>
+      <div class="webinar-bg-motion" data-background="assets/img/banner/skilleduteam.webp" aria-hidden="true"></div>
 
       <div class="webinar-container">
 
@@ -5669,7 +5666,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
           <div class="col-lg-5 col-md-7 text-center">
             <div class="about_images work_images">
-              <img src="assets/img/logo/SMS.jpeg" width="78%" alt="Skilled.U Monday Stories" class="main-img">
+              <img src="assets/img/logo/SMS.webp" width="78%" alt="Skilled.U Monday Stories" class="main-img">
             </div>
           </div>
 
@@ -5677,7 +5674,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
       </div>
     </section>
     <!-- second perk -->
-    <!-- <section class="fact__area-three fact__bg" data-background="assets/img/bg/fact_bg.jpg">
+    <!-- <section class="fact__area-three fact__bg" data-background="assets/img/bg/fact_bg.webp">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-5">
@@ -5775,7 +5772,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           </div>
           <div class="col-lg-6 col-md-9">
             <div class="about__images-three moments-team-image">
-              <img src="assets/img/banner/teamskilledu.jpeg" alt="Skilled.u team" class="main-img" />
+              <img src="assets/img/banner/teamskilledu.webp" alt="Skilled.u team" class="main-img" />
 
             </div>
           </div>
@@ -5805,36 +5802,36 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
       <!-- Row 1 -->
       <div class="slider">
         <div class="slide-track">
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo2.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo7.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo4.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo16.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo6.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo22.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo20.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo21.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo2.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo7.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo4.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo16.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo6.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo22.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo20.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo21.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
         </div>
       </div>
 
       <!-- Row 2 -->
       <div class="slider">
         <div class="slide-track" style="padding-bottom: 100px;">
-          <div class="slide small"><img src="assets/evant/Photo8.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo1.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo12.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo5.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo9.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo13.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo15.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo11.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo23.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo19.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo17.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo24.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo10.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo8.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo1.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo12.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo5.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo9.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo13.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo15.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo11.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo23.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo19.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo17.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo24.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo10.webp"></div>
         </div>
       </div>
     </div>
@@ -6148,7 +6145,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   * Education * System * Can * Make * a * Change *
                 </div>
               </div>
-              <div class="faq__img" data-background="assets/img/bg/fact_bg.jpg">
+              <div class="faq__img" data-background="assets/img/bg/fact_bg.webp">
                 <img src="assets/img/ai courses/Modern FAQ Help Desk Illustration.png" alt="img" />
                 <div class="shape-one">
                   <!-- <img src="assets/img/others/faq_shape01.svg" class="injectable tg-motion-effects4" alt="img" /> -->

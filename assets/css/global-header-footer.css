@@ -37,10 +37,17 @@
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px 27px;
   margin-bottom: 0;
   padding-left: 0;
+}
+
+@media (max-width: 1399.98px) {
+  .tg-header__top-info {
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
 }
 
 .tg-header__top-info li {
@@ -50,7 +57,7 @@
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   color: #E6EAEF;
   font-size: 14px;
   position: relative;
@@ -160,9 +167,14 @@ header .fa-facebook-f::before {
   height: auto !important;
   min-height: 0 !important;
   padding: 5px 0;
+  margin-bottom: 0 !important;
   border-bottom: none !important;
   box-shadow: none;
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+#sticky-header.tg-header__area:not(.sticky-menu) {
+  position: relative;
+  z-index: 99;
 }
 
 #sticky-header.tg-header__area > .container.custom-container {
@@ -262,7 +274,7 @@ header .fa-facebook-f::before {
 }
 
 #sticky-header .tgmenu__navbar-wrap > ul > li.active > a {
-  color: #000000;
+  color: #0b66c3 !important;
 }
 
 #sticky-header .tgmenu__navbar-wrap > ul > li:hover > a {
@@ -379,35 +391,8 @@ header .fa-facebook-f::before {
   border-radius: 0 !important;
   will-change: transform, opacity;
   backface-visibility: hidden;
-}
-
-#sticky-header.tg-header__area.sticky-menu,
-#sticky-header.tg-header__area.sticky-menu-entering,
-#sticky-header.tg-header__area.sticky-menu-leaving,
-#sticky-header.tg-header__area.sticky-menu-settled {
-  -webkit-animation: none !important;
-  animation: none !important;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-}
-
-#sticky-header.sticky-menu-entering,
-#sticky-header.sticky-menu-leaving {
-  transform: translate3d(0, -100%, 0);
-  opacity: 0;
-}
-
-#sticky-header.sticky-menu-settled {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #sticky-header.tg-header__area.sticky-menu,
-  #sticky-header.tg-header__area.sticky-menu-entering,
-  #sticky-header.tg-header__area.sticky-menu-leaving,
-  #sticky-header.tg-header__area.sticky-menu-settled {
-    transition: none;
-  }
+  -webkit-animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown !important;
+  animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown !important;
 }
 
 /* 5. Mobile Drawer Menu */
@@ -499,6 +484,11 @@ header .fa-facebook-f::before {
   border: none;
 }
 
+.tgmobile__menu .navigation li.active > a,
+.tgmobile__menu .navigation li > a:hover {
+  color: #0b66c3 !important;
+}
+
 .tgmobile__menu .navigation:last-child {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
@@ -554,14 +544,53 @@ header .fa-facebook-f::before {
     display: none !important;
   }
 
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  #sticky-header .logo {
+    flex: 0 0 auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   #sticky-header .tgmenu__action {
     display: flex !important;
     align-items: center !important;
+    flex: 0 0 auto;
   }
 
   #header-fixed-height.active-height {
     display: block;
     height: 98px !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 145px;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap.tgmenu__navbar-wrap-my ul {
+    margin: 0 12px 0 24px;
+  }
+
+  #sticky-header .tgmenu__action > ul {
+    margin-right: 0 !important;
+    padding-right: 4px !important;
+  }
+
+  #sticky-header .header-btn .btn,
+  #sticky-header .tgmenu__action .header-btn .btn,
+  #sticky-header .header-btn.login-btn a,
+  #sticky-header .tgmenu__action > ul li.login-btn a {
+    padding: 14px 22px !important;
   }
 }
 
@@ -572,6 +601,8 @@ header .fa-facebook-f::before {
     justify-content: center !important;
     min-width: 44px !important;
     min-height: 44px !important;
+    flex: 0 0 auto;
+    margin-left: auto;
     cursor: pointer;
     position: relative;
     font-size: 30px;
@@ -581,6 +612,10 @@ header .fa-facebook-f::before {
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
+  #sticky-header.tg-header__area {
+    padding: 10px 0 !important;
+  }
+
   #sticky-header .col-12 {
     margin-top: 0 !important;
   }
@@ -590,13 +625,24 @@ header .fa-facebook-f::before {
     flex-wrap: nowrap;
   }
 
+  #sticky-header .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 100%;
+    height: auto;
+  }
+
   #sticky-header .tgmenu__action {
     display: none !important;
   }
 
   #header-fixed-height.active-height {
     display: block;
-    height: 57px !important;
+    height: 70px !important;
   }
 }
 
@@ -619,6 +665,18 @@ header .fa-facebook-f::before {
     min-height: 52px;
     justify-content: space-between;
     flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  #sticky-header .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 100%;
+    height: auto;
   }
 
   #sticky-header .tgmenu__action,
@@ -638,13 +696,20 @@ header .fa-facebook-f::before {
   }
 }
 
+@media (max-width: 440px) {
+  #sticky-header .logo img {
+    max-height: 44px;
+    width: auto;
+  }
+}
+
 @media (min-width: 1536px) {
   header .tg-header__top > .container.custom-container,
   header #sticky-header > .container.custom-container {
     width: 100%;
     max-width: none;
-    padding-right: 0;
-    padding-left: 0;
+    padding-right: 15px;
+    padding-left: 15px;
   }
 
   #sticky-header .tgmenu__nav {
@@ -681,7 +746,7 @@ header .fa-facebook-f::before {
   #sticky-header .tgmenu__action {
     flex: 0 0 auto;
     margin-left: auto;
-    margin-right: -16px;
+    margin-right: 0;
     transform: none;
   }
 }
