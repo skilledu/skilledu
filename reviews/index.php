@@ -37,6 +37,54 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <title>Google Review Assistant — <?= $businessName ?></title>
     <meta name="description" content="Share your genuine learning experience at Skilled.U Ujjain and craft a personalized review for Google Maps.">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/default-icons.css">
+    <style>
+        .scroll__top {
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            text-align: center;
+            position: fixed;
+            bottom: -10%;
+            right: 50px;
+            font-size: 16px;
+            border-radius: 4px;
+            z-index: 99;
+            color: #ffffff;
+            cursor: pointer;
+            background: #0b66c3;
+            transition: 1s ease;
+            border: none;
+        }
+        @media (max-width: 1199.98px) {
+            .scroll__top { right: 25px; bottom: 25px; }
+        }
+        @media (max-width: 991.98px) {
+            .scroll__top { right: 30px; }
+        }
+        @media (max-width: 767.98px) {
+            .scroll__top { right: 15px; width: 45px; height: 45px; line-height: 45px; text-align: center; }
+        }
+        .scroll__top.open { bottom: 30px; }
+        @media (max-width: 767.98px) {
+            .scroll__top.open { bottom: 15px; }
+        }
+        .scroll__top::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            top: 100%;
+            left: 5%;
+            height: 10px;
+            width: 90%;
+            opacity: 1;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 80%);
+        }
+        .scroll__top:hover {
+            background: #FFC224;
+            color: #ffffff;
+        }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,6 +92,12 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <script src="gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
 </head>
 <body>
+
+<!-- Scroll-top -->
+<button class="scroll__top scroll-to-target" data-target="html" aria-label="Scroll to top of page">
+    <i class="tg-flaticon-arrowhead-up"></i>
+</button>
+<!-- Scroll-top-end-->
 
 <a href="#mainContent" class="skip-to-content">Skip to content</a>
 
@@ -1287,6 +1341,21 @@ btnCopyAndSubmit.addEventListener('click', async () => {
 document.addEventListener('DOMContentLoaded', () => {
     updateReviewStrength();
     playCinematicEntrance();
+
+    const scrollTopBtn = document.querySelector('.scroll-to-target');
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 250) {
+                scrollTopBtn.classList.add('open');
+            } else {
+                scrollTopBtn.classList.remove('open');
+            }
+        }, { passive: true });
+        scrollTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });
 </script>
 
