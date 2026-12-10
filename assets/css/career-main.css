@@ -1595,7 +1595,7 @@ textarea {
 }
 
 .tgmenu__navbar-wrap>ul>li.active a {
-  color: #000000;
+  color: var(--tg-theme-primary, #0B66C3);
 }
 
 .tgmenu__navbar-wrap>ul>li:hover a {

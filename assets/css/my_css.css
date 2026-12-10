@@ -2993,6 +2993,19 @@ img {
       --sk-text-dark: #161439;
     }
 
+    html.ceremony-page .footer__area {
+      color: #6D6C80 !important;
+    }
+
+    html.ceremony-page .footer__area .footer__link .list-wrap li a:hover {
+      color: #FFC224 !important;
+    }
+
+    html.ceremony-page .scroll__top:hover {
+      background: #FFC224;
+      color: #ffffff;
+    }
+
     :where(html.ceremony-page), :where(html.ceremony-page) *,
       :where(html.ceremony-page)::before, :where(html.ceremony-page) *::before,
       :where(html.ceremony-page)::after, :where(html.ceremony-page) *::after {
@@ -3575,3 +3588,111 @@ img {
     /* ==========================================================================
 12. FOOTER AND BACK TO TOP
 Skilled.U footer layout, widgets, social icons and smooth back-to-top
+   ========================================================================== */
+
+/* ==========================================================================
+   Header Clipping & Responsive Display Safeguards (All Viewports)
+   ========================================================================== */
+#sticky-header .tgmenu__navbar-wrap > ul > li.active > a {
+  color: #0b66c3 !important;
+}
+
+#sticky-header.tg-header__area {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+#sticky-header.tg-header__area:not(.sticky-menu) {
+  position: relative;
+  z-index: 99;
+}
+
+#sticky-header.tg-header__area.sticky-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+@media (max-width: 1399.98px) {
+  .tg-header__top-info {
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  #sticky-header .logo,
+  #sticky-header .tgmenu__action {
+    flex: 0 0 auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 145px;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap.tgmenu__navbar-wrap-my ul {
+    margin: 0 12px 0 24px;
+  }
+
+  #sticky-header .tgmenu__action > ul {
+    margin-right: 0 !important;
+    padding-right: 4px !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  #sticky-header .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 100%;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__action {
+    display: none !important;
+  }
+
+  #sticky-header .mobile-nav-toggler {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 440px) {
+  #sticky-header .logo img {
+    max-height: 44px;
+    width: auto;
+  }
+}
