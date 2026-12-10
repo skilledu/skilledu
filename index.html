@@ -735,14 +735,14 @@
       #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
       #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.png"]) {
         width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 1.47 !important;
+      height: auto !important;
+      aspect-ratio: 1.47 !important;
         border-radius: 7px !important;
         overflow: hidden !important;
       }
 
       #our_courses .courses__item:hover .courses__item-thumb img {
-        transform: scale(1.05) !important;
+      transform: scale(1.05) !important;
       }
 
       /* Card Content Flex Distribution */
@@ -938,21 +938,24 @@
         }
 
         #our_courses .courses-swiper-active,
-        #our_courses #Full_Stack-tab-pane.active {
+        #our_courses #Full_Stack-tab-pane.active,
+        #our_courses #AI-tab-pane.active {
           position: relative !important;
           left: 50% !important;
           width: min(1426px, calc(100vw - 110px)) !important;
           transform: translateX(-50%) !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__grid-wrap {
+        #our_courses #Full_Stack-tab-pane .courses__grid-wrap,
+        #our_courses #AI-tab-pane .courses__grid-wrap {
           display: grid !important;
           grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           gap: 30px !important;
           width: 100% !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__item {
+        #our_courses #Full_Stack-tab-pane .courses__item,
+        #our_courses #AI-tab-pane .courses__item {
           width: 100% !important;
           max-width: 100% !important;
           height: 433px !important;
@@ -1026,7 +1029,8 @@
           gap: 24px !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__grid-wrap {
+        #our_courses #Full_Stack-tab-pane .courses__grid-wrap,
+        #our_courses #AI-tab-pane .courses__grid-wrap {
           grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
           gap: 24px !important;
         }
@@ -1910,7 +1914,8 @@
         cursor: pointer;
       }
 
-      #our_courses #Full_Stack-tab-pane.active {
+      #our_courses #Full_Stack-tab-pane.active,
+      #our_courses #AI-tab-pane.active {
         position: static !important;
         left: auto !important;
         width: 100% !important;
@@ -2807,7 +2812,7 @@
                   <li class="nav-item" role="presentation">
                     <button class="nav-link" id="AI-tab" data-bs-toggle="tab" data-bs-target="#AI-tab-pane"
                       type="button" role="tab" aria-controls="AI-tab-pane" aria-selected="false">
-                      Artificial Intelligence
+                      AI & Machine Learning
                     </button>
                   </li>
                   <li class="nav-item" role="presentation">
@@ -2817,14 +2822,6 @@
                       App Development
                     </button>
                   </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="Machine_Learning-tab" data-bs-toggle="tab"
-                      data-bs-target="#Machine_Learning-tab-pane" type="button" role="tab"
-                      aria-controls="Machine_Learning-tab-pane" aria-selected="false">
-                      Machine Learning
-                    </button>
-                  </li>
-
                 </ul>
               </div>
             </div>
@@ -3564,7 +3561,7 @@
 
           <div class="tab-pane fade" id="Programming-tab-pane" role="tabpanel" aria-labelledby="Programming-tab">
             <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
-              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Master-Python-Data-Science-ML.html" class="shine__animate-link">
@@ -3594,6 +3591,77 @@
                     <div class="courses__item-bottom">
                       <div class="button">
                         <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="Programming-with-C++.html" class="shine__animate-link">
+                      <img src="assets/img/course-details/c++ image.png" alt="Programming with C++" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="Programming-with-C++.html">Programming</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.8 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="Programming-with-C++.html">Programming with C++</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>C Programming</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>C++ Programming</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Embedded C Basics</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20C++" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="Java.html" class="shine__animate-link">
+                      <img src="assets/img/course-details/java and spring img.png" alt="Java" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="Java.html">Programming</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.7 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="Java.html">Java</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Core Java & MVC</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>JDBC</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Maven & Gradle</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Spring Boot</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/918989099962?text=I%20want%20to%20Learn%20Java" target="_blank">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -3882,9 +3950,10 @@
                 </div>
               </div>
               <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                <div class="courses__item shine__animate-item">
+                <div class="courses__item shine__animate-item"
+                  onclick="if(!event.target.closest('a')) window.location.href='python-django.html';">
                   <div class="courses__item-thumb">
-                    <a href="php-without-framework.html" class="shine__animate-link">
+                    <a href="python-django.html" class="shine__animate-link">
                       <img src="assets/img/course-details/basic python and django.png" alt="img" />
                     </a>
                   </div>
@@ -3898,7 +3967,7 @@
                       </li>
                     </ul>
                     <h5 class="title">
-                      <a href="php-without-framework.html">Basic Python With Django</a>
+                      <a href="python-django.html">Basic Python With Django</a>
                     </h5>
                     <ul class="course-learning-points" aria-label="Key learning points">
                       <li><i class="fas fa-check" aria-hidden="true"></i><span>HTML, CSS & JavaScript</span></li>
@@ -4108,59 +4177,8 @@
 
 
 
-          <div class="tab-pane fade" id="Machine_Learning-tab-pane" role="tabpanel"
-            aria-labelledby="Machine_Learning-tab" tabindex="0">
-            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
-              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                <div class="courses__item shine__animate-item">
-                  <div class="courses__item-thumb">
-                    <a href="python-ml.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-python with ml.webp" alt="img" />
-                    </a>
-                  </div>
-                  <div class="courses__item-content">
-                    <ul class="courses__item-meta list-wrap">
-                      <li class="courses__item-tag">
-                        <a href="python-ml.html">ML</a>
-                      </li>
-                      <li class="avg-rating">
-                        <i class="fas fa-star"></i> (4.9 Reviews)
-                      </li>
-                    </ul>
-                    <h5 class="title">
-                      <a href="python-ml.html">Python ML</a>
-                    </h5>
-                    <ul class="course-learning-points" aria-label="Key learning points">
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>NumPy & Pandas</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Matplotlib & Seaborn</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Scikit-learn</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>TensorFlow, Keras & Machine
-                          Learning</span></li>
-                    </ul>
-                    <div class="courses__item-bottom">
-                      <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
-                          <span class="text">Enroll Now</span>
-                          <i class="flaticon-arrow-right"></i>
-                        </a>
-                      </div>
-                      <!-- <h5 class="price">$15.00</h5> -->
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- <div class="courses__nav">
-                            <div class="courses-button-prev"><i class="flaticon-arrow-right"></i></div>
-                            <div class="courses-button-next"><i class="flaticon-arrow-right"></i></div>
-              
-                      </div> -->
-
-
-          </div>
-
           <div class="tab-pane fade" id="AI-tab-pane" role="tabpanel" aria-labelledby="AI-tab" tabindex="0">
-            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
               <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
@@ -4277,6 +4295,44 @@
                         </a>
                       </div>
                       <!-- <h5 class="price">$19.00</h5> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="python-ml.html" class="shine__animate-link">
+                      <img src="assets/img/new-course-img/updated-python with ml.jpg" alt="img" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="python-ml.html">ML</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.9 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="python-ml.html">Python ML</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>NumPy & Pandas</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Matplotlib & Seaborn</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Scikit-learn</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>TensorFlow, Keras & Machine
+                          Learning</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                      <!-- <h5 class="price">$15.00</h5> -->
                     </div>
                   </div>
                 </div>
