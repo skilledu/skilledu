@@ -1595,7 +1595,7 @@ textarea {
 }
 
 .tgmenu__navbar-wrap>ul>li.active a {
-  color: #000000;
+  color: #0b66c3;
 }
 
 .tgmenu__navbar-wrap>ul>li:hover a {
@@ -2095,10 +2095,6 @@ textarea {
   color: var(--tg-common-color-white);
 }
 
-#sticky-header {
-  transition: background-color 300ms ease, box-shadow 300ms ease;
-}
-
 .sticky-menu {
   position: fixed;
   left: 0;
@@ -2107,8 +2103,8 @@ textarea {
   width: 100%;
   z-index: 99;
   background: var(--tg-common-color-white);
-  -webkit-animation: 300ms ease-out 0s 1 both fadeInDown;
-  animation: 300ms ease-out 0s 1 both fadeInDown;
+  -webkit-animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown;
+  animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown;
   -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
   box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
   border-radius: 0;
@@ -8563,7 +8559,7 @@ textarea {
   height: 562px;
   border-radius: 1000px;
   background: var(--tg-common-color-white);
-  background-image: url(../img/bg/fact_bg.jpg);
+  background-image: url(../img/bg/fact_bg.webp);
   box-shadow: 9px 8px 0px #171717;
   margin: 0 auto;
   overflow: hidden;
