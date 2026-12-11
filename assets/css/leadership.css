@@ -149,6 +149,12 @@
   object-position: top center;
 }
 
+.leadership-showcase .lead-figure-bhupendra .lead-portrait-frame img,
+.leadership-showcase .lead-figure-dhiraj .lead-portrait-frame img {
+  object-fit: cover;
+  object-position: center top;
+}
+
 .leadership-showcase .lead-name {
   margin: 0 0 6px;
   color: var(--lead-navy-950);
