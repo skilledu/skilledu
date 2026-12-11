@@ -1031,3 +1031,40 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
     justify-content: center !important;
   }
 }
+
+/* Prevent fixed Go to Top button from overlapping Refund Policy across viewports */
+@media (min-width: 1400px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(758px - 50vw));
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(668px - 50vw));
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(548px - 50vw));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(436px - 50vw));
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .footer__bottom-menu {
+    padding-inline: max(0px, calc(330px - 50vw));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .footer__bottom-menu {
+    padding-inline: 60px;
+  }
+}
