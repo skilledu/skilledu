@@ -2993,6 +2993,19 @@ img {
       --sk-text-dark: #161439;
     }
 
+    html.ceremony-page .footer__area {
+      color: #6D6C80 !important;
+    }
+
+    html.ceremony-page .footer__area .footer__link .list-wrap li a:hover {
+      color: #FFC224 !important;
+    }
+
+    html.ceremony-page .scroll__top:hover {
+      background: #FFC224;
+      color: #ffffff;
+    }
+
     :where(html.ceremony-page), :where(html.ceremony-page) *,
       :where(html.ceremony-page)::before, :where(html.ceremony-page) *::before,
       :where(html.ceremony-page)::after, :where(html.ceremony-page) *::after {
@@ -3061,474 +3074,6 @@ img {
       overflow-y: visible !important;
       overflow: clip visible !important;
       width: 100%;
-    }
-
-    /* ==========================================================================
-       2. HEADER AND NAVIGATION
-       Skilled.U master header: dark topbar, full-width navbar, CTA buttons & drawer
-       ========================================================================== */
-    :where(html.ceremony-page) .tg-header__top {
-      display: flex;
-      align-items: center;
-      height: 55px;
-      min-height: 55px;
-      padding: 0;
-      background: var(--sk-navy-dark);
-      color: #b8bdca;
-      font-family: var(--tg-body-font-family);
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-      z-index: 1000;
-    }
-
-    :where(html.ceremony-page) .tg-header__top a {
-      color: #d3d5de;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    :where(html.ceremony-page) .tg-header__top a:hover {
-      color: #ffffff;
-    }
-
-    :where(html.ceremony-page) .site-header__top-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      width: 100%;
-      max-width: none;
-      min-height: 55px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    @media (min-width: 1200px) {
-      :where(html.ceremony-page) .site-header__top-inner {
-        padding-left: 32px;
-        padding-right: 32px;
-      }
-    }
-
-    :where(html.ceremony-page) .site-header__top-info {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    :where(html.ceremony-page) .site-header__top-info li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    :where(html.ceremony-page) .site-header__top-info img {
-      width: 17px;
-      height: 17px;
-      opacity: 0.85;
-      filter: brightness(0) invert(1);
-      display: inline-block;
-    }
-
-    :where(html.ceremony-page) .site-header__top-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 28px;
-    }
-
-    :where(html.ceremony-page) .site-header__phone {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    :where(html.ceremony-page) .site-header__phone img {
-      width: 17px;
-      height: 17px;
-      opacity: 0.85;
-      filter: brightness(0) invert(1);
-      display: inline-block;
-    }
-
-    :where(html.ceremony-page) .site-header__top-social {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    :where(html.ceremony-page) .site-header__top-social li {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 0;
-    }
-
-    :where(html.ceremony-page) .site-header__top-social li:first-child {
-      margin-right: 4px;
-      color: #85869a;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    :where(html.ceremony-page) .site-header__top-social a {
-      color: #b8bdca;
-      font-size: 14px;
-      line-height: 1;
-      transition: color 0.2s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__top-social a:hover {
-      color: var(--sk-yellow);
-    }
-
-    /* Main Navbar */
-    :where(html.ceremony-page) #header-fixed-height {
-      display: none;
-      height: 80px;
-    }
-
-    :where(html.ceremony-page) #header-fixed-height.active-height {
-      display: block;
-      height: 80px;
-    }
-
-    :where(html.ceremony-page) #sticky-header.tg-header__area {
-      background: #ffffff;
-      width: 100%;
-      height: 80px;
-      min-height: 80px;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid rgba(16, 24, 40, 0.08);
-      box-shadow: 0 2px 14px rgba(12, 10, 42, 0.04);
-      position: relative;
-      z-index: 999;
-      transition: box-shadow 0.3s ease, background-color 0.3s ease, height 0.3s ease;
-    }
-
-    :where(html.ceremony-page) #sticky-header.tg-header__area.sticky-menu {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      box-shadow: 0 4px 20px rgba(12, 10, 42, 0.08);
-      animation: 0.35s ease-in-out 0s normal none 1 running fadeInDown;
-    }
-
-    :where(html.ceremony-page) .site-header__container {
-      width: 100%;
-      height: 100%;
-      padding-left: 24px;
-      padding-right: 24px;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    @media (min-width: 1200px) {
-      :where(html.ceremony-page) .site-header__container {
-        padding-left: 32px;
-        padding-right: 32px;
-      }
-    }
-
-    :where(html.ceremony-page) .site-header__wrap {
-      width: 100%;
-      height: 100%;
-    }
-
-    :where(html.ceremony-page) .site-header__nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      height: 100%;
-      gap: 20px;
-      flex-wrap: nowrap;
-    }
-
-    :where(html.ceremony-page) .site-header__logo {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      padding: 0;
-      margin: 0;
-    }
-
-    :where(html.ceremony-page) .site-header__logo a {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    :where(html.ceremony-page) .site-header__logo img {
-      height: 48px;
-      max-height: 48px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.2s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__logo a:hover img {
-      transform: scale(1.02);
-    }
-
-    :where(html.ceremony-page) .site-header__navbar {
-      flex: 1 1 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list>li {
-      display: block;
-      position: relative;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list>li>a {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 0;
-      font-family: var(--tg-heading-font-family);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--sk-text-dark);
-      text-decoration: none;
-      line-height: 1;
-      letter-spacing: 0.2px;
-      position: relative;
-      transition: color 0.25s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list>li>a:hover,
-      :where(html.ceremony-page) .site-header__nav-list>li.active>a {
-      color: var(--sk-blue);
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list>li>a::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 0;
-      height: 2.5px;
-      background-color: var(--sk-blue);
-      border-radius: 2px;
-      transition: width 0.25s ease, left 0.25s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__nav-list>li>a:hover::after,
-      :where(html.ceremony-page) .site-header__nav-list>li.active>a::after {
-      width: 100%;
-      left: 0;
-    }
-
-    :where(html.ceremony-page) .site-header__action {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      margin: 0 0 0 auto;
-      padding: 0;
-    }
-
-    :where(html.ceremony-page) .site-header__action-list {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    :where(html.ceremony-page) .site-header__action-list li {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    /* Pill-shaped Header CTA Buttons */
-    :where(html.ceremony-page) .site-header__btn,
-      :where(html.ceremony-page) .btn.site-header__btn {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 8px !important;
-      height: 48px !important;
-      min-height: 48px !important;
-      padding: 0 24px !important;
-      background: var(--sk-yellow) !important;
-      background-color: var(--sk-yellow) !important;
-      color: var(--sk-navy-deep) !important;
-      font-family: var(--tg-heading-font-family) !important;
-      font-size: 15px !important;
-      font-weight: 700 !important;
-      line-height: 1 !important;
-      border: 1px solid var(--sk-yellow) !important;
-      border-radius: 9999px !important;
-      box-shadow: 4px 5px 0 var(--sk-navy-deep) !important;
-      text-decoration: none !important;
-      white-space: nowrap !important;
-      cursor: pointer !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
-    }
-
-    :where(html.ceremony-page) .site-header__btn--call {
-      width: 142px;
-    }
-
-    :where(html.ceremony-page) .site-header__btn--whatsapp {
-      width: 196px;
-    }
-
-    :where(html.ceremony-page) .site-header__btn i {
-      font-size: 16px;
-      line-height: 1;
-      display: inline-block;
-      color: var(--sk-navy-deep);
-      transition: color 0.25s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 4px 7px 0 var(--sk-navy-deep);
-      background-color: var(--sk-blue);
-      color: #ffffff;
-      border-color: var(--sk-blue);
-    }
-
-    :where(html.ceremony-page) .site-header__btn:hover i {
-      color: #ffffff;
-    }
-
-    :where(html.ceremony-page) .site-header__btn:active {
-      transform: translateY(2px);
-      box-shadow: 2px 3px 0 var(--sk-navy-deep);
-    }
-
-    :where(html.ceremony-page) .site-header__btn:focus-visible {
-      outline: 3px solid var(--sk-blue);
-      outline-offset: 2px;
-    }
-
-    /* Mobile Nav Toggler */
-    :where(html.ceremony-page) .site-header__toggler,
-      :where(html.ceremony-page) .tgmenu__nav .mobile-nav-toggler {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #f4f7fb;
-      color: var(--sk-blue);
-      font-size: 24px;
-      cursor: pointer;
-      line-height: 1;
-      margin-left: 8px;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    :where(html.ceremony-page) .site-header__toggler:hover,
-      :where(html.ceremony-page) .tgmenu__nav .mobile-nav-toggler:hover {
-      background: var(--sk-blue);
-      color: #ffffff;
-    }
-
-    /* Mobile Drawer */
-    :where(html.ceremony-page) .tgmobile__menu {
-      display: none;
-      visibility: hidden;
-      pointer-events: none;
-      max-width: 100%;
-    }
-
-    :where(html.ceremony-page) body.mobile-menu-visible .tgmobile__menu {
-      display: block;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list {
-      display: block;
-      flex-direction: column;
-      gap: 0;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list>li {
-      display: block;
-      width: 100%;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list>li>a {
-      display: block;
-      width: 100%;
-      padding: 14px 25px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #161439;
-      line-height: 1.4;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list>li>a::after {
-      display: none;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list>li>a:hover,
-      :where(html.ceremony-page) .tgmobile__menu-outer .site-header__nav-list>li.active>a {
-      color: var(--sk-blue);
-      background-color: #f7f9fc;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-action {
-      padding: 20px 25px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    :where(html.ceremony-page) .tgmobile__menu-action .site-header__btn {
-      width: 100%;
-      height: 46px;
-      justify-content: center;
     }
 
     /* ==========================================================================
@@ -4090,3 +3635,111 @@ img {
     /* ==========================================================================
 12. FOOTER AND BACK TO TOP
 Skilled.U footer layout, widgets, social icons and smooth back-to-top
+   ========================================================================== */
+
+/* ==========================================================================
+   Header Clipping & Responsive Display Safeguards (All Viewports)
+   ========================================================================== */
+#sticky-header .tgmenu__navbar-wrap > ul > li.active > a {
+  color: #0b66c3 !important;
+}
+
+#sticky-header.tg-header__area {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+#sticky-header.tg-header__area:not(.sticky-menu) {
+  position: relative;
+  z-index: 99;
+}
+
+#sticky-header.tg-header__area.sticky-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+@media (max-width: 1399.98px) {
+  .tg-header__top-info {
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  #sticky-header .logo,
+  #sticky-header .tgmenu__action {
+    flex: 0 0 auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 145px;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap.tgmenu__navbar-wrap-my ul {
+    margin: 0 12px 0 24px;
+  }
+
+  #sticky-header .tgmenu__action > ul {
+    margin-right: 0 !important;
+    padding-right: 4px !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  #sticky-header .logo {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 100%;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__action {
+    display: none !important;
+  }
+
+  #sticky-header .mobile-nav-toggler {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 440px) {
+  #sticky-header .logo img {
+    max-height: 44px;
+    width: auto;
+  }
+}

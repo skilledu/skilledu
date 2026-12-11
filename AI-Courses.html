@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="assets/css/my_css.css" />
 
   <!-- font awesome icons  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
   <style>
@@ -120,12 +120,21 @@
       margin-bottom: 18px;
     }
 
+    #our_courses .courses__item-thumb--full-art {
+      aspect-ratio: 1721 / 914;
+      height: auto !important;
+    }
+
     #our_courses .courses__item-thumb a,
     #our_courses .courses__item-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    #our_courses .courses__item-thumb img[src*="Mern stack development img.png"] {
+      object-position: 25% center;
     }
 
     #our_courses .courses__item-content {
@@ -337,7 +346,7 @@
   "url": "https://skilledu.in/AI-Courses.html"
 }
   </script>
-  <link rel="stylesheet" href="assets/css/global-header-footer.css" />
+<link rel="stylesheet" href="assets/css/global-header-footer.css" />
 </head>
 
 
@@ -409,7 +418,7 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
@@ -421,10 +430,8 @@
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
-                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
+                 
+                    <li class="menu-item active"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
                     </li>
@@ -432,7 +439,7 @@
                       <a href="ceremony.html">Events</a>
                     </li>
                     <li class="menu-item">
-                      <a href="about.html">About Us</a>
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
@@ -674,7 +681,7 @@
           <!-- Card 5: Python -->
           <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
             <div class="courses__item shine__animate-item">
-              <div class="courses__item-thumb">
+              <div class="courses__item-thumb courses__item-thumb--full-art">
                 <a href="Master-Python-Data-Science-ML.html" class="shine__animate-link">
                   <img src="assets/img/course-details/python ds img new.png" alt="Python, Data Science and Machine Learning" loading="lazy" decoding="async" />
                 </a>
@@ -745,8 +752,8 @@
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="index.html#about">About Us</a></li>
-                  <li><a href="testimonial.html">Testimonials</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>

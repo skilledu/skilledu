@@ -88,7 +88,7 @@
   <link rel="stylesheet" href="assets/css/my_css.css?v=4" />
 
   <!-- font awesome icons  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
   <style>
@@ -221,10 +221,9 @@
 
       .tgmenu__navbar-wrap ul.navigation>li>a,
       .tgmenu__main-menu ul li a,
-      .mobile-menu .navigation li a,
-      .tgmobile__menu .navigation li > a {
+      .mobile-menu .navigation li a {
         font-family: 'Poppins', sans-serif !important;
-        font-weight: 500 !important;
+        font-weight: 400 !important;
       }
 
       /* 3. Main Banners & Headings (Poppins Bold) */
@@ -449,8 +448,7 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 12px 25px;
+        gap: 25px;
         margin: 0;
         padding: 0;
       }
@@ -459,7 +457,6 @@
         font-size: 14px;
         color: var(--tg-neutral-400);
         transition: color 0.3s ease;
-        white-space: nowrap;
       }
 
       .footer__bottom-menu .list-wrap li a:hover {
@@ -738,14 +735,14 @@
       #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
       #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.png"]) {
         width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 1.47 !important;
+      height: auto !important;
+      aspect-ratio: 1.47 !important;
         border-radius: 7px !important;
         overflow: hidden !important;
       }
 
       #our_courses .courses__item:hover .courses__item-thumb img {
-        transform: scale(1.05) !important;
+      transform: scale(1.05) !important;
       }
 
       /* Card Content Flex Distribution */
@@ -941,21 +938,24 @@
         }
 
         #our_courses .courses-swiper-active,
-        #our_courses #Full_Stack-tab-pane.active {
+        #our_courses #Full_Stack-tab-pane.active,
+        #our_courses #AI-tab-pane.active {
           position: relative !important;
           left: 50% !important;
           width: min(1426px, calc(100vw - 110px)) !important;
           transform: translateX(-50%) !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__grid-wrap {
+        #our_courses #Full_Stack-tab-pane .courses__grid-wrap,
+        #our_courses #AI-tab-pane .courses__grid-wrap {
           display: grid !important;
           grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           gap: 30px !important;
           width: 100% !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__item {
+        #our_courses #Full_Stack-tab-pane .courses__item,
+        #our_courses #AI-tab-pane .courses__item {
           width: 100% !important;
           max-width: 100% !important;
           height: 433px !important;
@@ -1029,7 +1029,8 @@
           gap: 24px !important;
         }
 
-        #our_courses #Full_Stack-tab-pane .courses__grid-wrap {
+        #our_courses #Full_Stack-tab-pane .courses__grid-wrap,
+        #our_courses #AI-tab-pane .courses__grid-wrap {
           grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
           gap: 24px !important;
         }
@@ -1345,7 +1346,7 @@
 
       .about-box-2 {
         position: relative;
-        background: url('assets/img/skilleduAI/bg.jpg') center/cover no-repeat;
+        background: url('assets/img/skilleduAI/bg.webp') center/cover no-repeat;
         border-radius: 20px;
         padding: 40px;
         overflow: hidden;
@@ -1625,7 +1626,7 @@
         inset: 0 !important;
         width: 100% !important;
         height: 100% !important;
-        background-image: url("assets/img/banner/skilleduteam.jpeg") !important;
+        background-image: url("assets/img/banner/skilleduteam.webp") !important;
         background-position: center 35% !important;
         background-size: cover !important;
         background-repeat: no-repeat !important;
@@ -1913,7 +1914,8 @@
         cursor: pointer;
       }
 
-      #our_courses #Full_Stack-tab-pane.active {
+      #our_courses #Full_Stack-tab-pane.active,
+      #our_courses #AI-tab-pane.active {
         position: static !important;
         left: auto !important;
         width: 100% !important;
@@ -2013,8 +2015,8 @@
       header #sticky-header>.container.custom-container {
         width: 100%;
         max-width: none;
-        padding-right: 0;
-        padding-left: 0;
+        padding-right: 15px;
+        padding-left: 15px;
       }
 
       #sticky-header .tgmenu__nav {
@@ -2051,7 +2053,7 @@
       #sticky-header .tgmenu__action {
         flex: 0 0 auto;
         margin-left: auto;
-        margin-right: -16px;
+        margin-right: 0;
         transform: none;
       }
     }
@@ -2088,12 +2090,8 @@
         margin-top: 35px;
       }
     }
-
-    /* Navbar vertical alignment & zero-shift sticky transition */
-    #sticky-header.tg-header__area {
-      background-color: #ffffff;
-    }
-
+  </style>
+  <style>
     #sticky-header .logo,
     #sticky-header .logo a {
       display: inline-flex;
@@ -2102,32 +2100,64 @@
 
     #sticky-header .logo img {
       display: block;
+      max-height: none;
     }
 
-    @media (min-width: 1200px) {
+    #sticky-header .tgmenu__action .header-btn .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.12 !important;
+    }
+
+    #sticky-header .tgmenu__action > ul {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    #sticky-header .tgmenu__action > ul li.login-btn {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    #sticky-header .tgmenu__action .fa-phone {
+      font-family: FontAwesome !important;
+      font-weight: 400 !important;
+    }
+
+    header .fa-facebook-f::before {
+      content: "\f09a" !important;
+    }
+
+    #sticky-header .tgmenu__action {
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 1199.98px) {
       #sticky-header .tgmenu__action {
-        display: flex;
-        align-items: center;
-      }
-
-      #header-fixed-height.active-height {
-        height: 98px;
-      }
-    }
-
-    @media (min-width: 992px) and (max-width: 1199.98px) {
-      #header-fixed-height.active-height {
-        height: 57px;
+        display: none !important;
       }
     }
 
     @media (max-width: 991.98px) {
-      #sticky-header .tgmenu__nav {
-        min-height: 52px;
+      #sticky-header.tg-header__area {
+        height: auto !important;
+        min-height: 68px !important;
+        padding: 8px 0 !important;
       }
 
-      #header-fixed-height.active-height {
-        height: 68px;
+      #sticky-header .tgmenu__nav {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        min-height: 52px;
+        gap: 12px;
+      }
+
+      #sticky-header .tgmenu__action {
+        display: none !important;
       }
     }
   </style>
@@ -2169,6 +2199,44 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="assets/css/course-cta.css" />
+  <style>
+    #home-course-cta .btn img {
+      filter: brightness(0) !important;
+    }
+
+    #home-course-cta .btn svg {
+      color: #000000 !important;
+    }
+
+    #home-course-cta .btn svg path {
+      stroke: #000000 !important;
+    }
+
+    #home-course-cta .btn:hover,
+    #home-course-cta .btn:focus-visible {
+      color: #ffffff !important;
+      background: #0b66c3 !important;
+      background-color: #0b66c3 !important;
+      border-color: #082a5e !important;
+      box-shadow: 4px 4px 0 0 #082a5e !important;
+    }
+
+    #home-course-cta .btn:hover img,
+    #home-course-cta .btn:focus-visible img {
+      filter: brightness(0) invert(1) !important;
+    }
+
+    #home-course-cta .btn:hover svg,
+    #home-course-cta .btn:focus-visible svg {
+      color: #ffffff !important;
+    }
+
+    #home-course-cta .btn:hover svg path,
+    #home-course-cta .btn:focus-visible svg path {
+      stroke: #ffffff !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -2239,7 +2307,7 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1">
+    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
@@ -2251,9 +2319,7 @@
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
-                    <li class="active menu-item">
-                      <a href="index.html">Home</a>
-                    </li>
+                 
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
                       <a href="contact.html">Contact US</a>
@@ -2262,7 +2328,7 @@
                       <a href="ceremony.html">Events</a>
                     </li>
                     <li class="menu-item">
-                      <a href="about.html">About Us</a>
+                      <a href="About.html">About Us</a>
                     </li>
                   </ul>
                 </div>
@@ -2746,7 +2812,7 @@
                   <li class="nav-item" role="presentation">
                     <button class="nav-link" id="AI-tab" data-bs-toggle="tab" data-bs-target="#AI-tab-pane"
                       type="button" role="tab" aria-controls="AI-tab-pane" aria-selected="false">
-                      Artificial Intelligence
+                      AI & Machine Learning
                     </button>
                   </li>
                   <li class="nav-item" role="presentation">
@@ -2756,14 +2822,6 @@
                       App Development
                     </button>
                   </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="Machine_Learning-tab" data-bs-toggle="tab"
-                      data-bs-target="#Machine_Learning-tab-pane" type="button" role="tab"
-                      aria-controls="Machine_Learning-tab-pane" aria-selected="false">
-                      Machine Learning
-                    </button>
-                  </li>
-
                 </ul>
               </div>
             </div>
@@ -3068,7 +3126,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Frontend-Advance.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-frontend advance.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-frontend advance.webp" alt="img" />
 
                       </a>
                     </div>
@@ -3107,7 +3165,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Electron.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-electron.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-electron.webp" alt="img" />
 
                       </a>
                     </div>
@@ -3186,7 +3244,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="node-js.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3225,7 +3283,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="IOT.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-iot.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-iot.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3260,7 +3318,7 @@
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="python-ml.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/updated-python with ml.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/updated-python with ml.webp" alt="img" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -3503,7 +3561,7 @@
 
           <div class="tab-pane fade" id="Programming-tab-pane" role="tabpanel" aria-labelledby="Programming-tab">
             <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
-              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Master-Python-Data-Science-ML.html" class="shine__animate-link">
@@ -3533,6 +3591,77 @@
                     <div class="courses__item-bottom">
                       <div class="button">
                         <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="Programming-with-C++.html" class="shine__animate-link">
+                      <img src="assets/img/course-details/c++ image.png" alt="Programming with C++" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="Programming-with-C++.html">Programming</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.8 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="Programming-with-C++.html">Programming with C++</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>C Programming</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>C++ Programming</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Embedded C Basics</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20C++" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="Java.html" class="shine__animate-link">
+                      <img src="assets/img/course-details/java and spring img.png" alt="Java" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="Java.html">Programming</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.7 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="Java.html">Java</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Core Java & MVC</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>JDBC</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Maven & Gradle</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Spring Boot</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/918989099962?text=I%20want%20to%20Learn%20Java" target="_blank">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -3587,7 +3716,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Frontend-Advance.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-frontend advance.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-frontend advance.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3666,7 +3795,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3787,7 +3916,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-nodejs.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3821,9 +3950,10 @@
                 </div>
               </div>
               <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                <div class="courses__item shine__animate-item">
+                <div class="courses__item shine__animate-item"
+                  onclick="if(!event.target.closest('a')) window.location.href='python-django.html';">
                   <div class="courses__item-thumb">
-                    <a href="php-without-framework.html" class="shine__animate-link">
+                    <a href="python-django.html" class="shine__animate-link">
                       <img src="assets/img/course-details/basic python and django.png" alt="img" />
                     </a>
                   </div>
@@ -3837,7 +3967,7 @@
                       </li>
                     </ul>
                     <h5 class="title">
-                      <a href="php-without-framework.html">Basic Python With Django</a>
+                      <a href="python-django.html">Basic Python With Django</a>
                     </h5>
                     <ul class="course-learning-points" aria-label="Key learning points">
                       <li><i class="fas fa-check" aria-hidden="true"></i><span>HTML, CSS & JavaScript</span></li>
@@ -3908,7 +4038,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-cordova.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -4001,7 +4131,7 @@
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/updated-cordova.webp" alt="img" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -4047,59 +4177,8 @@
 
 
 
-          <div class="tab-pane fade" id="Machine_Learning-tab-pane" role="tabpanel"
-            aria-labelledby="Machine_Learning-tab" tabindex="0">
-            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
-              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
-                <div class="courses__item shine__animate-item">
-                  <div class="courses__item-thumb">
-                    <a href="python-ml.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/updated-python with ml.jpg" alt="img" />
-                    </a>
-                  </div>
-                  <div class="courses__item-content">
-                    <ul class="courses__item-meta list-wrap">
-                      <li class="courses__item-tag">
-                        <a href="python-ml.html">ML</a>
-                      </li>
-                      <li class="avg-rating">
-                        <i class="fas fa-star"></i> (4.9 Reviews)
-                      </li>
-                    </ul>
-                    <h5 class="title">
-                      <a href="python-ml.html">Python ML</a>
-                    </h5>
-                    <ul class="course-learning-points" aria-label="Key learning points">
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>NumPy & Pandas</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Matplotlib & Seaborn</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Scikit-learn</span></li>
-                      <li><i class="fas fa-check" aria-hidden="true"></i><span>TensorFlow, Keras & Machine
-                          Learning</span></li>
-                    </ul>
-                    <div class="courses__item-bottom">
-                      <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
-                          <span class="text">Enroll Now</span>
-                          <i class="flaticon-arrow-right"></i>
-                        </a>
-                      </div>
-                      <!-- <h5 class="price">$15.00</h5> -->
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- <div class="courses__nav">
-                            <div class="courses-button-prev"><i class="flaticon-arrow-right"></i></div>
-                            <div class="courses-button-next"><i class="flaticon-arrow-right"></i></div>
-              
-                      </div> -->
-
-
-          </div>
-
           <div class="tab-pane fade" id="AI-tab-pane" role="tabpanel" aria-labelledby="AI-tab" tabindex="0">
-            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 row-cols-sm-1">
+            <div class="row courses__grid-wrap row-cols-1 row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
               <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
@@ -4216,6 +4295,44 @@
                         </a>
                       </div>
                       <!-- <h5 class="price">$19.00</h5> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                <div class="courses__item shine__animate-item">
+                  <div class="courses__item-thumb">
+                    <a href="python-ml.html" class="shine__animate-link">
+                      <img src="assets/img/new-course-img/updated-python with ml.jpg" alt="img" />
+                    </a>
+                  </div>
+                  <div class="courses__item-content">
+                    <ul class="courses__item-meta list-wrap">
+                      <li class="courses__item-tag">
+                        <a href="python-ml.html">ML</a>
+                      </li>
+                      <li class="avg-rating">
+                        <i class="fas fa-star"></i> (4.9 Reviews)
+                      </li>
+                    </ul>
+                    <h5 class="title">
+                      <a href="python-ml.html">Python ML</a>
+                    </h5>
+                    <ul class="course-learning-points" aria-label="Key learning points">
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>NumPy & Pandas</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Matplotlib & Seaborn</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>Scikit-learn</span></li>
+                      <li><i class="fas fa-check" aria-hidden="true"></i><span>TensorFlow, Keras & Machine
+                          Learning</span></li>
+                    </ul>
+                    <div class="courses__item-bottom">
+                      <div class="button">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
+                          <span class="text">Enroll Now</span>
+                          <i class="flaticon-arrow-right"></i>
+                        </a>
+                      </div>
+                      <!-- <h5 class="price">$15.00</h5> -->
                     </div>
                   </div>
                 </div>
@@ -5050,8 +5167,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
     <!-- cta-area -->
     <section class="cta__area feedback-experience">
-      <div class="cta__bg" data-background="assets/img/banner/skilleduteam.jpeg"
-        style="background-image: url('assets/img/banner/skilleduteam.jpeg');">
+      <div class="cta__bg" data-background="assets/img/banner/skilleduteam.webp"
+        style="background-image: url('assets/img/banner/skilleduteam.webp');">
       </div>
 
       <div class="container">
@@ -5169,8 +5286,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://docker.skilledu.in/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="Master Docker"></a>
+                <a href="https://docker.skilledu.in/"
+                  class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
                 <li class="courses__item-tag hide-git">
@@ -5230,8 +5347,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://github.com/skilledu/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/github1.png" alt="SkilledU AI SDK"></a>
+                <a href="https://github.com/skilledu/"
+                  class="shine__animate-link"><img src="assets/img/ai courses/github1.png" alt=" img"></a>
               </div>
               <div class="blog__post-content-five">
                 <li class="courses__item-tag hide-git">
@@ -5300,8 +5417,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-lg-4 col-md-6">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
-                <a href="https://skilledu.in/git/" target="_blank"
-                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="GitMaster"></a>
+                <a href="https://skilledu.in/git/"
+                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="img"></a>
               </div>
               <div class="blog__post-content-five">
 
@@ -5428,7 +5545,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
     <!-- Previous Webinars Section Copy -->
     <section class="webinar__marquee webinar__marquee-copy">
-      <div class="webinar-bg-motion" data-background="assets/img/banner/skilleduteam.jpeg" aria-hidden="true"></div>
+      <div class="webinar-bg-motion" data-background="assets/img/banner/skilleduteam.webp" aria-hidden="true"></div>
 
       <div class="webinar-container">
 
@@ -5506,7 +5623,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
         </div>
 
         <div class="webinar-cta">
-          <a href="sss.html" class="btn arrow-btn">
+          <a href="ssl.html" class="btn arrow-btn">
             Join Our Next Webinar
             <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
           </a>
@@ -5549,7 +5666,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
           <div class="col-lg-5 col-md-7 text-center">
             <div class="about_images work_images">
-              <img src="assets/img/logo/SMS.jpeg" width="78%" alt="Skilled.U Monday Stories" class="main-img">
+              <img src="assets/img/logo/SMS.webp" width="78%" alt="Skilled.U Monday Stories" class="main-img">
             </div>
           </div>
 
@@ -5557,7 +5674,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
       </div>
     </section>
     <!-- second perk -->
-    <!-- <section class="fact__area-three fact__bg" data-background="assets/img/bg/fact_bg.jpg">
+    <!-- <section class="fact__area-three fact__bg" data-background="assets/img/bg/fact_bg.webp">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-5">
@@ -5655,7 +5772,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           </div>
           <div class="col-lg-6 col-md-9">
             <div class="about__images-three moments-team-image">
-              <img src="assets/img/banner/teamskilledu.jpeg" alt="Skilled.u team" class="main-img" />
+              <img src="assets/img/banner/teamskilledu.webp" alt="Skilled.u team" class="main-img" />
 
             </div>
           </div>
@@ -5685,36 +5802,36 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
       <!-- Row 1 -->
       <div class="slider">
         <div class="slide-track">
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo2.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo7.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo4.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo16.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo6.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo22.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo20.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo21.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo2.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo7.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo4.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo16.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo6.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo22.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo20.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo21.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.webp"></div>
         </div>
       </div>
 
       <!-- Row 2 -->
       <div class="slider">
         <div class="slide-track" style="padding-bottom: 100px;">
-          <div class="slide small"><img src="assets/evant/Photo8.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo1.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo12.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo5.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo9.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo13.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo15.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo11.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo23.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo19.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo17.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo24.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo10.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo8.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo1.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo12.webp"></div>
+          <div class="slide medium"><img src="assets/evant/Photo5.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo9.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo13.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo15.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo11.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo23.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo19.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo17.webp"></div>
+          <div class="slide large"><img src="assets/evant/Photo24.webp"></div>
+          <div class="slide small"><img src="assets/evant/Photo10.webp"></div>
         </div>
       </div>
     </div>
@@ -6028,7 +6145,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   * Education * System * Can * Make * a * Change *
                 </div>
               </div>
-              <div class="faq__img" data-background="assets/img/bg/fact_bg.jpg">
+              <div class="faq__img" data-background="assets/img/bg/fact_bg.webp">
                 <img src="assets/img/ai courses/Modern FAQ Help Desk Illustration.png" alt="img" />
                 <div class="shape-one">
                   <!-- <img src="assets/img/others/faq_shape01.svg" class="injectable tg-motion-effects4" alt="img" /> -->
@@ -6156,8 +6273,8 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
             
         </section> -->
-    <section class="find-courses" style="padding-top: 0px;">
-      <div class="find-courses-wrapper">
+    <section class="find-courses">
+      <div class="find-courses-wrapper" id="home-course-cta">
         <div class="find-left">
           <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" onerror="this.style.display='none'">
 
@@ -6174,20 +6291,21 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       d="M4.74438 7.70565C69.7006 -1.18799 136.097 -2.38304 203.934 4.1205C207.178 4.48495 209.422 7.14626 208.933 10.0534C206.793 23.6481 205.415 36.5704 204.801 48.8204C204.756 51.3291 202.246 53.5582 199.213 53.7955C136.093 59.7623 74.1922 60.5985 13.5091 56.3043C10.5653 56.0924 7.84371 53.7277 7.42158 51.0325C5.20725 38.2627 2.76333 25.6511 0.0898448 13.1978C-0.465589 10.5873 1.61173 8.1379 4.73327 7.70565"
                       fill="currentcolor" />
                   </svg>
-                  skilled.U AI </span>
+                  Let's Connect </span>
               </h2>
             </div>
           </div>
-          <h2 style="color: #fff;">Your Personal Tutorial</h2>
-          <p>Make your learning smarter &mdash; this portal brings you the exact content that is most useful for your
-            career and needs!</p>
+          <h2 style="color: #fff;">Your Learning Journey Starts With Us!</h2>
+          <p>Have questions or need support? Connect with our team and get the guidance you need to move forward with confidence.</p>
         </div>
-        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn">
-          Get Started
+        <a href="contact.html" target="_blank" class="btn btn-two arrow-btn">
+          Contact Us
           <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable">
         </a>
       </div>
     </section>
+
+    <!-- https://sai.skilledu.in -->
 
     <!-- perks third -->
     <!-- <section class="features__area">
@@ -6310,9 +6428,9 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
-                  <li><a href="#about">About Us</a></li>
-                  <li><a href="testimonial.html">Testimonials</a></li>
-                  <li><a href="#faq">FAQ</a></li>
+                  <li><a href="About.html">About Us</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
+                  <li><a href="index.html#faq">FAQ</a></li>
                   <li><a href="https://sss.skilledu.in">SSS</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>

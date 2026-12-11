@@ -1,0 +1,905 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Skilled.u - Admission Inquiry</title>
+    <meta name="keywords"
+        content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
+    <meta name="description" content="Skilled.u - Empowering Future Developers">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/x-icon" href="https://skilledu.in/assets/img/favicon/skilledU_Icon.png">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS CDNs -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../assets/css/default-icons.css">
+
+    <style>
+        :root {
+            --tg-theme-primary: #000122;
+            --tg-theme-secondary: #ffc107;
+            --tg-theme-white: #ffffff;
+            --tg-theme-black: #000000;
+            --tg-body-font: 'Poppins', sans-serif;
+            --tg-heading-font: 'Poppins', sans-serif;
+            --tg-body-color: #5a5a5a;
+        }
+
+        body {
+            font-family: var(--tg-body-font);
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--tg-body-color);
+            background: #f8f9fa;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--tg-theme-primary);
+            font-family: var(--tg-heading-font);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Header Styles */
+        .tg-header__top {
+            background: #fff;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .tg-header__top-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .tg-header__top-info li {
+            font-size: 14px;
+            color: #000122;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tg-header__top-info li img {
+            width: 16px;
+        }
+
+        .tg-header__top-right {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .tg-header__phone {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tg-header__top-social {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .tg-header__area {
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 10px 0;
+            position: relative;
+            z-index: 99;
+        }
+
+        .tg-header__area.sticky-menu {
+            padding: 10px 0;
+        }
+
+        .sticky-menu {
+            position: fixed;
+            left: 0;
+            margin: auto;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+            background: #ffffff;
+            -webkit-animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown;
+            animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown;
+            -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
+            box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
+            border-radius: 0;
+        }
+
+        #header-fixed-height.active-height {
+            display: block;
+            height: 90px;
+        }
+
+        .logo img {
+            max-width: 100%;
+            width: auto;
+            max-height: 49px;
+            height: auto;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .navigation li a {
+            color: #000122;
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        .navigation li.active a {
+            color: var(--tg-theme-secondary);
+        }
+
+        .btn {
+            background: var(--tg-theme-secondary);
+            color: var(--tg-theme-primary);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 12px 25px;
+            box-shadow: 4px 4px 0px var(--tg-theme-primary);
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--tg-theme-primary);
+            background: var(--tg-theme-secondary);
+            color: var(--tg-theme-primary);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb__area {
+            background: #0063D2;
+            /* Blue from the image */
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .breadcrumb__content .title {
+            color: #fff !important;
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb span,
+        .breadcrumb a {
+            color: #fff !important;
+            opacity: 0.9;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--tg-theme-secondary) !important;
+            opacity: 1;
+        }
+
+        /* Form Container */
+        .section-py-120 {
+            padding: 120px 0;
+        }
+
+        .enquiry-form-wrap {
+            background: #fff;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+        }
+
+        .section-title .title {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #000122;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px 25px;
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            background: #fdfdfd;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--tg-theme-secondary);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.1);
+            background: #fff;
+        }
+
+        .btn-submit {
+            background: var(--tg-theme-secondary);
+            color: var(--tg-theme-primary);
+            width: 100%;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 6px 6px 0px var(--tg-theme-primary);
+            border: none;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px var(--tg-theme-primary);
+        }
+
+        .btn-submit:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px var(--tg-theme-primary);
+        }
+
+        /* Footer */
+        .footer__area {
+            background: var(--tg-theme-primary);
+            color: #fff;
+            padding-top: 100px;
+        }
+
+        .footer__top {
+            padding-bottom: 70px;
+        }
+
+        .footer__widget-title {
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .footer__link ul li a {
+            color: #fff;
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer__link ul li a:hover {
+            color: var(--tg-theme-secondary);
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer__social li a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+        }
+
+        .footer__social li a:hover {
+            background: var(--tg-theme-secondary);
+            color: var(--tg-theme-primary);
+        }
+
+        .footer__bottom {
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* Mobile Menu */
+        .mobile-nav-toggler {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1200px) {
+            .tgmenu__navbar-wrap {
+                display: none;
+            }
+
+            .mobile-nav-toggler {
+                display: block;
+            }
+
+            .tgmenu__action ul li.header-btn {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .tg-header__top {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-py-120 {
+                padding: 60px 0;
+            }
+
+            .enquiry-form-wrap {
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            .breadcrumb__area {
+                padding: 60px 0;
+            }
+
+            .breadcrumb__content .title {
+                font-size: 28px;
+            }
+
+            .section-title .title {
+                font-size: 24px;
+            }
+
+            .tg-header__top {
+                display: none;
+            }
+
+            .btn-submit {
+                font-size: 16px;
+                padding: 15px;
+            }
+        }
+
+        .invalid-feedback {
+            display: none;
+            color: #ff4d4d;
+            font-size: 13px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .scroll__top {
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            text-align: center;
+            position: fixed;
+            bottom: -10%;
+            right: 50px;
+            font-size: 16px;
+            border-radius: 4px;
+            z-index: 99;
+            color: #ffffff;
+            cursor: pointer;
+            background: #0b66c3;
+            transition: 1s ease;
+            border: none;
+        }
+
+        @media (max-width: 1199.98px) {
+            .scroll__top {
+                right: 25px;
+                bottom: 25px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .scroll__top {
+                right: 30px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .scroll__top {
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                line-height: 45px;
+                text-align: center;
+            }
+        }
+
+        .scroll__top.open {
+            bottom: 30px;
+        }
+
+        @media (max-width: 767.98px) {
+            .scroll__top.open {
+                bottom: 15px;
+            }
+        }
+
+        .scroll__top::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            top: 100%;
+            left: 5%;
+            height: 10px;
+            width: 90%;
+            opacity: 1;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 80%);
+        }
+
+        .scroll__top:hover {
+            background: #FFC224;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll-top -->
+    <button class="scroll__top scroll-to-target" data-target="html" aria-label="Scroll to top of page">
+        <i class="tg-flaticon-arrowhead-up"></i>
+    </button>
+    <!-- Scroll-top-end-->
+
+    <!-- Header Section -->
+    <header>
+        <div class="tg-header__top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <ul class="tg-header__top-info">
+                            <li><i class="fa fa-map-marker-alt"></i> 201, Navkar Complex, Ujjain, MP</li>
+                            <li><i class="fa fa-envelope"></i> info@skilledu.in</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="tg-header__top-right">
+                            <div class="tg-header__phone">
+                                <i class="fa fa-phone"></i> Call us: <a href="tel:+918989099962"
+                                    style="color: inherit;">+91 89890 99962</a>
+                            </div>
+                            <ul class="tg-header__top-social">
+                                <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-fixed-height"></div>
+        <div id="sticky-header" class="tg-header__area">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-6">
+                        <div class="logo">
+                            <a href="https://skilledu.in/"><img
+                                    src="https://skilledu.in/assets/img/logo/skilledU_Logo.png" alt="SkillEdu Logo"></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <nav>
+                            <ul class="navigation justify-content-center">
+                                <li><a href="https://skilledu.in/">Home</a></li>
+                                <li><a href="https://skilledu.in/all-courses.html">All Courses</a></li>
+                                <li class="active"><a href="#">Admission Inquiry</a></li>
+                                <li><a href="https://skilledu.in/contact.html">Contact Us</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="col-lg-3 col-6 text-end">
+                        <div class="tgmenu__action">
+                            <ul class="list-wrap d-flex justify-content-end align-items-center gap-3">
+                                <li class="header-btn d-none d-sm-block">
+                                    <a href="https://wa.me/+918989099962" class="btn"><i class="fab fa-whatsapp"></i>
+                                        Chat Us</a>
+                                </li>
+                                <li class="mobile-nav-toggler"><i class="fa fa-bars"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb__area">
+        <div class="container text-center">
+            <div class="breadcrumb__content">
+                <h1 class="title"> 5-Day Python Workshop</h1>
+                <nav class="breadcrumb justify-content-center">
+                    <span><a href="https://skilledu.in/">Home</a></span>
+                    <span class="px-2">/</span>
+                    <span>Registration</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <main class="section-py-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="enquiry-form-wrap animate__animated animate__fadeInUp">
+                        <div class="section-title text-center mb-5">
+    <h2 class="title"> Alpine Institute of Technology</h2>
+    <p>
+        Experience an exclusive 5-Day Python Workshop brought to you by <strong>Skilled.u</strong> in collaboration with <strong>Alpine Institute of Technology</strong>. Learn Python through expert-led sessions, hands-on coding, and practical exercises designed to build real-world programming skills.
+    </p>
+</div>
+
+                        <form id="standaloneInquiry">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Full Name <span style="color:red">*</span></label>
+                                        <input type="text" id="name" name="name" placeholder="E.g. Rajesh Kumar"
+                                            required>
+                                        <div class="invalid-feedback">Full name is required.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Mobile Number <span style="color:red">*</span></label>
+                                        <input type="tel" id="mobile" name="mobile" placeholder="10-digit number"
+                                            pattern="[0-9]{10}" required>
+                                        <div class="invalid-feedback">Enter a valid 10-digit number.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Email ID</label>
+                                        <input type="email" name="email" placeholder="example@mail.com">
+                                        <div class="invalid-feedback">Please enter a valid email.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Highest Qualification</label>
+                                        <input type="text" name="education" placeholder="E.g. BCA Graduate">
+                                    </div>
+                                </div>
+                                <!--<div class="col-md-6">-->
+                                <!--    <div class="form-group">-->
+                                <!--        <label>Course Interest</label>-->
+                                <!--        <select name="course">-->
+                                <!--            <option value="" disabled selected>Choose Course</option>-->
+                                <!--            <option>Computer + AI Course</option>-->
+                                <!--            <option>Programming with C++</option>-->
+                                <!--            <option>Cordova (Android)</option>-->
+                                <!--            <option>Frontend Basic</option>-->
+                                <!--            <option>Frontend Advance</option>-->
+                                <!--            <option>Electron</option>-->
+                                <!--            <option>Basic Python with Django</option>-->
+                                <!--            <option>Node JS (MERN)</option>-->
+                                <!--            <option>IOT</option>-->
+                                <!--            <option>Python (ML)</option>-->
+                                <!--            <option>PHP Without Framework</option>-->
+                                <!--            <option>PHP With Laravel</option>-->
+                                <!--            <option>JAVA</option>-->
+                                <!--            <option>Generative AI Builder</option>-->
+                                <!--            <option>Next-Gen AI</option>-->
+                                <!--            <option>Advanced AI Engineering</option>-->
+                                <!--        </select>-->
+                                <!--    </div>-->
+                                <!--</div>-->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>College/Institute Name</label>
+                                        <input type="text" name="alpine"  placeholder="Alpine institute of Technology" disabled>
+                                    </div>
+                                </div>
+                                <!--<div class="col-md-6">-->
+                                <!--    <div class="form-group">-->
+                                <!--        <label>Preferred Batch</label>-->
+                                <!--        <select name="batch">-->
+                                <!--            <option value="" disabled selected>Select Batch Time</option>-->
+                                <!--            <option>08:30 to 09:30 AM</option>-->
+                                <!--            <option>02:00 to 03:00 PM</option>-->
+                                <!--            <option>04:00 to 06:00 PM</option>-->
+                                <!--            <option>05:00 to 06:00 PM</option>-->
+                                <!--        </select>-->
+                                <!--    </div>-->
+                                <!--</div>-->
+                                <!--<div class="col-md-6">-->
+                                <!--    <div class="form-group">-->
+                                <!--        <label>Reference</label>-->
+                                <!--        <input type="text" name="ref" placeholder="Friend, Insta, etc.">-->
+                                <!--    </div>-->
+                                <!--</div>-->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input type="text" name="address"  placeholder="City"></input>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-submit">Submit Details</button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="text-center mt-4">
+    <p style="font-size:14px; color:#6c757d; margin-bottom:0;">
+        <i class="fa fa-certificate"></i>
+        Please verify your details carefully. The same information will be printed on your workshop certificate.
+    </p>
+</div>
+                    </div>
+              
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5" style="border-radius: 30px;">
+                <div style="font-size: 80px; color: var(--tg-theme-secondary); margin-bottom: 20px;"><i
+                        class="fa fa-circle-check"></i></div>
+                <h2 style="color: var(--tg-theme-primary); font-weight: 800;">Submission Received</h2>
+                <p class="mb-4">Thank you for choosing Skilled.u! Our career counselor will call you within 24 business
+                    hours.</p>
+                <button class="btn w-100 py-3" data-bs-dismiss="modal">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        window.onload = function () {
+
+            const form = document.getElementById("standaloneInquiry");
+            const submitButton = document.querySelector(".btn-submit");
+
+            const name = document.getElementById("name");
+            const mobile = document.getElementById("mobile");
+
+            if (!form || !submitButton || !name || !mobile) {
+                console.error("Form elements missing!");
+                return;
+            }
+
+            // Patterns
+            const namePattern = /^[A-Za-z\s]+$/;
+            const mobilePattern = /^[0-9]{10}$/;
+
+            // Blur Validation
+            name.addEventListener("blur", () =>
+                validateField(name, namePattern, "Only alphabets are allowed.")
+            );
+
+            mobile.addEventListener("blur", () =>
+                validateField(mobile, mobilePattern, "Enter valid 10-digit number.")
+            );
+
+            // Focus remove error
+            name.addEventListener("focus", () => removeError(name));
+            mobile.addEventListener("focus", () => removeError(mobile));
+
+            // Submit
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // ✅ proper validation
+                if (!validateField(name, namePattern, "Only alphabets allowed")) {
+                    isValid = false;
+                }
+
+                if (!validateField(mobile, mobilePattern, "Enter valid mobile")) {
+                    isValid = false;
+                }
+
+                if (isValid) {
+
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = "Processing...";
+
+                    const formData = new FormData(form);
+
+                    fetch("https://admin.skilledu.in/alpine_enq.php", {
+                        method: "POST",
+                        body: formData,
+                    })
+                        .then((res) => res.json())
+                        .then((data) => {
+                            if (data.status === "success") {
+                                Swal.fire({
+                                    icon: "success",
+                                    title: "Thanks for Your Interest",
+                                    text: "Our team will contact you soon.",
+                                    showConfirmButton: false,
+                                    timer: 10500,
+                                    showCancelButton: false,
+                                    showDenyButton: false
+                                });
+                                form.reset();
+                            } else {
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "Error",
+                                    text: "Something went wrong!",
+                                    showConfirmButton: false,
+                                    timer: 5500,
+                                    showCancelButton: false,
+                                    showDenyButton: false
+                                });
+                            }
+                        })
+                        .catch((err) => {
+                            console.error(err);
+                            Swal.fire({
+                                icon: "error",
+                                title: "Error",
+                                text: "Server error!",
+                                showConfirmButton: false,
+                                timer: 5500,
+                                showCancelButton: false,
+                                showDenyButton: false
+                            });
+                        })
+                        .finally(() => {
+                            submitButton.disabled = false;
+                            submitButton.innerHTML = "Submit Details";
+                        });
+
+                }
+            });
+        };
+
+        // Validate
+        function validateField(input, pattern, message) {
+            if (!input.value.trim()) {
+                showError(input, "This field is required.");
+                return false;
+            } else if (!pattern.test(input.value)) {
+                showError(input, message);
+                return false;
+            } else {
+                removeError(input);
+                return true;
+            }
+        }
+
+        // Show error (niche)
+        function showError(input, message) {
+            let errorMsg = input.parentElement.querySelector(".error-msg");
+
+            if (!errorMsg) {
+                errorMsg = document.createElement("div");
+                errorMsg.className = "error-msg";
+                input.parentElement.appendChild(errorMsg);
+            }
+
+            errorMsg.textContent = message;
+            errorMsg.style.color = "red";
+            errorMsg.style.fontSize = "13px";
+        }
+
+        // Remove error
+        function removeError(input) {
+            const errorMsg = input.parentElement.querySelector(".error-msg");
+            if (errorMsg) {
+                errorMsg.remove();
+            }
+        }
+
+        // Toast
+        function showToast(message, icon) {
+            Swal.fire({
+                toast: true,
+                position: "top-end",
+                icon: icon,
+                title: message,
+                showConfirmButton: false,
+                timer: 3000,
+            });
+        }
+
+        // Sticky header (matches live skilledu.in)
+        $(window).on('scroll', function () {
+            var scroll = $(window).scrollTop();
+            if (scroll < 245) {
+                $("#sticky-header").removeClass("sticky-menu");
+                $("#header-fixed-height").removeClass("active-height");
+            } else {
+                $("#sticky-header").addClass("sticky-menu");
+                $("#header-fixed-height").addClass("active-height");
+            }
+        });
+
+        // Scroll to top
+        (function () {
+            const scrollTopBtn = document.querySelector('.scroll-to-target');
+            if (!scrollTopBtn) return;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 250) {
+                    scrollTopBtn.classList.add('open');
+                } else {
+                    scrollTopBtn.classList.remove('open');
+                }
+            }, { passive: true });
+            scrollTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+</body>
+
+</html>

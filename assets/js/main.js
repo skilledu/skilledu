@@ -39,6 +39,50 @@ if ($('.tgmenu__wrap li.menu-item-has-children ul').length) {
 	$('.tgmenu__wrap .navigation li.menu-item-has-children').append('<div class="dropdown-btn"><span class="plus-line"></span></div>');
 }
 
+/*===========================================
+	=     Active Page Nav Highlighting        =
+=============================================*/
+(function () {
+	var rawPath = window.location.pathname.split('/').pop() || 'index.html';
+	try { rawPath = decodeURIComponent(rawPath); } catch (e) {}
+	var currentPath = rawPath.toLowerCase();
+	var coursePages = [
+		'all-courses.html', 'ai-courses.html', 'backend-courses.html',
+		'full-stack-courses.html', 'forntend-courses.html', 'mobile-app-courses.html',
+		'advanced-ai-engineering.html', 'advanced ai engineering.html', 'cordova.html',
+		'electron.html', 'frontend-advance.html', 'frontend-basic.html',
+		'generative-ai-builder.html', 'iot.html', 'java.html',
+		'master-python-data-science-ml.html', 'mern-stack-development.html',
+		'next-gen-ai.html', 'next-gen ai.html', 'node-js.html',
+		'php-with-laravel.html', 'php-without-framework.html', 'programming-with-c++.html',
+		'python-django.html', 'python-ml.html', 'react-native-development.html'
+	];
+	var targetMatch = null;
+	if (coursePages.indexOf(currentPath) !== -1 || coursePages.indexOf(currentPath + '.html') !== -1) {
+		targetMatch = 'all-courses.html';
+	} else if (currentPath === 'contact.html' || currentPath === 'contact') {
+		targetMatch = 'contact.html';
+	} else if (currentPath === 'ceremony.html' || currentPath === 'ceremony') {
+		targetMatch = 'ceremony.html';
+	} else if (currentPath === 'about.html' || currentPath === 'about') {
+		targetMatch = 'about.html';
+	} else if (currentPath === 'sms.html' || currentPath === 'sms') {
+		targetMatch = 'sms.html';
+	}
+
+	if (targetMatch) {
+		$('.tgmenu__main-menu .navigation > li').each(function () {
+			var $li = $(this);
+			var href = ($li.children('a').attr('href') || '').split('/').pop().split('?')[0].split('#')[0].toLowerCase();
+			if (href === targetMatch) {
+				$li.addClass('active');
+			} else {
+				$li.removeClass('active');
+			}
+		});
+	}
+})();
+
 //Mobile Nav Hide Show
 if ($('.tgmobile__menu').length) {
 
@@ -65,17 +109,19 @@ if ($('.tgmobile__menu').length) {
 /*===========================================
 	=     Menu sticky & Scroll to top      =
 =============================================*/
+var $stickyHeader = $("#sticky-header");
+var $stickyHeaderSpacer = $("#header-fixed-height");
+
 $(window).on('scroll', function () {
 	var scroll = $(window).scrollTop();
 	if (scroll < 245) {
-		$("#sticky-header").removeClass("sticky-menu");
+		$stickyHeader.removeClass("sticky-menu");
 		$('.scroll-to-target').removeClass('open');
-        $("#header-fixed-height").removeClass("active-height");
-
+		$stickyHeaderSpacer.removeClass("active-height");
 	} else {
-		$("#sticky-header").addClass("sticky-menu");
+		$stickyHeader.addClass("sticky-menu");
 		$('.scroll-to-target').addClass('open');
-        $("#header-fixed-height").addClass("active-height");
+		$stickyHeaderSpacer.addClass("active-height");
 	}
 });
 
