@@ -356,8 +356,7 @@
   color: var(--tg-heading-color, #161439);
   margin-bottom: 22px;
   position: relative;
-  padding-bottom: 12px;
-}
+  padding-bottom: 12px; line-height: 1.4; }
 
 .blog-widget .widget-title::after {
   content: "";

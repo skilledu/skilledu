@@ -107,38 +107,7 @@ $conn->close();
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.min.css" rel="stylesheet">
 
 
-        <style>
-        .footer__content .list-wrap li a.f_contact {
-            color: #ffc224 !important;
-        }
-        .footer__content .list-wrap li a.f_contact:hover {
-            color: #1c1ab8 !important;
-        }
-        #certification-form {
-    padding: 80px 0 !important;
-}
-.wb-txt {
-    color: #0b66c3;
-    font-weight: 700;
-}
-.form-control:focus {
-    border-color: #0b66c3;
-    box-shadow: 0 0 10px #0b66c350;
-}
-.form-control {
-    border: 1px solid #ccc;
-    padding: 15px;
-    border-radius: 5px;
-    font-size: 14px;
-    color: #333;
-}
-@media (max-width: 767px) {
- .hello-img{
-     display: none;
- }
-}
-
-    </style>
+        <link rel="stylesheet" href="assets/css/login.css">
 </head>
 
 <body>
@@ -147,7 +116,7 @@ $conn->close();
     <div id="preloader">
         <div id="loader" class="loader">
             <div class="loader-container">
-                <div class="loader-icon"><img src="assets/img/logo/skilledU_Logo.png" alt="Preloader"></div>
+                <div class="loader-icon"><img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" decoding="async"></div>
             </div>
         </div>
     </div>
@@ -164,15 +133,14 @@ $conn->close();
             <div class="col-lg-6">
               <ul class="tg-header__top-info list-wrap">
                 <li>
-                  <img src="assets/img/icons/map_marker.svg" alt="Icon" />
+                  <img src="assets/img/icons/map_marker.svg" alt="Icon" decoding="async" />
                   <span
-                    ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank"
-                      >201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
+                    ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
                     ></span
                   >
                 </li>
                 <li>
-                  <img src="assets/img/icons/envelope.svg" alt="Icon" />
+                  <img src="assets/img/icons/envelope.svg" alt="Icon" decoding="async" />
                   <a href="mailto:info@skilledu.in">info@skilledu.in</a>
                 </li>
               </ul>
@@ -180,31 +148,27 @@ $conn->close();
             <div class="col-lg-6">
               <div class="tg-header__top-right">
                 <div class="tg-header__phone">
-                  <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
+                  <img src="assets/img/icons/phone.svg" alt="Icon" decoding="async" />Call us:
                   <a href="tel:+918989099962">+91 89890 99962</a>
                 </div>
                 <ul class="tg-header__top-social list-wrap">
                   <li>Follow Us On :</li>
                   <li>
                     <a
-                      href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL"
-                      ><i class="fab fa-facebook-f"></i
+                      href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i
                     ></a>
                   </li>
                   <li>
-                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" 
-                      ><i class="fab fa-whatsapp"></i
+                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i
                     ></a>
                   </li>
                   <li>
-                    <a href="https://www.linkedin.com/company/skilled-u/"
-                      ><i class="fab fa-linkedin-in"></i
+                    <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i
                     ></a>
                   </li>
                   <li>
                     <a
-                      href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"
-                      ><i class="fab fa-instagram"></i
+                      href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i
                     ></a>
                   </li>
                 </ul>
@@ -223,7 +187,7 @@ $conn->close();
               <nav class="tgmenu__nav">
                 <div class="logo">
                   <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
-                      style="margin-left: 20px;" /></a>
+                      style="margin-left: 20px;" decoding="async" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
@@ -249,7 +213,7 @@ $conn->close();
                     </li>
 
                     <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
+                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn" rel="noopener"><i
                           class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
                     </li>
                   </ul>
@@ -272,7 +236,7 @@ $conn->close();
 				<div class="col-lg-6 wow fadeInLeft  hello-img" data-wow-delay="0.1s">
 					<div class="feature-img RotateMoveLeft h-100" style="object-fit: cover;">
 					
-						<img src="assets/img/new-course-img/Mobile-login.jpg" class="img-fluid" alt="Phone image">
+						<img src="assets/img/new-course-img/Mobile-login.jpg" class="img-fluid" alt="Phone image" loading="lazy" decoding="async">
 					</div>
 				</div>
 				<div class="col-md-7 col-lg-5 col-xl-5 offset-xl-1">
@@ -304,7 +268,7 @@ $conn->close();
 
 					
 
-					<button type="submit" class="btn btn-two arrow-btn mt-3">SIGN IN<img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"></button>
+					<button type="submit" class="btn btn-two arrow-btn mt-3">SIGN IN<img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable" loading="lazy" decoding="async"></button>
 			
 					</form>
 				</div>
@@ -370,8 +334,7 @@ $conn->close();
               <div class="footer__widget">
                 <div class="logo logo_footer">
                   <a href="index.html"
-                    ><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="img"
-                  /></a>
+                    ><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="img" loading="lazy" decoding="async" /></a>
                 </div>
                 <div class="footer__content">
                   <p>
@@ -383,7 +346,7 @@ $conn->close();
             </div>
             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
               <div class="footer__widget">
-                <h4 class="footer__widget-title">Quick Links</h4>
+                <h2 class="footer__widget-title">Quick Links</h2>
                 <div class="footer__link">
                   <ul class="list-wrap">
                     <li><a href="contact.html">Contact Us</a></li>
@@ -396,13 +359,13 @@ $conn->close();
             </div>
             <div class="col-xl-3 col-lg-4 col-md-6">
               <div class="footer__widget">
-                <h4 class="footer__widget-title">Get In Touch</h4>
+                <h2 class="footer__widget-title">Get In Touch</h2>
                 <div class="footer__contact-content">
                   <!-- <p>Reach out to us for inquiries, <br> assistance, or collaborations. </p> -->
                   <div class="footer__content">
                     <ul class="list-wrap">
                       <li>                         
-                        <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain MP 456010</a
+                        <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain MP 456010</a
                         >
                       </li>
                       <li>
@@ -420,15 +383,13 @@ $conn->close();
 
                   <ul class="list-wrap footer__social">
                     <li>
-                      <a href="https://www.linkedin.com/company/skilled-u/"
-                        ><i class="fab fa-linkedin-in"></i
+                      <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i
                       ></a>
                     </li>
                     <li>
                       <a
                         href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL"
-                        target="_blank"
-                      >
+                        target="_blank" aria-label="Facebook" rel="noopener">
                         <svg
                           width="8"
                           height="17"
@@ -452,7 +413,7 @@ $conn->close();
                     <!--    </a>-->
                     <!--</li>-->
                     <li>
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"  target="_blank">
+                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"  target="_blank" aria-label="WhatsApp" rel="noopener">
                         <svg
                           width="15"
                           height="15"
@@ -470,8 +431,7 @@ $conn->close();
                     <li>
                       <a
                         href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"
-                        target="_blank"
-                      >
+                        target="_blank" aria-label="Instagram" rel="noopener">
                         <svg
                           width="15"
                           height="15"
@@ -511,11 +471,11 @@ $conn->close();
             </div>
             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
               <div class="footer__widget">
-                <h4 class="footer__widget-title">Our Location</h4>
+                <h2 class="footer__widget-title">Our Location</h2>
                 <div class="footer__link">
                   <ul class="list-wrap">
                     <div class="contact-map contact-map-my2 mt-0">
-                      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SkillEdU Academy location map"></iframe>
                     </div>
                   </ul>
                 </div>
@@ -553,44 +513,7 @@ $conn->close();
     </footer>
 
 
-<script>
-document.getElementById('loginForm').addEventListener('submit', function(event) {
-    event.preventDefault();  // Prevent the form from submitting immediately
-
-    // Get form elements
-    let username = document.getElementById('username').value.trim();
-    let password = document.getElementById('password').value.trim();
-
-    // Clear previous error messages
-    document.getElementById('username-error').innerText = '';
-    document.getElementById('password-error').innerText = '';
-
-    let isValid = true;
-
-    // Validate Username: Check if not empty and if it starts with 'SU' and followed by digits
-    if (username === "") {
-        document.getElementById('username-error').innerText = "Username (Email) is required.";
-        isValid = false;
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(username)) { // Regex for email validation
-        document.getElementById('username-error').innerText = "Please enter a valid email address.";
-        isValid = false;
-    }
-
-    // Validate Password: Check if it's not empty and has a length greater than 6
-    if (password === "") {
-        document.getElementById('password-error').innerText = "Password is required.";
-        isValid = false;
-    } else if (password.length <= 6) {
-        document.getElementById('password-error').innerText = "Password must be greater than 6 characters.";
-        isValid = false;
-    }
-
-
-    if (isValid) {
-        document.getElementById('loginForm').submit();  // This triggers the form submission to "login.php"
-    }
-});
-</script>
+<script src="assets/js/login.js"></script>
 
 
     <!-- JS here -->
@@ -614,9 +537,7 @@ document.getElementById('loginForm').addEventListener('submit', function(event) 
     <script src="assets/js/aos.js"></script>
     <script src="assets/js/main.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script>
-    <script>
-        SVGInject(document.querySelectorAll("img.injectable"));
-    </script>
+    <script src="assets/js/React-Native-development.js"></script>
 </body>
 
 </html>

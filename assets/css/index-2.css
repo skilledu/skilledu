@@ -1,0 +1,70 @@
+
+    #sticky-header .logo,
+    #sticky-header .logo a {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #sticky-header .logo img {
+      display: block;
+      max-height: none;
+    }
+
+    #sticky-header .tgmenu__action .header-btn .btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1.12 !important;
+    }
+
+    #sticky-header .tgmenu__action > ul {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    #sticky-header .tgmenu__action > ul li.login-btn {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    #sticky-header .tgmenu__action .fa-phone {
+      font-family: FontAwesome !important;
+      font-weight: 400 !important;
+    }
+
+    header .fa-facebook-f::before {
+      content: "\f09a" !important;
+    }
+
+    #sticky-header .tgmenu__action {
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 1199.98px) {
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      #sticky-header.tg-header__area {
+        height: auto !important;
+        min-height: 68px !important;
+        padding: 8px 0 !important;
+      }
+
+      #sticky-header .tgmenu__nav {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        min-height: 52px;
+        gap: 12px;
+      }
+
+      #sticky-header .tgmenu__action {
+        display: none !important;
+      }
+    }
+  

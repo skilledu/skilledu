@@ -5529,8 +5529,7 @@ textarea {
 
 .widget-title {
   font-size: 20px;
-  margin-bottom: 20px;
-}
+  margin-bottom: 20px; line-height: 1.4; }
 
 .tab-content {
   position: relative;
@@ -10600,8 +10599,7 @@ blockquote>p {
 
 .work__list-box-top .title {
   font-size: 20px;
-  margin-bottom: 0;
-}
+  margin-bottom: 0; line-height: 1.4; }
 
 .work__list-box .icon {
   width: 60px;
@@ -12026,3 +12024,4 @@ body.scroll-animations-ready [data-aos].aos-animate {
     transition: none !important;
   }
 }
+.blog__post-content h3.title { line-height: 1.4; }
