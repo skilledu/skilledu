@@ -1,0 +1,37 @@
+
+    #home-course-cta .btn img {
+      filter: brightness(0) !important;
+    }
+
+    #home-course-cta .btn svg {
+      color: #000000 !important;
+    }
+
+    #home-course-cta .btn svg path {
+      stroke: #000000 !important;
+    }
+
+    #home-course-cta .btn:hover,
+    #home-course-cta .btn:focus-visible {
+      color: #ffffff !important;
+      background: #0b66c3 !important;
+      background-color: #0b66c3 !important;
+      border-color: #082a5e !important;
+      box-shadow: 4px 4px 0 0 #082a5e !important;
+    }
+
+    #home-course-cta .btn:hover img,
+    #home-course-cta .btn:focus-visible img {
+      filter: brightness(0) invert(1) !important;
+    }
+
+    #home-course-cta .btn:hover svg,
+    #home-course-cta .btn:focus-visible svg {
+      color: #ffffff !important;
+    }
+
+    #home-course-cta .btn:hover svg path,
+    #home-course-cta .btn:focus-visible svg path {
+      stroke: #ffffff !important;
+    }
+  

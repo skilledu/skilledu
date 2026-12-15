@@ -1,0 +1,85 @@
+
+    .breadcrumb__area.breadcrumb__bg.bread_bg {
+      background-color: transparent;
+      background-image: url("../img/banner/banner_bg.png");
+      background-size: auto;
+      background-position: 0% 0%;
+      background-repeat: repeat;
+    }
+
+    /* Match image dimensions, aspect ratio, and fitting of Python and MERN Stack cards to existing cards */
+    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
+    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"],
+    #all-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
+    #all-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
+    #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
+    #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"] {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.46 / 1;
+      border-radius: 6px;
+      object-fit: cover;
+      object-position: 5% center;
+    }
+
+    /* Responsive Course Card Image Fix for Mobile Views */
+    @media (max-width: 768px) {
+      #our_courses .sk-course-main .courses__item-thumb {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1.46 / 1 !important;
+        display: block !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+        margin: 0 0 16px 0 !important;
+        position: relative !important;
+      }
+
+      #our_courses .sk-course-main .courses__item-thumb a.shine__animate-link {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        position: relative !important;
+        border-radius: 8px !important;
+      }
+
+      #our_courses .sk-course-main .courses__item-thumb img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 6px !important;
+        display: block !important;
+        aspect-ratio: 1.46 / 1 !important;
+      }
+
+      #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
+      #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"] {
+        object-position: 5% center !important;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      #our_courses .sk-course-main .courses__item-thumb {
+        height: auto !important;
+        aspect-ratio: 1.46 / 1 !important;
+        margin-bottom: 14px !important;
+      }
+
+      #our_courses .sk-course-main .courses__item-thumb img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 6px !important;
+        display: block !important;
+        aspect-ratio: 1.46 / 1 !important;
+      }
+    }
+  

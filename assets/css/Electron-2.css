@@ -1,0 +1,167 @@
+
+    #curriculum-tab-pane {
+      --cur-gold: #FFB900;
+      /* active heading */
+      --cur-gold-soft: #FFE3A0;
+      /* collapsed hover (subtle golden) */
+      --cur-cream: #FFF8E6;
+      /* collapsed background */
+      --cur-border: #EADFBF;
+      /* light golden border */
+      --cur-text: #171717;
+      /* dark text */
+      --cur-chevron: #B8860B;
+      /* chevron (collapsed) */
+    }
+
+    /* Heading + intro paragraph spacing */
+    #curriculum-tab-pane .courses__curriculum-wrap>.title:first-child {
+      margin-bottom: 12px;
+    }
+
+    #curriculum-tab-pane .courses__curriculum-wrap>p {
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    /* Each module = rounded card with golden border */
+    #curriculum-tab-pane .accordion-item {
+      background: var(--cur-cream);
+      border: 1px solid var(--cur-border) !important;
+      border-radius: 10px !important;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: none;
+    }
+
+    #curriculum-tab-pane .accordion-header {
+      margin: 0;
+    }
+
+    /* Module title (collapsed) */
+    #curriculum-tab-pane .accordion-button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+      padding: 18px 22px;
+      text-align: left;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--cur-text) !important;
+      background-color: var(--cur-cream) !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transition: background-color .3s ease, color .3s ease;
+    }
+
+    /* Hover (collapsed): subtle golden, no blue */
+    #curriculum-tab-pane .accordion-button.collapsed:hover {
+      background-color: var(--cur-gold-soft) !important;
+      color: var(--cur-text) !important;
+    }
+
+    /* Expanded: golden heading (also on hover) */
+    #curriculum-tab-pane .accordion-button:not(.collapsed),
+    #curriculum-tab-pane .accordion-button:not(.collapsed):hover,
+    #curriculum-tab-pane .accordion-button:not(.collapsed):focus {
+      background-color: var(--cur-gold) !important;
+      color: var(--cur-text) !important;
+      box-shadow: none !important;
+    }
+
+    /* Focus / pressed: no blue ring */
+    #curriculum-tab-pane .accordion-button:focus,
+    #curriculum-tab-pane .accordion-button:active {
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Keyboard focus in golden accent */
+    #curriculum-tab-pane .accordion-button:focus-visible {
+      outline: 3px solid #B8860B;
+      outline-offset: -3px;
+    }
+
+    /* Chevron: down (closed) -> up (open), right aligned */
+    #curriculum-tab-pane .accordion-button::before {
+      content: none !important;
+    }
+
+    #curriculum-tab-pane .accordion-button::after {
+      content: "" !important;
+      background-image: none !important;
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      margin-left: auto;
+      margin-top: -5px;
+      border-right: 2px solid var(--cur-chevron);
+      border-bottom: 2px solid var(--cur-chevron);
+      transform: rotate(45deg);
+      transition: transform .3s ease, margin .3s ease, border-color .3s ease;
+    }
+
+    #curriculum-tab-pane .accordion-button:not(.collapsed)::after {
+      transform: rotate(-135deg);
+      margin-top: 5px;
+      border-color: var(--cur-text);
+      background-image: none !important;
+    }
+
+    /* Expanded content area: white */
+    #curriculum-tab-pane .accordion-collapse {
+      background: #FFFFFF;
+    }
+
+    #curriculum-tab-pane .accordion-body {
+      background: #FFFFFF;
+      padding: 18px 24px;
+    }
+
+    #curriculum-tab-pane .cur-list {
+      list-style: disc;
+      margin: 0;
+      padding-left: 24px;
+      color: var(--cur-text);
+    }
+
+    #curriculum-tab-pane .cur-list li {
+      line-height: 1.7;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    #curriculum-tab-pane .cur-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    #curriculum-tab-pane .cur-list li::marker {
+      color: var(--cur-chevron);
+    }
+
+    /* Tablet / Mobile */
+    @media (max-width: 767px) {
+      #curriculum-tab-pane .accordion-button {
+        padding: 15px 16px;
+        font-size: 16px;
+      }
+
+      #curriculum-tab-pane .accordion-body {
+        padding: 14px 16px;
+      }
+
+      #curriculum-tab-pane .accordion-item {
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #curriculum-tab-pane .accordion-button,
+      #curriculum-tab-pane .accordion-button::after {
+        transition: none;
+      }
+    }
+  

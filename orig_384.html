@@ -10,13 +10,7 @@
     content="future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, website development course, mobile app development, frontend courses, backend courses, full stack courses">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0NW60P2SQ3"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-0NW60P2SQ3');
-  </script>
+  <script src="assets/js/AI-Courses.js" defer></script>
 
   <meta name="description" content="Skilled.u - Empowering Future Developers " />
   <meta name="description" content=" Skilled.u opens doors to endless tech opportunities with
@@ -38,19 +32,8 @@
 
   <!-- fontrawesome icon  -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-  <script>
-    const path = window.location.pathname.toLowerCase();
+  <script src="assets/js/index-2.js"></script>
 
-    // Check if URL path contains at least 3-character keyword related to certificate
-    const redirectKeywords = ['cer', 'certi', 'cat', 'ate', 'tifi'];
-    for (let keyword of redirectKeywords) {
-      if (path.includes(keyword) && path !== '/certificate.html') {
-        window.location.href = "/certificate.html";
-        break;
-      }
-    }
-  </script>
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
   <!-- CSS here -->
   <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
   <link rel="stylesheet" href="assets/css/animate.min.css" />
@@ -76,759 +59,9 @@
   
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
-  <style>
-    /* =========================================================
-       TYPOGRAPHY MANAGEMENT (Inter & Poppins)
-       Preserves all existing alignments, paddings & flexbox spacing
-       ========================================================= */
-
-    /* 1. Base Variables & Body */
-    :root {
-      --tg-body-font-family: 'Inter', sans-serif;
-      --tg-heading-font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-      font-family: var(--tg-body-font-family);
-    }
-
-    /* 2. Header Top Bar & Navigation (Inter Medium / Poppins Bold) */
-    .tg-header__top,
-    .tg-header__top-info,
-    .tg-header__top-info li,
-    .tg-header__top-info li span,
-    .tg-header__top-info li a,
-    .tg-header__phone,
-    .tg-header__phone a,
-    .tg-header__top-social,
-    .tg-header__top-social li {
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 500 !important;
-    }
-
-    .tgmenu__navbar-wrap ul.navigation>li>a,
-    .tgmenu__main-menu ul li a,
-    .mobile-menu .navigation li a {
-      font-family: 'Poppins', sans-serif !important;
-      font-weight: 700 !important;
-    }
-
-    /* 3. Main Banners & Headings (Poppins Bold) */
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    .hero-title,
-    .hero-title-line1,
-    .hero-title-line2,
-    .brand-text,
-    .section__title .title,
-    .banner__content .title,
-    .courses__item-content .title,
-    .courses__item-content .title a,
-    .categories__item-content .title,
-    .categories__item-content .title a,
-    .fact__content-wrap .title,
-    .fact__item-two .count,
-    .testimonial__content h4,
-    .accordion-header,
-    .accordion-button {
-      font-family: 'Poppins', sans-serif !important;
-      font-weight: 700 !important;
-    }
-
-    /* 4. Body Paragraphs (Inter Regular) */
-    p,
-    .hero-desc,
-    .about__content p,
-    .courses__item-content p,
-    .accordion-body,
-    .accordion-body p,
-    .faq__content p,
-    .banner__content p,
-    .fact__content-wrap p,
-    .author,
-    .author a,
-    .testimonial__item .testimonial__content p {
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 400 !important;
-    }
-
-    /* 5. Footer & Meta Info (Inter Medium) */
-    .footer__area,
-    .footer__widget,
-    .footer__content,
-    .footer__content p,
-    .footer__link ul li a,
-    .footer__contact-content,
-    .footer__content .list-wrap li a,
-    .copy-right-text,
-    .copy-right-text p,
-    .copy-right-text a,
-    .footer__bottom-menu ul li a,
-    .courses__item-meta,
-    .courses__item-meta li,
-    .courses__item-tag a,
-    .avg-rating,
-    .section__title .sub-title {
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 500 !important;
-    }
-
-    /* =========================================================
-       FOOTER ELEMENT ALIGNMENT & SPACING SETUP
-       ========================================================= */
-    .footer__top {
-      padding: 80px 0 50px !important;
-    }
-
-    /* Normalize column margins so widgets align cleanly with the grid */
-    .footer__top .row [class*=col-]:nth-child(2) .footer__widget,
-    .footer__top .row [class*=col-]:nth-child(3) .footer__widget {
-      margin-left: 0 !important;
-    }
-
-    .footer__widget {
-      margin-bottom: 30px !important;
-    }
-
-    .footer__widget .logo {
-      margin-bottom: 22px !important;
-    }
-
-    .footer__widget-title {
-      font-size: 20px !important;
-      font-weight: 600 !important;
-      margin-bottom: 22px !important;
-      padding-bottom: 12px !important;
-      position: relative;
-    }
-
-    .footer__widget-title::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 32px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--tg-theme-secondary, #ffc224);
-    }
-
-    .footer__content p {
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .footer__link .list-wrap li {
-      margin-bottom: 12px !important;
-    }
-
-    .footer__link .list-wrap li a {
-      font-size: 15px;
-      transition: color 0.3s ease;
-    }
-
-    .footer__contact-content .footer__content .list-wrap li {
-      margin-bottom: 12px !important;
-      line-height: 1.5;
-    }
-
-    .footer__content .list-wrap li a.f_contact {
-      color: #ffc224 !important;
-      font-size: 15px;
-      display: inline-block;
-      transition: color 0.3s ease;
-    }
-
-    .footer__content .list-wrap li a.f_contact:hover {
-      color: #ffffff !important;
-    }
-
-    /* Social Icons Alignment */
-    .footer__social {
-      display: flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      margin-top: 20px !important;
-      margin-bottom: 0 !important;
-      padding: 0 !important;
-    }
-
-    .footer__social li {
-      margin: 0 !important;
-      list-style: none !important;
-    }
-
-    .footer__social li a {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      width: 36px !important;
-      height: 36px !important;
-      border-radius: 50% !important;
-      background: rgba(255, 255, 255, 0.08) !important;
-      color: #ffffff !important;
-      font-size: 14px !important;
-      transition: all 0.3s ease !important;
-      text-decoration: none !important;
-    }
-
-    .footer__social li a:hover {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-      transform: translateY(-2px);
-    }
-
-    /* Map Alignment */
-    .footer__map-wrapper {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .footer__map-wrapper iframe {
-      display: block;
-      width: 100%;
-      height: 175px;
-      border: 0;
-    }
-
-    /* Footer Bottom Alignment */
-    .footer__bottom {
-      padding: 24px 0 !important;
-      background: #0c0a2a !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .footer__bottom .copy-right-text p {
-      font-size: 14px;
-      margin-bottom: 0;
-      color: #8C9AB4;
-    }
-
-    .footer__bottom .copy-right-text p a {
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .footer__bottom-menu .list-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 25px;
-      margin: 0;
-      padding: 0;
-    }
-
-    .footer__bottom-menu .list-wrap li a {
-      font-size: 14px;
-      color: #8C9AB4;
-      transition: color 0.3s ease;
-    }
-
-    .footer__bottom-menu .list-wrap li a:hover {
-      color: #ffc224;
-    }
-
-    @media (max-width: 767.98px) {
-      .footer__bottom .copy-right-text {
-        text-align: center;
-        margin-bottom: 12px;
-      }
-
-      .footer__bottom-menu .list-wrap {
-        justify-content: center !important;
-      }
-    }
-
-    /* =========================================================
-       COURSE AREA SECTION ALIGNMENT & HEIGHT/WIDTH SETUP
-       ========================================================= */
-    .courses-area {
-      padding: 70px 0 90px !important;
-      position: relative;
-    }
-
-    .courses-area .section__title {
-      margin-bottom: 35px;
-    }
-
-    .courses-area .section__title .title {
-      font-size: 36px !important;
-      margin-top: 10px;
-      margin-bottom: 12px;
-      line-height: 1.3;
-    }
-
-    .courses-area .section__title .desc {
-      max-width: 680px;
-      margin: 0 auto;
-      font-size: 15.5px;
-      color: #64748b;
-      line-height: 1.6;
-    }
-
-    /* Course Navigation Tabs Alignment & Width */
-    .courses-area .courses__nav {
-      margin-bottom: 35px;
-    }
-
-    .courses-area .courses__nav .nav {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      flex-wrap: wrap !important;
-      gap: 10px 12px !important;
-      border: none !important;
-      padding: 0 !important;
-    }
-
-    .courses-area .courses__nav .nav::after {
-      display: none !important;
-    }
-
-    .courses-area .courses__nav .nav .nav-item {
-      padding: 0 !important;
-      margin: 0 !important;
-      list-style: none !important;
-    }
-
-    .courses-area .courses__nav .nav .nav-item .nav-link {
-      padding: 9px 22px !important;
-      border-radius: 30px !important;
-      font-size: 14px !important;
-      font-weight: 600 !important;
-      color: #475569 !important;
-      background: #f1f5f9 !important;
-      border: 1px solid #e2e8f0 !important;
-      transition: all 0.25s ease !important;
-      cursor: pointer;
-      display: inline-block !important;
-    }
-
-    .courses-area .courses__nav .nav .nav-item .nav-link:hover {
-      background: #e2e8f0 !important;
-      color: #0b66c3 !important;
-      border-color: #cbd5e1 !important;
-    }
-
-    .courses-area .courses__nav .nav .nav-item .nav-link.active {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-      border-color: #0b66c3 !important;
-      box-shadow: 0 4px 14px rgba(11, 102, 195, 0.28) !important;
-    }
-
-    .courses-area .courses__nav .nav .nav-item .nav-link::after {
-      display: none !important;
-    }
-
-    /* Course Card Equal Height & Width */
-    .swiper-slide {
-      height: auto !important;
-      display: flex !important;
-      align-items: stretch !important;
-    }
-
-    .courses__grid-wrap>[class*="col-"] {
-      display: flex !important;
-      align-items: stretch !important;
-      margin-bottom: 30px;
-    }
-
-    .courses__item {
-      width: 100% !important;
-      height: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      border-radius: 16px !important;
-      padding: 22px 20px 24px !important;
-      background: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
-      margin: 0 !important;
-    }
-
-    .courses__item:hover {
-      transform: translateY(-5px) !important;
-      box-shadow: 0 12px 30px rgba(11, 102, 195, 0.12) !important;
-      border-color: #cbd5e1 !important;
-      filter: none !important;
-    }
-
-    /* Thumbnail Fixed Ratio & Height */
-    .courses__item-thumb {
-      position: relative;
-      width: 100% !important;
-      height: 195px !important;
-      border-radius: 10px !important;
-      overflow: hidden;
-      margin: 0 0 16px !important;
-      background: #f1f5f9;
-    }
-
-    .courses__item-thumb a {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .courses__item-thumb img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      display: block;
-      border-radius: 10px !important;
-      transition: transform 0.4s ease !important;
-    }
-
-    .courses__item:hover .courses__item-thumb img {
-      transform: scale(1.05) !important;
-    }
-
-    /* Card Content Flex Distribution */
-    .courses__item-content {
-      display: flex !important;
-      flex-direction: column !important;
-      flex-grow: 1 !important;
-    }
-
-    .courses__item-meta {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-      margin: 0 0 12px !important;
-      padding: 0 !important;
-    }
-
-    .courses__item-tag a {
-      font-size: 12px !important;
-      font-weight: 600 !important;
-      color: #0b66c3 !important;
-      background: #e0f2fe !important;
-      padding: 4px 12px !important;
-      border-radius: 20px !important;
-      display: inline-block;
-      line-height: 1.4 !important;
-      text-decoration: none !important;
-      transition: all 0.2s ease;
-    }
-
-    .courses__item-tag a:hover {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-    }
-
-    .courses__item .avg-rating {
-      font-size: 13px !important;
-      font-weight: 500 !important;
-      color: #64748b !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      margin: 0 !important;
-    }
-
-    .courses__item .avg-rating i {
-      color: #f59e0b !important;
-      font-size: 13px;
-    }
-
-    /* Course Titles Aligned in Row */
-    .courses__item-content .title {
-      font-size: 17px !important;
-      font-weight: 700 !important;
-      line-height: 1.35 !important;
-      margin-bottom: 8px !important;
-      min-height: 46px !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-    }
-
-    .courses__item-content .title a {
-      color: #1e293b !important;
-      transition: color 0.2s ease !important;
-    }
-
-    .courses__item-content .title a:hover {
-      color: #0b66c3 !important;
-    }
-
-    .courses__item .author {
-      font-size: 13px !important;
-      color: #94a3b8 !important;
-      margin-bottom: 16px !important;
-      line-height: 1.2;
-    }
-
-    .courses__item .author a {
-      color: #64748b;
-      font-weight: 500;
-    }
-
-    /* Bottom Button Row Aligned at Base */
-    .courses__item-bottom {
-      margin-top: auto !important;
-      padding-top: 14px !important;
-      border-top: 1px solid #f1f5f9 !important;
-      display: flex !important;
-      align-items: center !important;
-    }
-
-    .courses__item-bottom .button {
-      width: 100% !important;
-    }
-
-    .courses__item-bottom .button a {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      width: 100% !important;
-      padding: 10px 16px !important;
-      border-radius: 8px !important;
-      background: #ffc224 !important;
-      color: #0f172a !important;
-      font-weight: 600 !important;
-      font-size: 13.5px !important;
-      border: none !important;
-      box-shadow: 0 2px 6px rgba(255, 194, 36, 0.3) !important;
-      transition: all 0.25s ease !important;
-      gap: 8px !important;
-      text-decoration: none !important;
-    }
-
-    .courses__item-bottom .button a:hover {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.3) !important;
-      transform: translateY(-1px) !important;
-    }
-
-    /* Slider Navigation Controls */
-    .tab-pane .courses__nav {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 16px !important;
-      margin-top: 30px !important;
-    }
-
-    .tab-pane .courses__nav .courses-button-prev,
-    .tab-pane .courses__nav .courses-button-next {
-      position: static !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      width: 44px !important;
-      height: 44px !important;
-      border-radius: 50% !important;
-      border: 1px solid #cbd5e1 !important;
-      background: #ffffff !important;
-      color: #0b66c3 !important;
-      cursor: pointer !important;
-      transition: all 0.25s ease !important;
-    }
-
-    .tab-pane .courses__nav .courses-button-prev:hover,
-    .tab-pane .courses__nav .courses-button-next:hover {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-      border-color: #0b66c3 !important;
-      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.25) !important;
-    }
-
-    .bg-cust {
-      position: relative;
-      background: url('assets/img/skilleduAI/bg.png') bottom fixed no-repeat;
-      background-size: cover;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .bg-cust::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.3);
-      /* white overlay */
-      z-index: 0;
-    }
-
-    .bg-cust>* {
-      position: relative;
-      z-index: 1;
-      /* content upar rahe */
-    }
-
-    .about-box-2 {
-      position: relative;
-      background: url('assets/img/skilleduAI/bg.jpg') center/cover no-repeat;
-      border-radius: 20px;
-      padding: 40px;
-      overflow: hidden;
-    }
-
-    .about-box-2::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      /* dark overlay */
-      border-radius: 20px;
-    }
-
-    .about-box-2>* {
-      position: relative;
-      /* taaki text upar rahe */
-      z-index: 1;
-    }
-
-    .cust-chip {
-      color: #000;
-      font-weight: 600;
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 20px;
-      background: #fff;
-    }
-
-    .parent-cust-chip {
-      position: absolute;
-      top: 15px;
-      right: 14px;
-    }
-
-    @media (max-width: 767.98px) {
-      .scratch-column {
-        flex-direction: column;
-        gap: 20px !important;
-      }
-    }
-
-    /* =========================================================
-       BUTTON HOVER UNIFICATION (Matching "See What Will Be The Next Topic")
-       Excludes header buttons. Preserves all layouts & alignments.
-       ========================================================= */
-
-    /* 1. Base transition smoothness for buttons & their arrows/icons */
-    .hero-btn-pill,
-    .mern-cta-btn,
-    .docker__btn,
-    main .btn,
-    main .arrow-btn {
-      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
-    }
-
-    .hero-btn-pill .hero-arrow-icon,
-    .hero-btn-pill svg,
-    .mern-cta-btn .mern-cta-arrow,
-    .docker__btn svg,
-    .docker__btn i,
-    main .arrow-btn img,
-    main .arrow-btn svg,
-    main .btn img,
-    main .btn svg {
-      transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease, filter 0.3s ease !important;
-    }
-
-    /* 2. Unified Hover & Focus States (Excluding Header Buttons) */
-    .hero-btn-pill:hover,
-    .hero-btn-pill:focus-visible,
-    .mern-cta-btn:hover,
-    .mern-cta-btn:focus-visible,
-    .docker__btn:hover,
-    .docker__btn:focus-visible,
-    .find-courses .btn:hover,
-    .find-courses .btn:focus-visible,
-    .find-courses .btn-two:hover,
-    .find-courses .btn-two:focus-visible,
-    main .btn:not(.header-btn *):not(.login-btn *):hover,
-    main .btn:not(.header-btn *):not(.login-btn *):focus-visible,
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover,
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible {
-      background: var(--tg-theme-secondary, #ffc224) !important;
-      background-color: var(--tg-theme-secondary, #ffc224) !important;
-      color: var(--tg-heading-color, #161439) !important;
-      box-shadow: 0 0 0 0 var(--tg-common-color-blue, #050071) !important;
-      border-color: transparent !important;
-      transform: none !important;
-    }
-
-    /* Ensure text inside spans/links turns heading dark color on hover */
-    .hero-btn-pill:hover span,
-    .hero-btn-pill:focus-visible span,
-    .docker__btn:hover span,
-    .docker__btn:focus-visible span,
-    main .btn:not(.header-btn *):not(.login-btn *):hover span,
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover span {
-      color: var(--tg-heading-color, #161439) !important;
-    }
-
-    /* 3. Arrow & Icon Hover Effects (Shift & Color Match) */
-    .hero-btn-pill:hover .hero-arrow-icon,
-    .hero-btn-pill:hover svg,
-    .hero-btn-pill:focus-visible .hero-arrow-icon,
-    .hero-btn-pill:focus-visible svg,
-    .docker__btn:hover svg,
-    .docker__btn:hover i,
-    .docker__btn:focus-visible svg,
-    .docker__btn:focus-visible i {
-      color: var(--tg-heading-color, #161439) !important;
-      stroke: var(--tg-heading-color, #161439) !important;
-      transform: translateX(4px) !important;
-    }
-
-    .mern-cta-btn:hover .mern-cta-arrow,
-    .mern-cta-btn:focus-visible .mern-cta-arrow {
-      color: var(--tg-heading-color, #161439) !important;
-      transform: translateX(4px) !important;
-    }
-
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img,
-    main .btn:not(.header-btn *):not(.login-btn *):hover img,
-    main .btn:not(.header-btn *):not(.login-btn *):focus-visible img {
-      transform: translateX(4px) !important;
-      filter: brightness(0) !important;
-    }
-
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
-    main .btn:not(.header-btn *):not(.login-btn *):hover svg,
-    main .btn:not(.header-btn *):not(.login-btn *):focus-visible svg {
-      color: var(--tg-heading-color, #161439) !important;
-    }
-
-    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
-    main .btn:not(.header-btn *):not(.login-btn *):hover svg path {
-      stroke: var(--tg-heading-color, #161439) !important;
-    }
-
-    /* 4. Strict Protection for Header Buttons (Unchanged) */
-    .tg-header__area .header-btn .btn,
-    .tgmenu__action .header-btn .btn,
-    .header-btn.login-btn a {
-      background: var(--tg-theme-secondary, #ffc224) !important;
-      color: var(--tg-heading-color, #161439) !important;
-    }
-
-    .tg-header__area .header-btn .btn:hover,
-    .tgmenu__action .header-btn .btn:hover,
-    .header-btn.login-btn a:hover {
-      background: var(--tg-theme-primary, #0b66c3) !important;
-      color: var(--tg-common-color-white, #ffffff) !important;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/orig_384.css">
   <link rel="stylesheet" href="assets/css/global-header-footer.css" />
+  <link rel="stylesheet" href="assets/css/orig_384-inline.css">
 </head>
 
 <body>
@@ -837,7 +70,7 @@
     <div id="loader" class="loader">
       <div class="loader-container">
         <div class="loader-icon">
-          <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" />
+          <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" decoding="async" />
         </div>
       </div>
     </div>
@@ -856,32 +89,32 @@
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
+            <ul class="tg-header__top-info list-wrap sk-inline-1">
               <li>
-                <img src="assets/img/icons/map_marker.svg" alt="Icon" />
-                <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
+                <img src="assets/img/icons/map_marker.svg" alt="Icon" decoding="async" />
+                <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen
                     Batti Chauraha , Ujjain, MP</a></span>
               </li>
               <li>
-                <img src="assets/img/icons/envelope.svg" alt="Icon" />
+                <img src="assets/img/icons/envelope.svg" alt="Icon" decoding="async" />
                 <a href="mailto:info@skilledu.in">info@skilledu.in</a>
               </li>
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right" style="margin-right: 20px;">
+            <div class="tg-header__top-right sk-inline-2">
               <div class="tg-header__phone">
-                <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
+                <img src="assets/img/icons/phone.svg" alt="Icon" decoding="async" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
               </div>
               <ul class="tg-header__top-social list-wrap">
                 <li>Follow Us On :</li>
                 <li>
-                  <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"><i
+                  <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Facebook"><i
                       class="fab fa-facebook-f"></i></a>
                 </li>
                 <li>
-                  <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
+                  <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
@@ -899,15 +132,14 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
+    <div id="sticky-header" class="tg-header__area py-1 sk-inline-3">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
-                      style="margin-left: 20px;" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" class="sk-inline-4" decoding="async" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
@@ -926,7 +158,7 @@
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap" style="margin-right: 20px;">
+                  <ul class="list-wrap sk-inline-5">
 
                     <li class="header-btn login-btn">
                       <a href="tel:+918989099962" class="btn">
@@ -934,7 +166,7 @@
                     </li>
 
                     <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
+                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn" rel="noopener"><i
                           class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
                     </li>
                   </ul>
@@ -951,7 +183,7 @@
                   <i class="tg-flaticon-close-1"></i>
                 </div>
                 <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
-                      alt="Logo" /></a>
+                      alt="Logo" decoding="async" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -964,11 +196,11 @@
                 </div>
                 <div class="social-links">
                   <ul class="list-wrap">
-                    <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"><i
+                    <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Facebook"><i
                           class="fab fa-facebook-f"></i></a></li>
-                    <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
+                    <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i
                           class="fab fa-instagram"></i></a></li>
                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
                           class="fab fa-linkedin-in"></i></a>
@@ -990,21 +222,20 @@
   <!-- main-area -->
   <main class="main-area fix">
     <!-- banner-area -->
-    <section class="banner-area hero-banner-custom tg-motion-effects" style="background-color: #F8FBFF;">
+    <section class="banner-area hero-banner-custom tg-motion-effects sk-inline-6">
       <!-- Background subtle organic curve decoration -->
       <div class="hero-bg-accent" aria-hidden="true"></div>
 
       <div class="container custom-container">
-        <div class="row align-items-center justify-content-between hero-banner-row" style="margin-left: -40px;">
+        <div class="row align-items-center justify-content-between hero-banner-row sk-inline-7">
 
           <!-- Left Content Area -->
           <div class="col-xl-6 col-lg-6 col-md-12">
-            <div class="hero-left-content hero__content-custom" style="margin-left: 100px;">
+            <div class="hero-left-content hero__content-custom sk-inline-8">
 
               <!-- Yellow 3-ray burst decoration above heading -->
               <div class="hero-sparkle top-sparkle" aria-hidden="true" data-aos="fade-down" data-aos-delay="300">
-                <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: -28px;
-    margin-bottom: -50px;">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" class="sk-inline-9">
                   <path d="M5 25L1 27" stroke="#ffbe1a" stroke-width="3.2" stroke-linecap="round" />
                   <path d="M10 16L3 11" stroke="#ffbe1a" stroke-width="3.5" stroke-linecap="round" />
                   <path d="M19 13L17 4" stroke="#ffbe1a" stroke-width="3.2" stroke-linecap="round" />
@@ -1050,8 +281,8 @@
             <div class="hero__visual-wrapper" data-aos="fade-left" data-aos-delay="500">
 
               <!-- Main Person Image -->
-              <img src="assets/img/ai courses/Smiling Young Man at Laptop.png" alt="Smiling Young Man at Laptop"
-                class="hero-person-img" style="width: 800px;" />
+              <img src="assets/img/ai courses/Smiling Young Man at Laptop.jpg" alt="Smiling Young Man at Laptop"
+                class="hero-person-img sk-inline-10" decoding="async" />
 
               <!-- Floating Feature Badges (Stacked on the left along the dashed curve) -->
               <div class="hero-floating-cards">
@@ -1116,81 +347,68 @@
         <div class="marquee_mode lang_stripe">
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/ai.png" alt="AI"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-11" src="assets/img/ai courses/ai.png" alt="AI" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/CSS3_logo_and_wordmark.webp" alt="CSS3"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-12" src="assets/img/lang_logo/CSS3_logo_and_wordmark.webp" alt="CSS3" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/images.webp" alt="HTML"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-13" src="assets/img/lang_logo/images.webp" alt="HTML" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/js.webp" alt="JavaScript"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-14" src="assets/img/ai courses/js.webp" alt="JavaScript" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/react.webp" alt="React"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-15" src="assets/img/lang_logo/react.webp" alt="React" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/ChatGPT-Logo.png" alt="ChatGPT"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-16" src="assets/img/ai courses/ChatGPT-Logo.png" alt="ChatGPT" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/ajax_lan.webp" alt="Ajax"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-17" src="assets/img/lang_logo/ajax_lan.webp" alt="Ajax" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/JSON_vector_logo.webp" alt="JSON"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-18" src="assets/img/lang_logo/JSON_vector_logo.webp" alt="JSON" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Node.js_logo.webp" alt="Node.js"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-19" src="assets/img/lang_logo/Node.js_logo.webp" alt="Node.js" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/PHP-logo.webp" alt="PHP"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-20" src="assets/img/lang_logo/PHP-logo.webp" alt="PHP" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/MySQL_logo.webp" alt="MySQL"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-21" src="assets/img/lang_logo/MySQL_logo.webp" alt="MySQL" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/logo.png" alt="Technology"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-22" src="assets/img/ai courses/logo.png" alt="Technology" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
             <a href="index.html">
-              <img class="lang_st" src="assets/img/lang_logo/sqlite_logo.webp" alt="SQLite"
-                style="width:50px;height:50px;object-fit:contain;" />
+              <img class="lang_st sk-inline-23" src="assets/img/lang_logo/sqlite_logo.webp" alt="SQLite" loading="lazy" decoding="async" />
             </a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
@@ -1198,103 +416,91 @@
           <!-- Python: restored old logo path -->
           <div class="brand__item">
             <a href="index.html">
-              <img class="lang_st" src="assets/img/lang_logo/Python-logo-notext.webp" alt="Python"
-                style="width:50px;height:50px;object-fit:contain;" />
+              <img class="lang_st sk-inline-24" src="assets/img/lang_logo/Python-logo-notext.webp" alt="Python" loading="lazy" decoding="async" />
             </a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/mongodb-icon-1.svg" alt="brand" /></a>
+            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/mongodb-icon-1.svg" alt="brand" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/pandas.svg" alt="Pandas"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-25" src="assets/img/lang_logo/pandas.svg" alt="Pandas" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/numpy-1.svg" alt="NumPy"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-26" src="assets/img/lang_logo/numpy-1.svg" alt="NumPy" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Tensorflow_logo.webp" alt="TensorFlow"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-27" src="assets/img/lang_logo/Tensorflow_logo.webp" alt="TensorFlow" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Arduino_Logo.webp" alt="Arduino"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-28" src="assets/img/lang_logo/Arduino_Logo.webp" alt="Arduino" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/ISO_C_Logo.webp" alt="C Language"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-29" src="assets/img/lang_logo/ISO_C_Logo.webp" alt="C Language" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Keras_logo.webp" alt="Keras"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-30" src="assets/img/lang_logo/Keras_logo.webp" alt="Keras" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Matplotlib_icon.webp" alt="Matplotlib"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-31" src="assets/img/lang_logo/Matplotlib_icon.webp" alt="Matplotlib" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Scikit_learn_logo_small.webp"
-                alt="Scikit-learn" style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-32" src="assets/img/lang_logo/Scikit_learn_logo_small.webp"
+                alt="Scikit-learn" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/google-gemini-icon.webp"
-                alt="Google Gemini" style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-33" src="assets/img/ai courses/google-gemini-icon.webp"
+                alt="Google Gemini" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/java-14.svg" alt="brand" /></a>
+            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/java-14.svg" alt="brand" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/Raspberry_Pi_Logo.webp"
-                alt="Raspberry Pi" style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-34" src="assets/img/lang_logo/Raspberry_Pi_Logo.webp"
+                alt="Raspberry Pi" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/seaborn.webp" alt="Seaborn"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-35" src="assets/img/lang_logo/seaborn.webp" alt="Seaborn" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/lang_logo/spring-3.svg" alt="Spring"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-36" src="assets/img/lang_logo/spring-3.svg" alt="Spring" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/logo.png" alt="Technology"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-37" src="assets/img/ai courses/logo.png" alt="Technology" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
           <div class="brand__item">
-            <a href="index.html"><img class="lang_st" src="assets/img/ai courses/images.jpg" alt="Technology"
-                style="width:50px;height:50px;object-fit:contain;" /></a>
+            <a href="index.html"><img class="lang_st sk-inline-38" src="assets/img/ai courses/images.jpg" alt="Technology" loading="lazy" decoding="async" /></a>
             <span class="brand-dot" aria-hidden="true"></span>
           </div>
 
@@ -1445,15 +651,14 @@
           <div class="col-lg-5 col-md-9">
             <div class="about__images-four">
               <!-- Main Image -->
-              <img src="assets/img/ai courses/Thoughtful Student in a Tech Learning World.png" alt="Student"
-                class="main-img">
+              <img src="assets/img/ai courses/Thoughtful Student in a Tech Learning World.jpg" alt="Student"
+                class="main-img" loading="lazy" decoding="async">
 
 
               <!-- Enrolled Students Badge (Bottom Left Floating) -->
-              <div class="about__enrolled aos-init aos-animate" data-aos="fade-up" data-aos-delay="400"
-                style="margin: 19px;">
+              <div class="about__enrolled aos-init aos-animate sk-inline-39" data-aos="fade-up" data-aos-delay="400">
                 <p class="title">Admissions Open Now</p>
-                <img src="assets/img/ai courses/student_grp.png" alt="img">
+                <img src="assets/img/ai courses/student_grp.png" alt="img" loading="lazy" decoding="async">
               </div>
 
 
@@ -1461,7 +666,7 @@
 
               <!-- 15 Year Badge (Vertical Right Side) -->
               <div class="about__year-wrap">
-                <h2 class="title" style="margin-top: 11px;">Hands-On Learning
+                <h2 class="title sk-inline-40">Hands-On Learning
 
               </div>
 
@@ -1469,7 +674,7 @@
               <!-- Left & Right Background Dots -->
               <div class="shape">
                 <img src="assets/img/ai courses/h3_about_shape01.svg" alt="shape" data-aos="fade-right"
-                  data-aos-delay="200" class="shape-dots-left alltuchtopdown">
+                  data-aos-delay="200" class="shape-dots-left alltuchtopdown" loading="lazy" decoding="async">
 
               </div>
             </div>
@@ -1522,13 +727,13 @@
 
 
                 <a href="index.html#about">
-                  <span class="btn arrow-btn" style="margin-top: -60px;">Know More</span>
+                  <span class="btn arrow-btn sk-inline-41">Know More</span>
 
                 </a>
               </div>
 
               <!-- Right Top Star Outline Shape -->
-              <img src="assets/img/ai courses/h3_about_shape03.svg" alt="shape" class="star-shape alltuchtopdown">
+              <img src="assets/img/ai courses/h3_about_shape03.svg" alt="shape" class="star-shape alltuchtopdown" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -1608,8 +813,8 @@
 
               <!-- Main Photo -->
               <div class="mern-photo-wrap">
-                <img src="assets/img/ai courses/Pastel MERN Coding Study Scene.png" alt="MERN Stack Student at laptop"
-                  class="mern-main-photo">
+                <img src="assets/img/ai courses/Pastel MERN Coding Study Scene.jpg" alt="MERN Stack Student at laptop"
+                  class="mern-main-photo" loading="lazy" decoding="async">
 
                 <!-- Floating Card 1: Tech Stack (top-left of photo) -->
                 <div class="mern-float-tech">
@@ -1687,7 +892,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="features__content-two">
                   <div class="content-top">
                     <div class="features__icon-two">
-                      <img src="assets/img/icons/building.png" alt="img" class="injectable" height="45" />
+                      <img src="assets/img/icons/building.png" alt="img" class="injectable" height="45" loading="lazy" decoding="async" />
                     </div>
                     <h2 class="title">Visit Us</h2>
                   </div>
@@ -1697,7 +902,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   </p>
                 </div>
                 <div class="features__item-shape">
-                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" />
+                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1720,7 +925,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   </p>
                 </div>
                 <div class="features__item-shape">
-                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" />
+                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1729,7 +934,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="features__content-two">
                   <div class="content-top">
                     <div class="features__icon-two">
-                      <img src="assets/img/icons/training.png" alt="img" class="injectable" height="45" />
+                      <img src="assets/img/icons/training.png" alt="img" class="injectable" height="45" loading="lazy" decoding="async" />
                     </div>
                     <h2 class="title">Class Room Training</h2>
                   </div>
@@ -1738,7 +943,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   </p>
                 </div>
                 <div class="features__item-shape">
-                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" />
+                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1777,7 +982,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   </p>
                 </div>
                 <div class="features__item-shape">
-                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" />
+                  <img src="assets/img/others/features_item_shape.svg" alt="img" class="injectable" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -1805,7 +1010,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                     <div class="icon">
                       <i class="flaticon-profit"></i>
                     </div>
-                    <h4 class="title">New Topics Every Week </h4>
+                    <h3 class="title">New Topics Every Week </h3>
                   </div>
                   <!--<p>Free Masterclass Every Sunday – Learn Something New!.</p>-->
                 </div>
@@ -1814,7 +1019,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                     <div class="icon">
                       <i class="flaticon-mortarboard"></i>
                     </div>
-                    <h4 class="title">Practical Knowledge</h4>
+                    <h3 class="title">Practical Knowledge</h3>
                   </div>
                   <!--<p>Free for All – Join Our  Masterclass!.</p>-->
                 </div>
@@ -1826,7 +1031,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           </div>
           <div class="col-lg-5 col-md-7 text-center">
             <div class="about_images work_images">
-              <img src="assets/img/ai courses/ssl.png" width="78%" alt="img" class="main-img">
+              <img src="assets/img/ai courses/ssl.png" width="78%" alt="img" class="main-img" loading="lazy" decoding="async">
 
             </div>
           </div>
@@ -1839,7 +1044,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
 
     <!-- choose-area -->
-    <section class="choose__area-four tg-motion-effects section-py-140" style="background-color: #F0F7FF;">
+    <section class="choose__area-four tg-motion-effects section-py-140 sk-inline-42">
       <div class="container">
         <div class="row align-items-center justify-content-center">
 
@@ -1869,7 +1074,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
             </div> -->
 
 
-            <div><img src="assets/img/ai courses/Learn, Grow and Build Your Future.png" alt=""></div>
+            <div><img src="assets/img/ai courses/Learn, Grow and Build Your Future.jpg" alt="" loading="lazy" decoding="async"></div>
           </div>
 
           <div class="col-lg-5">
@@ -1910,9 +1115,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               </ul>
 
 
-              <a href="#our_courses" class="btn arrow-btn btn-four" style="    padding: 10px;
-    margin: 20px;
-    margin-left: 0px;">
+              <a href="#our_courses" class="btn arrow-btn btn-four sk-inline-43">
                 Join Us
 
               </a>
@@ -2052,7 +1255,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Programming-with-C++.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/c & c++.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/c & c++.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2064,14 +1267,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.8 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Programming-with-C++.html">Programming with C++
                         </a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20C++" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20C++" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2085,7 +1288,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Cordova.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/cordova.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/cordova.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2097,13 +1300,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Cordova.html">Cordova </a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2117,7 +1320,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Frontend-Basic.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/frontend basic.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/frontend basic.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2129,13 +1332,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.3 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Frontend-Basic.html">Frontend Basic</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2149,7 +1352,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Frontend-Advance.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/frontend advance.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/frontend advance.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2161,13 +1364,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.8 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Frontend-Advance.html">Frontend Advance</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2181,7 +1384,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Electron.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/electron.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/electron.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2193,13 +1396,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Electron.html">Electron</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Electron" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Electron" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2213,7 +1416,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="python-django.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/python with django.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/python with django.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2225,14 +1428,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="python-django.html">Basic Python with Django
                         </a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2246,7 +1449,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="node-js.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/nodejs.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/nodejs.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2258,13 +1461,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="node-js.html">Node JS (MERN)</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20MERN" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20MERN" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2278,7 +1481,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="IOT.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/iot.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/iot.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2290,11 +1493,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title"><a href="IOT.html">IOT</a></h5>
+                      <h3 class="title"><a href="IOT.html">IOT</a></h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20IOT" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20IOT" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2308,7 +1511,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="python-ml.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/python with ml.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/python with ml.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2320,13 +1523,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="python-ml.html">Python (ML)</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2340,7 +1543,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="php-without-framework.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/php without fm.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/php without fm.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2352,14 +1555,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="php-without-framework.html">PHP Without Framework</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
                           <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20PHP%20Without%20Framework"
-                            target="_blank">
+                            target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2373,7 +1576,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="php-with-laravel.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2385,13 +1588,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="php-with-laravel.html">PHP With Laravel</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20PHP" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20PHP" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2405,7 +1608,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Java.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/java with sb.jpg" alt="img" />
+                        <img src="assets/img/new-course-img/java with sb.jpg" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2417,11 +1620,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.7 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title"><a href="Java.html">JAVA</a></h5>
+                      <h3 class="title"><a href="Java.html">JAVA</a></h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
-                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Java" target="_blank">
+                          <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Java" target="_blank" rel="noopener">
                             <span class="text"> Enroll Now </span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2435,7 +1638,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="generative-AI-builder.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/genai.webp" alt="img" />
+                        <img src="assets/img/new-course-img/genai.webp" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2447,14 +1650,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.8 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="generative-AI-builder.html">Generative AI Builder</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
                           <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Generative%20AI"
-                            target="_blank">
+                            target="_blank" rel="noopener">
                             <span class="text">Enroll Now</span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2468,7 +1671,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Next-Gen-AI.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/next-gen.webp" alt="img" />
+                        <img src="assets/img/new-course-img/next-gen.webp" alt="img" loading="lazy" decoding="async" />
 
                       </a>
                     </div>
@@ -2481,14 +1684,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Next-Gen-AI.html">Next-Gen AI</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
                           <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Next-Gen-AI"
-                            target="_blank">
+                            target="_blank" rel="noopener">
                             <span class="text">Enroll Now</span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2502,7 +1705,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   <div class="courses__item shine__animate-item">
                     <div class="courses__item-thumb">
                       <a href="Advanced-AI-Engineering.html" class="shine__animate-link">
-                        <img src="assets/img/new-course-img/advanceai.webp" alt="img" />
+                        <img src="assets/img/new-course-img/advanceai.webp" alt="img" loading="lazy" decoding="async" />
                       </a>
                     </div>
                     <div class="courses__item-content">
@@ -2514,14 +1717,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                           <i class="fas fa-star"></i> (4.5 Reviews)
                         </li>
                       </ul>
-                      <h5 class="title">
+                      <h3 class="title">
                         <a href="Advanced-AI-Engineering.html">Advanced AI Engineering</a>
-                      </h5>
+                      </h3>
                       <p class="author">By <a href="#">Skilled.u</a></p>
                       <div class="courses__item-bottom">
                         <div class="button">
                           <a href="https://wa.me/+918989099962?text=I%20want%20to%20Advanced-AI-Engineering"
-                            target="_blank">
+                            target="_blank" rel="noopener">
                             <span class="text">Enroll Now</span>
                             <i class="flaticon-arrow-right"></i>
                           </a>
@@ -2549,7 +1752,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Frontend-Basic.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/frontend basic.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/frontend basic.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2561,13 +1764,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="Frontend-Basic.html">Frontend Basic</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2581,7 +1784,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Frontend-Advance.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/frontend advance.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/frontend advance.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2593,13 +1796,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="Frontend-Advance.html">Frontend Advance</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Frontend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2618,7 +1821,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="php-with-laravel.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2630,13 +1833,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="php-with-laravel.html">PHP With Laravel</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2650,7 +1853,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/nodejs.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2662,13 +1865,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="node-js.html">Node JS (MERN)</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2682,7 +1885,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="php-without-framework.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/php without fm.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/php without fm.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2694,13 +1897,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="php-without-framework.html">PHP Without Framework</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2724,7 +1927,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="php-with-laravel.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/php with laravel.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2736,13 +1939,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="php-with-laravel.html">PHP With Laravel</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2756,7 +1959,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="node-js.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/nodejs.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/nodejs.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2768,13 +1971,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="node-js.html">Node JS (MERN)</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Backend" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2788,7 +1991,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="php-without-framework.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/python with django.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/python with django.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2800,13 +2003,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.2 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="php-without-framework.html">Basic Python With Django</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2830,7 +2033,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/cordova.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2842,11 +2045,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title"><a href="Cordova.html">Cordova</a></h5>
+                    <h3 class="title"><a href="Cordova.html">Cordova</a></h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2870,7 +2073,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Cordova.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/cordova.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/cordova.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2882,11 +2085,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title"><a href="Cordova.html">Cordova</a></h5>
+                    <h3 class="title"><a href="Cordova.html">Cordova</a></h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Cordova" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2910,7 +2113,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="python-ml.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/python with ml.jpg" alt="img" />
+                      <img src="assets/img/new-course-img/python with ml.jpg" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2922,13 +2125,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.9 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="python-ml.html">Python ML</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Python(ML)" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2954,7 +2157,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="generative-AI-builder.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/genai.webp" alt="img" />
+                      <img src="assets/img/new-course-img/genai.webp" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -2966,14 +2169,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.8 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="generative-AI-builder.html">Generative AI Builder</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
                         <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Generative%20AI"
-                          target="_blank">
+                          target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -2987,7 +2190,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Next-Gen-AI.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/next-gen.webp" alt="img" />
+                      <img src="assets/img/new-course-img/next-gen.webp" alt="img" loading="lazy" decoding="async" />
 
                     </a>
                   </div>
@@ -3000,13 +2203,13 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="Next-Gen-AI.html">Next-Gen AI</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
-                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Next-Gen-AI" target="_blank">
+                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Next-Gen-AI" target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -3020,7 +2223,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 <div class="courses__item shine__animate-item">
                   <div class="courses__item-thumb">
                     <a href="Advanced-AI-Engineering.html" class="shine__animate-link">
-                      <img src="assets/img/new-course-img/advanceai.webp" alt="img" />
+                      <img src="assets/img/new-course-img/advanceai.webp" alt="img" loading="lazy" decoding="async" />
                     </a>
                   </div>
                   <div class="courses__item-content">
@@ -3032,14 +2235,14 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                         <i class="fas fa-star"></i> (4.5 Reviews)
                       </li>
                     </ul>
-                    <h5 class="title">
+                    <h3 class="title">
                       <a href="Advanced-AI-Engineering.html">Advanced AI Engineering</a>
-                    </h5>
+                    </h3>
                     <p class="author">By <a href="#">Skilled.u</a></p>
                     <div class="courses__item-bottom">
                       <div class="button">
                         <a href="https://wa.me/+918989099962?text=I%20want%20to%20Learn%20Advanced-AI-Engineering"
-                          target="_blank">
+                          target="_blank" rel="noopener">
                           <span class="text">Enroll Now</span>
                           <i class="flaticon-arrow-right"></i>
                         </a>
@@ -3065,30 +2268,30 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
 
     <!-- blog-area -->
-    <section class="blog__post-area-seven section-pt-140 section-pb-110" style="    background-color: #F8FBFF;">
+    <section class="blog__post-area-seven section-pt-140 section-pb-110 sk-inline-44">
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-xl-6">
             <div class="section__title text-center mb-50">
-              <span class="sub-title" style="    margin: 20px;">Free Learning Tutorial For skilledu</span>
+              <span class="sub-title sk-inline-45">Free Learning Tutorial For skilledu</span>
               <h2 class="title bold">Explore Our Tech Tutorials</h2>
               <p>Learn new technologies, build practical skills, and grow your development journey.</p>
             </div>
           </div>
         </div>
         <div class="row justify-content-center">
-          <div class="col-lg-4 col-md-6" style="    border-radius: 21px;">
+          <div class="col-lg-4 col-md-6 sk-inline-46">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
                 <a href="https://skillgro.websolutionus.com/blog/top-classroom-resources-for-teachers"
-                  class="shine__animate-link"><img src="assets/img/ai courses/docker.png" alt="img"></a>
+                  class="shine__animate-link"><img src="assets/img/ai courses/docker.jpg" alt="img" loading="lazy" decoding="async"></a>
               </div>
               <div class="blog__post-content-five">
-                <li class="courses__item-tag hide-git">
+                <span class="courses__item-tag hide-git">
                   <a href="">Docker Tutorial</a>
 
-                </li>
-                <h5 class="title" style="    margin: 5px;">Master Docker</h5>
+                </span>
+                <h3 class="title sk-inline-47">Master Docker</h3>
 
                 <ul>
                   <li>Explore Docker with our complete free tutorial.</li>
@@ -3128,8 +2331,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 </div>
 
                 <div class="tg-button-wrap">
-                  <a href="https://docker.skilledu.in/" target="_blank" class="btn arrow-btn"
-                    style="border-radius: 21px;">
+                  <a href="https://docker.skilledu.in/" target="_blank" class="btn arrow-btn sk-inline-48" rel="noopener">
                     Master Docker
                     <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
                   </a>
@@ -3141,17 +2343,17 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6" style="    border-radius: 21px;">
+          <div class="col-lg-4 col-md-6 sk-inline-49">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
                 <a href="https://skillgro.websolutionus.com/blog/latest-research-in-educational-technology"
-                  class="shine__animate-link"><img src="assets/img/ai courses/skilleduai.png" alt="img"></a>
+                  class="shine__animate-link"><img src="assets/img/ai courses/skilleduai.png" alt="img" loading="lazy" decoding="async"></a>
               </div>
               <div class="blog__post-content-five">
-                <li class="courses__item-tag hide-git">
+                <span class="courses__item-tag hide-git">
                   <a href="">API Toolkit</a>
-                </li>
-                <h5 class="title" style="    margin: 5px;">Skilled.U AI SDK</h5>
+                </span>
+                <h3 class="title sk-inline-50">Skilled.U AI SDK</h3>
 
                 <ul>
 
@@ -3202,8 +2404,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
 
                 <div class="tg-button-wrap">
-                  <a href="https://github.com/skilledu/Skilled.U-Ai-SDK" target="_blank" class="btn arrow-btn"
-                    style="border-radius: 21px;">
+                  <a href="https://github.com/skilledu/Skilled.U-Ai-SDK" target="_blank" class="btn arrow-btn sk-inline-51" rel="noopener">
                     Skilled.U AI SDK
                     <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
                   </a>
@@ -3215,18 +2416,18 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               </div>
             </div>
           </div>
-          <div class="col-lg-4 col-md-6" style="    border-radius: 21px;">
+          <div class="col-lg-4 col-md-6 sk-inline-52">
             <div class="blog__post-item-five shine__animate-item">
               <div class="blog__post-thumb-five">
                 <a href="https://skillgro.websolutionus.com/blog/promoting-health-and-wellbeing-in-schools"
-                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="img"></a>
+                  class="shine__animate-link"><img src="assets/img/ai courses/git.png" alt="img" loading="lazy" decoding="async"></a>
               </div>
               <div class="blog__post-content-five">
 
-                <li class="courses__item-tag hide-git">
+                <span class="courses__item-tag hide-git">
                   <a href="">Version Control</a>
-                </li>
-                <h5 class="title" style="    margin: 5px;">Git Master</h5>
+                </span>
+                <h3 class="title sk-inline-53">Git Master</h3>
 
                 <ul>
                   <li>Learn Git fundamentals and essential commands.</li>
@@ -3275,7 +2476,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
 
                 <div class="tg-button-wrap">
-                  <a href="https://skilledu.in/git/" target="_blank" class="btn arrow-btn" style="border-radius: 21px;">
+                  <a href="https://skilledu.in/git/" target="_blank" class="btn arrow-btn sk-inline-54" rel="noopener">
                     Git Master
                     <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable"> -->
                   </a>
@@ -3343,7 +2544,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           </div>
           <div class="col-lg-6 col-md-9">
             <div class="about__images-three">
-              <img src="assets/img/others/skilledu_grp.webp" alt="img" class="main-img" />
+              <img src="assets/img/others/skilledu_grp.webp" alt="img" class="main-img" loading="lazy" decoding="async" />
 
             </div>
           </div>
@@ -3373,36 +2574,36 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
       <!-- Row 1 -->
       <div class="slider">
         <div class="slide-track">
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo2.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo7.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo4.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo16.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo6.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo22.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo20.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo21.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo14.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide medium"><img src="assets/evant/Photo2.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo7.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide medium"><img src="assets/evant/Photo4.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo16.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo6.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo22.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo20.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo21.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo14.JPG" alt="" loading="lazy" decoding="async"></div>
         </div>
       </div>
 
       <!-- Row 2 -->
       <div class="slider">
         <div class="slide-track">
-          <div class="slide small"><img src="assets/evant/Photo8.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo1.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo12.JPG"></div>
-          <div class="slide medium"><img src="assets/evant/Photo5.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo9.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo13.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo15.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo11.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo23.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo19.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo17.JPG"></div>
-          <div class="slide large"><img src="assets/evant/Photo24.JPG"></div>
-          <div class="slide small"><img src="assets/evant/Photo10.JPG"></div>
+          <div class="slide small"><img src="assets/evant/Photo8.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide medium"><img src="assets/evant/Photo1.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo12.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide medium"><img src="assets/evant/Photo5.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo9.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo13.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo15.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo11.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo23.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo19.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo17.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide large"><img src="assets/evant/Photo24.JPG" alt="" loading="lazy" decoding="async"></div>
+          <div class="slide small"><img src="assets/evant/Photo10.JPG" alt="" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -3437,7 +2638,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/Payal Porwal.png" alt="img" />
+                            <img src="assets/img/review-img/Payal Porwal.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3467,7 +2668,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/muskan_chourasia.png" alt="img" />
+                            <img src="assets/img/review-img/muskan_chourasia.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3494,7 +2695,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/manish bhargav.png" alt="img" />
+                            <img src="assets/img/review-img/manish bhargav.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3522,7 +2723,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/ajay-raj-banna.png" alt="img" />
+                            <img src="assets/img/review-img/ajay-raj-banna.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3549,7 +2750,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/dheeraj sir.png" alt="img" />
+                            <img src="assets/img/review-img/dheeraj sir.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3578,7 +2779,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/Bhawna Khatri.png" alt="img" />
+                            <img src="assets/img/review-img/Bhawna Khatri.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3605,7 +2806,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/mohnish.png" alt="img" />
+                            <img src="assets/img/review-img/mohnish.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3631,7 +2832,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/sambhav.png" alt="img" />
+                            <img src="assets/img/review-img/sambhav.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3657,7 +2858,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/javed.png" alt="img" />
+                            <img src="assets/img/review-img/javed.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3683,7 +2884,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                       <div class="testimonial__item-top">
                         <div class="testimonial__author">
                           <div class="testimonial__author-thumb">
-                            <img src="assets/img/review-img/mahendra.png" alt="img" />
+                            <img src="assets/img/review-img/mahendra.png" alt="img" loading="lazy" decoding="async" />
                           </div>
                           <div class="testimonial__author-content">
                             <div class="rating">
@@ -3724,7 +2925,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
             <div class="section__title text-center mb-50">
               <div class="banner__btn-wrap">
                 <a href="https://www.google.com/maps/place/Skilled.u/@23.1770363,75.7888259,17z/data=!4m8!3m7!1s0xde22d6ed4c1dceb:0x386b788349ba3f7b!8m2!3d23.1770363!4d75.7888259!9m1!1b1!16s%2Fg%2F11w46nk977?authuser=0&entry=ttu&g_ep=EgoyMDI0MTIwOC4wIKXMDSoASAFQAw%3D%3D"
-                  target="_blank" class="btn arrow-btn">Rate Us </a>
+                  target="_blank" class="btn arrow-btn" rel="noopener">Rate Us </a>
                 <!-- <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable" />-->
               </div>
             </div>
@@ -3737,7 +2938,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
         <!-- Review CTA Area -->
         <section class="feedback-cta-area">
-          <div class="cta__bg" data-background="assets/img/bg/review_cta_bg.png">
+          <div class="cta__bg" data-background="assets/img/bg/review_cta_bg.jpg">
           </div>
 
           <div class="container">
@@ -3764,7 +2965,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                     <a href="https://skilledu.in/reviews/" target="_blank" rel="noopener noreferrer"
                       class="btn arrow-btn">
                       Click here if you don't want to scan
-                      <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable">
+                      <img src="assets/img/icons/right_arrow.svg" alt="img" class="injectable" loading="lazy" decoding="async">
                     </a>
                   </div>
 
@@ -3775,7 +2976,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               <div class="col-xl-6 col-lg-6">
                 <div class="feedback-cta-qr-wrap">
                   <div class="feedback-cta-qr-card">
-                    <img src="assets/img/ai courses/Review-skilled.U.png" alt="Scan QR code to give review" />
+                    <img src="assets/img/ai courses/Review-skilled.U.png" alt="Scan QR code to give review" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -3853,7 +3054,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                 </div>
               </div>
               <div class="faq__img" data-background="assets/img/bg/fact_bg.jpg">
-                <img src="assets/img/ai courses/Modern FAQ Help Desk Illustration.png" alt="img" />
+                <img src="assets/img/ai courses/Modern FAQ Help Desk Illustration.jpg" alt="img" loading="lazy" decoding="async" />
                 <div class="shape-one">
                   <!-- <img src="assets/img/others/faq_shape01.svg" class="injectable tg-motion-effects4" alt="img" /> -->
                 </div>
@@ -3987,11 +3188,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
     <section class="find-courses">
       <div class="find-courses-wrapper">
         <div class="find-left">
-          <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape">
+          <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" loading="lazy" decoding="async">
 
 
 
-          <img src="assets/evant/AI-study.png" alt="Students">
+          <img src="assets/evant/AI-study.png" alt="Students" loading="lazy" decoding="async">
         </div>
         <div class="find-right">
           <div class="col-lg-8">
@@ -4006,11 +3207,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
               </h2>
             </div>
           </div>
-          <h1 style="color: #fff;">Your Personal Tutorial</h1>
+          <h1 class="sk-inline-55">Your Personal Tutorial</h1>
           <p>Apni padhai ko banaiye smart – yeh portal aapke liye wahi content laata hai jo aapke career aur needs ke
             sabse zyada useful hai!</p>
         </div>
-        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn">Get Started →</a>
+        <a href="https://sai.skilledu.in" target="_blank" class="btn btn-two arrow-btn" rel="noopener">Get Started →</a>
       </div>
     </section>
 
@@ -4034,7 +3235,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-xl-3 col-lg-4 col-md-6">
             <div class="features__item">
               <div class="features__icon">
-                <img src="assets/img/icons/features_icon01.svg" class="" alt="img" height="92px" />
+                <img src="assets/img/icons/features_icon01.svg" class="" alt="img" height="92px" loading="lazy" decoding="async" />
               </div>
               <div class="features__content">
                 <h4 class="title">Communication Skills</h4>
@@ -4045,7 +3246,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-xl-3 col-lg-4 col-md-6">
             <div class="features__item">
               <div class="features__icon">
-                <img src="assets/img/icons/features_icon02.svg" class="" alt="img" height="92px" />
+                <img src="assets/img/icons/features_icon02.svg" class="" alt="img" height="92px" loading="lazy" decoding="async" />
               </div>
               <div class="features__content">
                 <h4 class="title">Interpersonal Skill</h4>
@@ -4056,7 +3257,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-xl-3 col-lg-4 col-md-6">
             <div class="features__item">
               <div class="features__icon">
-                <img src="assets/img/icons/features_icon04.svg" class="" alt="img" height="92px" />
+                <img src="assets/img/icons/features_icon04.svg" class="" alt="img" height="92px" loading="lazy" decoding="async" />
               </div>
               <div class="features__content">
                 <h4 class="title">Self-Management Skills</h4>
@@ -4067,7 +3268,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-xl-3 col-lg-4 col-md-6">
             <div class="features__item">
               <div class="features__icon">
-                <img src="assets/img/icons/features_icon03.svg" class="" alt="img" height="92px" />
+                <img src="assets/img/icons/features_icon03.svg" class="" alt="img" height="92px" loading="lazy" decoding="async" />
               </div>
               <div class="features__content">
                 <h4 class="title">And Many More</h4>
@@ -4116,8 +3317,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
               <div class="logo logo_footer">
-                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
-                    style="height: 120px;" /></a>
+                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo" class="sk-inline-56" loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
@@ -4131,7 +3331,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <!-- Col 2: Quick Links -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Quick Links</h4>
+              <h2 class="footer__widget-title">Quick Links</h2>
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
@@ -4148,12 +3348,12 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <!-- Col 3: Get In Touch -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Get In Touch</h4>
+              <h2 class="footer__widget-title">Get In Touch</h2>
               <div class="footer__contact-content">
                 <div class="footer__content">
                   <ul class="list-wrap">
                     <li>
-                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201, Navkar
+                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201, Navkar
                         Complex, Teen Batti Chauraha, Ujjain MP 456010</a>
                     </li>
                     <li>
@@ -4167,12 +3367,12 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
 
                 <ul class="list-wrap footer__social">
                   <li>
-                    <a href="https://www.linkedin.com/company/skilled-u/" target="_blank" aria-label="LinkedIn"><i
+                    <a href="https://www.linkedin.com/company/skilled-u/" target="_blank" aria-label="LinkedIn" rel="noopener"><i
                         class="fab fa-linkedin-in"></i></a>
                   </li>
                   <li>
                     <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" target="_blank"
-                      aria-label="Facebook">
+                      aria-label="Facebook" rel="noopener">
                       <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M5 5.65773V3.60037C5 3.03254 5.448 2.5717 6 2.5717H7V0H5C3.343 0 2 1.38152 2 3.08603V5.65773H0V8.22943H2V16.4589H5V8.22943H7L8 5.65773H5Z"
@@ -4182,7 +3382,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                   </li>
                   <li>
                     <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"
-                      aria-label="WhatsApp">
+                      aria-label="WhatsApp" rel="noopener">
                       <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M7.50187 0H7.49813C3.36281 0 0 3.36375 0 7.5C0 9.14062 0.52875 10.6613 1.42781 11.8959L0.493125 14.6822L3.37594 13.7606C4.56187 14.5463 5.97656 15 7.50187 15C11.6372 15 15 11.6353 15 7.5C15 3.36469 11.6372 0 7.50187 0ZM11.8659 10.5909C11.685 11.1019 10.9669 11.5256 10.3941 11.6494C10.0022 11.7328 9.49031 11.7994 7.76719 11.085C5.56312 10.1719 4.14375 7.93219 4.03312 7.78687C3.92719 7.64156 3.1425 6.60094 3.1425 5.52469C3.1425 4.44844 3.68906 3.92438 3.90938 3.69938C4.09031 3.51469 4.38937 3.43031 4.67625 3.43031C4.76906 3.43031 4.8525 3.435 4.9275 3.43875C5.14781 3.44812 5.25844 3.46125 5.40375 3.80906C5.58469 4.245 6.02531 5.32125 6.07781 5.43188C6.13125 5.5425 6.18469 5.6925 6.10969 5.83781C6.03938 5.98781 5.9775 6.05437 5.86687 6.18187C5.75625 6.30937 5.65125 6.40688 5.54062 6.54375C5.43937 6.66281 5.325 6.79031 5.4525 7.01063C5.58 7.22625 6.02063 7.94531 6.66937 8.52281C7.50656 9.26812 8.18531 9.50625 8.42812 9.6075C8.60906 9.6825 8.82469 9.66469 8.95687 9.52406C9.12469 9.34313 9.33187 9.04313 9.54281 8.74781C9.69281 8.53594 9.88219 8.50969 10.0809 8.58469C10.2834 8.655 11.355 9.18469 11.5753 9.29437C11.7956 9.405 11.9409 9.4575 11.9944 9.55031C12.0469 9.64313 12.0469 10.0791 11.8659 10.5909Z"
@@ -4191,7 +3391,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
                     </a>
                   </li>
                   <li>
-                    <a href="https://www.instagram.com/skilled.u_/" target="_blank" aria-label="Instagram"><i
+                    <a href="https://www.instagram.com/skilled.u_/" target="_blank" aria-label="Instagram" rel="noopener"><i
                         class="fab fa-instagram"></i></a>
                   </li>
                 </ul>
@@ -4202,11 +3402,11 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
           <!-- Col 4: Our Location & Map -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Our Location</h4>
+              <h2 class="footer__widget-title">Our Location</h2>
               <div class="footer__map-wrapper">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin"
-                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SkillEdU Academy location map"></iframe>
               </div>
             </div>
           </div>
@@ -4258,9 +3458,7 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
   <script src="assets/js/jquery.circleType.js"></script>
   <script src="assets/js/jquery.lettering.min.js"></script>
   <script src="assets/js/main.js"></script>
-  <!-- <script>
-    SVGInject(document.querySelectorAll("img.injectable"));
-  </script> -->
+  <!-- <script src="orig_384-3.js"></script> -->
 </body>
 
 </html>

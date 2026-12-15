@@ -36,60 +36,14 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Google Review Assistant — <?= $businessName ?></title>
     <meta name="description" content="Share your genuine learning experience at Skilled.U Ujjain and craft a personalized review for Google Maps.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/reviews-style.css">
     <link rel="stylesheet" href="../assets/css/default-icons.css">
-    <style>
-        .scroll__top {
-            width: 45px;
-            height: 45px;
-            line-height: 45px;
-            text-align: center;
-            position: fixed;
-            bottom: -10%;
-            right: 50px;
-            font-size: 16px;
-            border-radius: 4px;
-            z-index: 99;
-            color: #ffffff;
-            cursor: pointer;
-            background: #0b66c3;
-            transition: 1s ease;
-            border: none;
-        }
-        @media (max-width: 1199.98px) {
-            .scroll__top { right: 25px; bottom: 25px; }
-        }
-        @media (max-width: 991.98px) {
-            .scroll__top { right: 30px; }
-        }
-        @media (max-width: 767.98px) {
-            .scroll__top { right: 15px; width: 45px; height: 45px; line-height: 45px; text-align: center; }
-        }
-        .scroll__top.open { bottom: 30px; }
-        @media (max-width: 767.98px) {
-            .scroll__top.open { bottom: 15px; }
-        }
-        .scroll__top::after {
-            position: absolute;
-            z-index: -1;
-            content: "";
-            top: 100%;
-            left: 5%;
-            height: 10px;
-            width: 90%;
-            opacity: 1;
-            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 80%);
-        }
-        .scroll__top:hover {
-            background: #FFC224;
-            color: #ffffff;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/reviews-index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Local high-performance GSAP 3 with dual CDN fallback -->
-    <script src="gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+    <script src="../assets/js/reviews-gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
 </head>
 <body>
 
@@ -115,7 +69,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <!-- Brand Top Bar with Google Review Badge -->
     <header class="brand-top-bar" role="banner">
         <a href="https://skilledu.in" target="_blank" rel="noopener" class="brand-identity" title="Skilled.U Ujjain — Official Website">
-            <img src="logo.png" alt="Skilled.U Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
+            <img src="logo.png" alt="Skilled.U Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" decoding="async">
             <div id="logoFallback" class="brand-fallback" style="display: none;">
                 Skilled<span>.U</span>
             </div>
