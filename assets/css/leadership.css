@@ -106,8 +106,8 @@
 }
 
 .leadership-showcase .lead-team-card .lead-portrait-frame img {
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .leadership-showcase .lead-figure {
@@ -147,6 +147,15 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+/* Per-person framing: keep faces fully visible inside the arch frames */
+.leadership-showcase .lead-figure-bhupendra .lead-portrait-frame img {
+  object-position: center 20%;
+}
+
+.leadership-showcase .lead-figure-dhiraj .lead-portrait-frame img {
+  object-position: center top;
 }
 
 .leadership-showcase .lead-name {

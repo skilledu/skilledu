@@ -1,0 +1,268 @@
+
+    .footer__content .list-wrap li a.f_contact {
+      color: #ffc224 !important;
+    }
+
+    .footer__content .list-wrap li a.f_contact:hover {
+      color: #1c1ab8 !important;
+    }
+
+    /*.footer__widget .footer__contact-content .footer__content .list-wrap a.f_contact {*/
+    /*    color: red !important;*/
+    /*}*/
+
+
+    .footer__social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+           CURRICULUM DROPDOWNS (NEW) - every rule is scoped to
+           #curriculum-tab-pane .curriculum-accordion so nothing else on the
+           site is affected.
+           ===================================================================== */
+    #curriculum-tab-pane .curriculum-accordion {
+      margin-top: 20px;
+    }
+
+    /* Card for each dropdown */
+    #curriculum-tab-pane .curriculum-accordion .accordion-item {
+      background-color: #ffffff;
+      border: 1px solid #eadfbf;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    #curriculum-tab-pane .curriculum-accordion .accordion-header {
+      margin: 0;
+    }
+
+    /* Clickable heading */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+      color: #292929;
+      background-color: #fff8e6;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      outline: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    /* Chevron arrow (replaces any +/- or default Bootstrap icon) */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button::after {
+      content: "";
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      margin-left: 16px;
+      margin-top: -5px;
+      background-image: none !important;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) !important;
+      transition: transform .25s ease, margin .25s ease;
+    }
+
+    /* Hover */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:hover {
+      color: #222222;
+      background-color: #e6a200;
+    }
+
+    /* Expanded (open) state: arrow points up */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:not(.collapsed) {
+      color: #222222;
+      background-color: #e6a200;
+      box-shadow: none;
+    }
+
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:not(.collapsed)::after {
+      margin-top: 5px;
+      transform: rotate(-135deg) !important;
+    }
+
+    /* Hover while open */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:not(.collapsed):hover {
+      color: #222222;
+      background-color: #d99700;
+    }
+
+    /* Focus / pressed: no blue ring or border */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:focus,
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:active {
+      color: #222222;
+      border-color: transparent;
+      box-shadow: none;
+      outline: 0;
+    }
+
+    /* Keyboard focus indicator */
+    #curriculum-tab-pane .curriculum-accordion .accordion-button:focus-visible {
+      box-shadow: inset 0 0 0 3px #7a5600;
+    }
+
+    /* Content area */
+    #curriculum-tab-pane .curriculum-accordion .accordion-body {
+      padding: 18px 20px;
+      background-color: #ffffff;
+    }
+
+    #curriculum-tab-pane .curriculum-accordion .accordion-body ul {
+      margin-bottom: 0;
+    }
+
+    /* ---------------------------------------------------------------------
+           FIX: remove the theme's BLUE text / light-blue background on the
+           curriculum list items (.course-item-link / .item-name).
+           --------------------------------------------------------------------- */
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:link,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:visited {
+      color: #292929 !important;
+      background-color: #fffcf2 !important;
+      text-decoration: none;
+    }
+
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link .item-name {
+      color: #292929 !important;
+    }
+
+    /* Hover / focus / pressed on list items: warm cream, dark readable text */
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:hover,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:focus,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:active {
+      color: #222222 !important;
+      background-color: #fff8e6 !important;
+      outline: 0;
+      box-shadow: none;
+    }
+
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:hover .item-name,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:focus .item-name,
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:active .item-name {
+      color: #222222 !important;
+    }
+
+    /* Keyboard focus indicator on list items */
+    #curriculum-tab-pane .curriculum-accordion .accordion-body .course-item-link:focus-visible {
+      outline: 2px solid #7a5600;
+      outline-offset: -2px;
+    }
+
+    /* Mobile */
+    @media (max-width: 575px) {
+      #curriculum-tab-pane .curriculum-accordion .accordion-button {
+        padding: 14px 16px;
+        font-size: 16px;
+      }
+
+      #curriculum-tab-pane .curriculum-accordion .accordion-body {
+        padding: 14px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #curriculum-tab-pane .curriculum-accordion .accordion-button,
+      #curriculum-tab-pane .curriculum-accordion .accordion-button::after {
+        transition: none;
+      }
+    }
+
+    /* ============================ END CURRICULUM CSS ==================== */
+
+    /* =====================================================================
+           SIDEBAR (UPDATED) - scoped to the course sidebar only
+           Layout: image -> blue box -> Course includes -> share -> buttons
+           ===================================================================== */
+
+    /* Top image */
+    .courses__details-sidebar .courses__side-thumb {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      line-height: 0;
+    }
+
+    .courses__details-sidebar .courses__side-thumb svg,
+    .courses__details-sidebar .courses__side-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Blue-purple box (no text) */
+    .courses__details-sidebar .courses__fee-box {
+      background-color: #5751e1;
+      border-radius: 8px;
+      height: 64px;
+      margin-bottom: 22px;
+    }
+
+    /* Share this course */
+    .courses__details-sidebar .courses__share {
+      margin-top: 0;
+      padding: 18px 0;
+      border-bottom: 1px solid #e9e9ef;
+      /* separator below icons, above buttons */
+    }
+
+    .courses__details-sidebar .courses__share .title {
+      margin-bottom: 14px;
+    }
+
+    .courses__details-sidebar .courses__share-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .courses__details-sidebar .courses__share-list li {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .courses__details-sidebar .courses__share-list a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #e9eaf1;
+      color: #5f5f73;
+      font-size: 14px;
+      line-height: 1;
+      text-decoration: none;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .courses__details-sidebar .courses__share-list a:hover,
+    .courses__details-sidebar .courses__share-list a:focus-visible {
+      background-color: #ffc224;
+      color: #222222;
+      outline: 0;
+    }
+
+    /* ============================ END SIDEBAR CSS ======================= */
+  

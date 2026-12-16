@@ -1,0 +1,752 @@
+
+    /* =========================================================
+       TYPOGRAPHY MANAGEMENT (Inter & Poppins)
+       Preserves all existing alignments, paddings & flexbox spacing
+       ========================================================= */
+
+    /* 1. Base Variables & Body */
+    :root {
+      --tg-body-font-family: 'Inter', sans-serif;
+      --tg-heading-font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      font-family: var(--tg-body-font-family);
+    }
+
+    /* 2. Header Top Bar & Navigation (Inter Medium / Poppins Bold) */
+    .tg-header__top,
+    .tg-header__top-info,
+    .tg-header__top-info li,
+    .tg-header__top-info li span,
+    .tg-header__top-info li a,
+    .tg-header__phone,
+    .tg-header__phone a,
+    .tg-header__top-social,
+    .tg-header__top-social li {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 500 !important;
+    }
+
+    .tgmenu__navbar-wrap ul.navigation>li>a,
+    .tgmenu__main-menu ul li a,
+    .mobile-menu .navigation li a {
+      font-family: 'Poppins', sans-serif !important;
+      font-weight: 700 !important;
+    }
+
+    /* 3. Main Banners & Headings (Poppins Bold) */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .hero-title,
+    .hero-title-line1,
+    .hero-title-line2,
+    .brand-text,
+    .section__title .title,
+    .banner__content .title,
+    .courses__item-content .title,
+    .courses__item-content .title a,
+    .categories__item-content .title,
+    .categories__item-content .title a,
+    .fact__content-wrap .title,
+    .fact__item-two .count,
+    .testimonial__content h4,
+    .accordion-header,
+    .accordion-button {
+      font-family: 'Poppins', sans-serif !important;
+      font-weight: 700 !important;
+    }
+
+    /* 4. Body Paragraphs (Inter Regular) */
+    p,
+    .hero-desc,
+    .about__content p,
+    .courses__item-content p,
+    .accordion-body,
+    .accordion-body p,
+    .faq__content p,
+    .banner__content p,
+    .fact__content-wrap p,
+    .author,
+    .author a,
+    .testimonial__item .testimonial__content p {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 400 !important;
+    }
+
+    /* 5. Footer & Meta Info (Inter Medium) */
+    .footer__area,
+    .footer__widget,
+    .footer__content,
+    .footer__content p,
+    .footer__link ul li a,
+    .footer__contact-content,
+    .footer__content .list-wrap li a,
+    .copy-right-text,
+    .copy-right-text p,
+    .copy-right-text a,
+    .footer__bottom-menu ul li a,
+    .courses__item-meta,
+    .courses__item-meta li,
+    .courses__item-tag a,
+    .avg-rating,
+    .section__title .sub-title {
+      font-family: 'Inter', sans-serif !important;
+      font-weight: 500 !important;
+    }
+
+    /* =========================================================
+       FOOTER ELEMENT ALIGNMENT & SPACING SETUP
+       ========================================================= */
+    .footer__top {
+      padding: 80px 0 50px !important;
+    }
+
+    /* Normalize column margins so widgets align cleanly with the grid */
+    .footer__top .row [class*=col-]:nth-child(2) .footer__widget,
+    .footer__top .row [class*=col-]:nth-child(3) .footer__widget {
+      margin-left: 0 !important;
+    }
+
+    .footer__widget {
+      margin-bottom: 30px !important;
+    }
+
+    .footer__widget .logo {
+      margin-bottom: 22px !important;
+    }
+
+    .footer__widget-title {
+      font-size: 20px !important;
+      font-weight: 600 !important;
+      margin-bottom: 22px !important;
+      padding-bottom: 12px !important;
+      position: relative;
+    }
+
+    .footer__widget-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 32px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--tg-theme-secondary, #ffc224);
+    }
+
+    .footer__content p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .footer__link .list-wrap li {
+      margin-bottom: 12px !important;
+    }
+
+    .footer__link .list-wrap li a {
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .footer__contact-content .footer__content .list-wrap li {
+      margin-bottom: 12px !important;
+      line-height: 1.5;
+    }
+
+    .footer__content .list-wrap li a.f_contact {
+      color: #ffc224 !important;
+      font-size: 15px;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    .footer__content .list-wrap li a.f_contact:hover {
+      color: #ffffff !important;
+    }
+
+    /* Social Icons Alignment */
+    .footer__social {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      margin-top: 20px !important;
+      margin-bottom: 0 !important;
+      padding: 0 !important;
+    }
+
+    .footer__social li {
+      margin: 0 !important;
+      list-style: none !important;
+    }
+
+    .footer__social li a {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+      font-size: 14px !important;
+      transition: all 0.3s ease !important;
+      text-decoration: none !important;
+    }
+
+    .footer__social li a:hover {
+      background: #0b66c3 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+    }
+
+    /* Map Alignment */
+    .footer__map-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer__map-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 175px;
+      border: 0;
+    }
+
+    /* Footer Bottom Alignment */
+    .footer__bottom {
+      padding: 24px 0 !important;
+      background: #0c0a2a !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer__bottom .copy-right-text p {
+      font-size: 14px;
+      margin-bottom: 0;
+      color: #8C9AB4;
+    }
+
+    .footer__bottom .copy-right-text p a {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .footer__bottom-menu .list-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer__bottom-menu .list-wrap li a {
+      font-size: 14px;
+      color: #8C9AB4;
+      transition: color 0.3s ease;
+    }
+
+    .footer__bottom-menu .list-wrap li a:hover {
+      color: #ffc224;
+    }
+
+    @media (max-width: 767.98px) {
+      .footer__bottom .copy-right-text {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .footer__bottom-menu .list-wrap {
+        justify-content: center !important;
+      }
+    }
+
+    /* =========================================================
+       COURSE AREA SECTION ALIGNMENT & HEIGHT/WIDTH SETUP
+       ========================================================= */
+    .courses-area {
+      padding: 70px 0 90px !important;
+      position: relative;
+    }
+
+    .courses-area .section__title {
+      margin-bottom: 35px;
+    }
+
+    .courses-area .section__title .title {
+      font-size: 36px !important;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .courses-area .section__title .desc {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 15.5px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* Course Navigation Tabs Alignment & Width */
+    .courses-area .courses__nav {
+      margin-bottom: 35px;
+    }
+
+    .courses-area .courses__nav .nav {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 10px 12px !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+
+    .courses-area .courses__nav .nav::after {
+      display: none !important;
+    }
+
+    .courses-area .courses__nav .nav .nav-item {
+      padding: 0 !important;
+      margin: 0 !important;
+      list-style: none !important;
+    }
+
+    .courses-area .courses__nav .nav .nav-item .nav-link {
+      padding: 9px 22px !important;
+      border-radius: 30px !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      color: #475569 !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #e2e8f0 !important;
+      transition: all 0.25s ease !important;
+      cursor: pointer;
+      display: inline-block !important;
+    }
+
+    .courses-area .courses__nav .nav .nav-item .nav-link:hover {
+      background: #e2e8f0 !important;
+      color: #0b66c3 !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    .courses-area .courses__nav .nav .nav-item .nav-link.active {
+      background: #0b66c3 !important;
+      color: #ffffff !important;
+      border-color: #0b66c3 !important;
+      box-shadow: 0 4px 14px rgba(11, 102, 195, 0.28) !important;
+    }
+
+    .courses-area .courses__nav .nav .nav-item .nav-link::after {
+      display: none !important;
+    }
+
+    /* Course Card Equal Height & Width */
+    .swiper-slide {
+      height: auto !important;
+      display: flex !important;
+      align-items: stretch !important;
+    }
+
+    .courses__grid-wrap>[class*="col-"] {
+      display: flex !important;
+      align-items: stretch !important;
+      margin-bottom: 30px;
+    }
+
+    .courses__item {
+      width: 100% !important;
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 16px !important;
+      padding: 22px 20px 24px !important;
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+      margin: 0 !important;
+    }
+
+    .courses__item:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 12px 30px rgba(11, 102, 195, 0.12) !important;
+      border-color: #cbd5e1 !important;
+      filter: none !important;
+    }
+
+    /* Thumbnail Fixed Ratio & Height */
+    .courses__item-thumb {
+      position: relative;
+      width: 100% !important;
+      height: 195px !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+      margin: 0 0 16px !important;
+      background: #f1f5f9;
+    }
+
+    .courses__item-thumb a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .courses__item-thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block;
+      border-radius: 10px !important;
+      transition: transform 0.4s ease !important;
+    }
+
+    .courses__item:hover .courses__item-thumb img {
+      transform: scale(1.05) !important;
+    }
+
+    /* Card Content Flex Distribution */
+    .courses__item-content {
+      display: flex !important;
+      flex-direction: column !important;
+      flex-grow: 1 !important;
+    }
+
+    .courses__item-meta {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      margin: 0 0 12px !important;
+      padding: 0 !important;
+    }
+
+    .courses__item-tag a {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: #0b66c3 !important;
+      background: #e0f2fe !important;
+      padding: 4px 12px !important;
+      border-radius: 20px !important;
+      display: inline-block;
+      line-height: 1.4 !important;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .courses__item-tag a:hover {
+      background: #0b66c3 !important;
+      color: #ffffff !important;
+    }
+
+    .courses__item .avg-rating {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      margin: 0 !important;
+    }
+
+    .courses__item .avg-rating i {
+      color: #f59e0b !important;
+      font-size: 13px;
+    }
+
+    /* Course Titles Aligned in Row */
+    .courses__item-content .title {
+      font-size: 17px !important;
+      font-weight: 700 !important;
+      line-height: 1.35 !important;
+      margin-bottom: 8px !important;
+      min-height: 46px !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    .courses__item-content .title a {
+      color: #1e293b !important;
+      transition: color 0.2s ease !important;
+    }
+
+    .courses__item-content .title a:hover {
+      color: #0b66c3 !important;
+    }
+
+    .courses__item .author {
+      font-size: 13px !important;
+      color: #94a3b8 !important;
+      margin-bottom: 16px !important;
+      line-height: 1.2;
+    }
+
+    .courses__item .author a {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Bottom Button Row Aligned at Base */
+    .courses__item-bottom {
+      margin-top: auto !important;
+      padding-top: 14px !important;
+      border-top: 1px solid #f1f5f9 !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .courses__item-bottom .button {
+      width: 100% !important;
+    }
+
+    .courses__item-bottom .button a {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      padding: 10px 16px !important;
+      border-radius: 8px !important;
+      background: #ffc224 !important;
+      color: #0f172a !important;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
+      border: none !important;
+      box-shadow: 0 2px 6px rgba(255, 194, 36, 0.3) !important;
+      transition: all 0.25s ease !important;
+      gap: 8px !important;
+      text-decoration: none !important;
+    }
+
+    .courses__item-bottom .button a:hover {
+      background: #0b66c3 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.3) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* Slider Navigation Controls */
+    .tab-pane .courses__nav {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 16px !important;
+      margin-top: 30px !important;
+    }
+
+    .tab-pane .courses__nav .courses-button-prev,
+    .tab-pane .courses__nav .courses-button-next {
+      position: static !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      color: #0b66c3 !important;
+      cursor: pointer !important;
+      transition: all 0.25s ease !important;
+    }
+
+    .tab-pane .courses__nav .courses-button-prev:hover,
+    .tab-pane .courses__nav .courses-button-next:hover {
+      background: #0b66c3 !important;
+      color: #ffffff !important;
+      border-color: #0b66c3 !important;
+      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.25) !important;
+    }
+
+    .bg-cust {
+      position: relative;
+      background: url('../img/skilleduAI/bg.png') bottom fixed no-repeat;
+      background-size: cover;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .bg-cust::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.3);
+      /* white overlay */
+      z-index: 0;
+    }
+
+    .bg-cust>* {
+      position: relative;
+      z-index: 1;
+      /* content upar rahe */
+    }
+
+    .about-box-2 {
+      position: relative;
+      background: url('../img/skilleduAI/bg.jpg') center/cover no-repeat;
+      border-radius: 20px;
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .about-box-2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      /* dark overlay */
+      border-radius: 20px;
+    }
+
+    .about-box-2>* {
+      position: relative;
+      /* taaki text upar rahe */
+      z-index: 1;
+    }
+
+    .cust-chip {
+      color: #000;
+      font-weight: 600;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 20px;
+      background: #fff;
+    }
+
+    .parent-cust-chip {
+      position: absolute;
+      top: 15px;
+      right: 14px;
+    }
+
+    @media (max-width: 767.98px) {
+      .scratch-column {
+        flex-direction: column;
+        gap: 20px !important;
+      }
+    }
+
+    /* =========================================================
+       BUTTON HOVER UNIFICATION (Matching "See What Will Be The Next Topic")
+       Excludes header buttons. Preserves all layouts & alignments.
+       ========================================================= */
+
+    /* 1. Base transition smoothness for buttons & their arrows/icons */
+    .hero-btn-pill,
+    .mern-cta-btn,
+    .docker__btn,
+    main .btn,
+    main .arrow-btn {
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+    }
+
+    .hero-btn-pill .hero-arrow-icon,
+    .hero-btn-pill svg,
+    .mern-cta-btn .mern-cta-arrow,
+    .docker__btn svg,
+    .docker__btn i,
+    main .arrow-btn img,
+    main .arrow-btn svg,
+    main .btn img,
+    main .btn svg {
+      transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease, filter 0.3s ease !important;
+    }
+
+    /* 2. Unified Hover & Focus States (Excluding Header Buttons) */
+    .hero-btn-pill:hover,
+    .hero-btn-pill:focus-visible,
+    .mern-cta-btn:hover,
+    .mern-cta-btn:focus-visible,
+    .docker__btn:hover,
+    .docker__btn:focus-visible,
+    .find-courses .btn:hover,
+    .find-courses .btn:focus-visible,
+    .find-courses .btn-two:hover,
+    .find-courses .btn-two:focus-visible,
+    main .btn:not(.header-btn *):not(.login-btn *):hover,
+    main .btn:not(.header-btn *):not(.login-btn *):focus-visible,
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover,
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible {
+      background: var(--tg-theme-secondary, #ffc224) !important;
+      background-color: var(--tg-theme-secondary, #ffc224) !important;
+      color: var(--tg-heading-color, #161439) !important;
+      box-shadow: 0 0 0 0 var(--tg-common-color-blue, #050071) !important;
+      border-color: transparent !important;
+      transform: none !important;
+    }
+
+    /* Ensure text inside spans/links turns heading dark color on hover */
+    .hero-btn-pill:hover span,
+    .hero-btn-pill:focus-visible span,
+    .docker__btn:hover span,
+    .docker__btn:focus-visible span,
+    main .btn:not(.header-btn *):not(.login-btn *):hover span,
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover span {
+      color: var(--tg-heading-color, #161439) !important;
+    }
+
+    /* 3. Arrow & Icon Hover Effects (Shift & Color Match) */
+    .hero-btn-pill:hover .hero-arrow-icon,
+    .hero-btn-pill:hover svg,
+    .hero-btn-pill:focus-visible .hero-arrow-icon,
+    .hero-btn-pill:focus-visible svg,
+    .docker__btn:hover svg,
+    .docker__btn:hover i,
+    .docker__btn:focus-visible svg,
+    .docker__btn:focus-visible i {
+      color: var(--tg-heading-color, #161439) !important;
+      stroke: var(--tg-heading-color, #161439) !important;
+      transform: translateX(4px) !important;
+    }
+
+    .mern-cta-btn:hover .mern-cta-arrow,
+    .mern-cta-btn:focus-visible .mern-cta-arrow {
+      color: var(--tg-heading-color, #161439) !important;
+      transform: translateX(4px) !important;
+    }
+
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img,
+    main .btn:not(.header-btn *):not(.login-btn *):hover img,
+    main .btn:not(.header-btn *):not(.login-btn *):focus-visible img {
+      transform: translateX(4px) !important;
+      filter: brightness(0) !important;
+    }
+
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
+    main .btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main .btn:not(.header-btn *):not(.login-btn *):focus-visible svg {
+      color: var(--tg-heading-color, #161439) !important;
+    }
+
+    main .arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
+    main .btn:not(.header-btn *):not(.login-btn *):hover svg path {
+      stroke: var(--tg-heading-color, #161439) !important;
+    }
+
+    /* 4. Strict Protection for Header Buttons (Unchanged) */
+    .tg-header__area .header-btn .btn,
+    .tgmenu__action .header-btn .btn,
+    .header-btn.login-btn a {
+      background: var(--tg-theme-secondary, #ffc224) !important;
+      color: var(--tg-heading-color, #161439) !important;
+    }
+
+    .tg-header__area .header-btn .btn:hover,
+    .tgmenu__action .header-btn .btn:hover,
+    .header-btn.login-btn a:hover {
+      background: var(--tg-theme-primary, #0b66c3) !important;
+      color: var(--tg-common-color-white, #ffffff) !important;
+    }
+  
