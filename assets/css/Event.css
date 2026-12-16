@@ -13,7 +13,24 @@
       color:whitesmoke;
     }
 
-    
+    .certificate-ceremony--reveal {
+      opacity: 0;
+      transform: translate3d(0, 100px, 0);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .certificate-ceremony--reveal.certificate-ceremony--visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .certificate-ceremony--reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
 
     .slider {
       overflow: hidden;

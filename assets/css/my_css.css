@@ -3107,6 +3107,106 @@ img {
       right: 0 !important;
     }
 
+    /* Restore AOS entrance animations on ceremony hero shapes overridden by main.css */
+    @media (min-width: 768px) {
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos] {
+        opacity: 0 !important;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-right"] {
+        transform: translate3d(-100px, 0, 0) !important;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-up"] {
+        transform: translate3d(0, 100px, 0) !important;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-down-left"] {
+        transform: translate3d(100px, -100px, 0) !important;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-left"] {
+        transform: translate3d(100px, 0, 0) !important;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos].aos-animate {
+        opacity: 1 !important;
+        transform: translateZ(0) !important;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      @keyframes ceremonyShapeFadeRight {
+        from {
+          opacity: 0;
+          transform: translate3d(-100px, 0, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translateZ(0);
+        }
+      }
+
+      @keyframes ceremonyShapeFadeUp {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 100px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translateZ(0);
+        }
+      }
+
+      @keyframes ceremonyShapeFadeDownLeft {
+        from {
+          opacity: 0;
+          transform: translate3d(100px, -100px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translateZ(0);
+        }
+      }
+
+      @keyframes ceremonyShapeFadeLeft {
+        from {
+          opacity: 0;
+          transform: translate3d(100px, 0, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translateZ(0);
+        }
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-right"]:not(.aos-init) {
+        animation: ceremonyShapeFadeRight 1s ease 0.3s both;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-up"]:not(.aos-init) {
+        animation: ceremonyShapeFadeUp 1s ease 0.4s both;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-down-left"]:not(.aos-init) {
+        animation: ceremonyShapeFadeDownLeft 1s ease 0.4s both;
+      }
+
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos="fade-left"]:not(.aos-init) {
+        animation: ceremonyShapeFadeLeft 1s ease 0.4s both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos],
+      html.ceremony-page .ceremony-hero .breadcrumb__shape-wrap [data-aos].aos-animate {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
     /* ==========================================================================
        4. MAIN GALLERY CONTAINER
        Section title, 2-column layout wrapper and content area
