@@ -166,22 +166,5 @@
           });
         }
       }
-
-      // Preloader 3s fallback safety: Ensure preloader never blocks the screen
-      setTimeout(() => {
-        const p = document.getElementById('preloader');
-        if (p && window.getComputedStyle(p).display !== 'none') {
-          p.style.transition = 'opacity 0.4s ease';
-          p.style.opacity = '0';
-          setTimeout(() => { p.style.display = 'none'; }, 400);
-        }
-      }, 3000);
-
-      // Ensure animations re-trigger reliably on page load, reload, and browser back/forward (bfcache)
-      window.addEventListener('pageshow', function () {
-        if (typeof AOS !== 'undefined') {
-          AOS.refreshHard();
-        }
-      });
     })();
   
