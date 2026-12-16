@@ -196,6 +196,7 @@ $conn->close();
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/certificate-form.css">
+    <link rel="stylesheet" href="assets/css/global-header-footer.css">
 </head>
 
 <body>
@@ -385,39 +386,6 @@ $conn->close();
                         <!-- End Mobile Menu -->
                     </div>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
-                  <ul class="navigation">
-                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                    <li class="menu-item">
-                      <a href="contact.html">Contact US</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="ceremony.html">Events</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="About.html">About Us</a>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="tgmenu__action">
-                  <ul class="list-wrap" style="margin-right: 20px;">
-
-                    <li class="header-btn login-btn">
-                      <a href="tel:+918989099962" class="btn">
-                        <i class="fa fa-phone px-2"></i>Call Us</a>
-                    </li>
-
-                    <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn" rel="noopener"><i
-                          class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
-                  <i class="tg-flaticon-menu-1"></i>
-                </div>
-              </nav>
             </div>
         </div>
     </header>
