@@ -41663,3 +41663,47 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       aspect-ratio: 1.46 / 1 !important;
     }
   }
+
+  /* Sticky Categories Sidebar in All Courses */
+  main.main-area.fix {
+    overflow: clip visible;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  @media (min-width: 768px) {
+    #our_courses .sk-course-sidebar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 116px;
+      align-self: start;
+      z-index: 2;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: calc(100vh - 132px);
+      overflow-y: auto;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    #our_courses .sk-course-sidebar {
+      top: 96px;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: calc(100vh - 112px);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    #our_courses .sk-course-sidebar {
+      position: static;
+      top: auto;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
