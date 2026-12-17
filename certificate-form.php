@@ -139,43 +139,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
         } else {
             // File upload failed: Show SweetAlert2 error message and stop execution
-            echo '<script>
-    window.onload = function() {
-        Swal.fire({
-            toast: true,
-            icon: "error",
-            title: "File Upload Failed",
-            text: "There was an issue uploading your file. Please try again.",
-            position: "top-end", // Adjust the position if necessary
-            showConfirmButton: false,
-            timer: 1500,
-            timerProgressBar: true
-        }).then(function() {
-            window.location.href = "certificate-form.php"; // Redirect to the form page
-        });
-    }
-</script>
+            echo '<script src="assets/js/certificate-form.js"></script>
 ';
             exit(); // Stop further execution after showing the alert
         }
     } else {
         // No file uploaded or file error: Show SweetAlert2 error message and stop execution
-        echo '<script>
-    window.onload = function() {
-        Swal.fire({
-            toast: true,
-            icon: "error",
-            title: "No File Uploaded",
-            text: "Please upload a certificate file.",
-            position: "top-end", // You can adjust the position as needed
-            showConfirmButton: false,
-            timer: 1500,
-            timerProgressBar: true
-        }).then(function() {
-            window.location.href = "certificate-form.php"; // Redirect to the form page
-        });
-    }
-</script>
+        echo '<script src="assets/js/certificate-form-2.js"></script>
 ';
         exit(); // Stop further execution after showing the alert
     }
@@ -225,14 +195,8 @@ $conn->close();
     <!-- font awesome icons  -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.min.css" rel="stylesheet">
-    <style>
-          .footer__content .list-wrap li a.f_contact {
-            color: #ffc224 !important;
-        }
-        .footer__content .list-wrap li a.f_contact:hover {
-            color: #1c1ab8 !important;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/certificate-form.css">
+    <link rel="stylesheet" href="assets/css/global-header-footer.css">
 </head>
 
 <body>
@@ -242,7 +206,7 @@ $conn->close();
     <div id="preloader">
         <div id="loader" class="loader">
             <div class="loader-container">
-                <div class="loader-icon"><img src="assets/img/logo/skilledU_Logo.png" alt="Preloader"></div>
+                <div class="loader-icon"><img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" decoding="async"></div>
             </div>
         </div>
     </div>
@@ -263,26 +227,25 @@ $conn->close();
                     <div class="col-lg-6">
                         <ul class="tg-header__top-info list-wrap">
                             <li>
-                                <img src="assets/img/icons/map_marker.svg" alt="Icon" />
+                                <img src="assets/img/icons/map_marker.svg" alt="Icon" decoding="async" />
                                 <span
-                                  ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank"
-                                    >201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
+                                  ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
                                   ></span
                                 >
-                              </li>                            <li><img src="assets/img/icons/envelope.svg" alt="Icon"> <a href="mailto:info@skilledu.in">info@skilledu.in</a></li>
+                              </li>                            <li><img src="assets/img/icons/envelope.svg" alt="Icon" decoding="async"> <a href="mailto:info@skilledu.in">info@skilledu.in</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-6">
                         <div class="tg-header__top-right">
                             <div class="tg-header__phone">
-                                <img src="assets/img/icons/phone.svg" alt="Icon">Call us: <a href="tel:+918989099962">+91 89890 99962</a>
+                                <img src="assets/img/icons/phone.svg" alt="Icon" decoding="async">Call us: <a href="tel:+918989099962">+91 89890 99962</a>
                             </div>
                             <ul class="tg-header__top-social list-wrap">
                                 <li>Follow Us On :</li>
-                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" ><i class="fab fa-whatsapp"></i></a></li>
-                                <li><a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -297,7 +260,7 @@ $conn->close();
                         <div class="tgmenu__wrap">
                             <nav class="tgmenu__nav">
                                 <div class="logo">
-                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"></a>
+                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" decoding="async"></a>
                                 </div>
                                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex ">
                                     <ul class="navigation">
@@ -397,7 +360,7 @@ $conn->close();
                             <nav class="tgmobile__menu-box">
                                 <div class="close-btn"><i class="tg-flaticon-close-1"></i></div>
                                 <div class="nav-logo">
-                                    <a href="#"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"></a>
+                                    <a href="#"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" decoding="async"></a>
                                 </div>
                                 <!--<div class="tgmobile__search">-->
                                 <!--    <form action=" #">-->
@@ -410,10 +373,10 @@ $conn->close();
                                 </div>
                           <div class="social-links">
                                      <ul class="list-wrap">
-                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" ><i class="fab fa-whatsapp"></i></a></li>
-                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/skilled-u/"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
                                         <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                                     </ul>
                                 </div>
@@ -423,39 +386,6 @@ $conn->close();
                         <!-- End Mobile Menu -->
                     </div>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
-                  <ul class="navigation">
-                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                    <li class="menu-item">
-                      <a href="contact.html">Contact US</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="ceremony.html">Events</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="About.html">About Us</a>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="tgmenu__action">
-                  <ul class="list-wrap" style="margin-right: 20px;">
-
-                    <li class="header-btn login-btn">
-                      <a href="tel:+918989099962" class="btn">
-                        <i class="fa fa-phone px-2"></i>Call Us</a>
-                    </li>
-
-                    <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
-                          class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
-                  <i class="tg-flaticon-menu-1"></i>
-                </div>
-              </nav>
             </div>
         </div>
     </header>
@@ -485,11 +415,11 @@ $conn->close();
                 </div>
             </div>
             <div class="breadcrumb__shape-wrap">
-                <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown">
-                <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300">
-                <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400">
-                <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400">
-                <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400">
+                <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown" loading="lazy" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300" loading="lazy" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400" loading="lazy" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400" loading="lazy" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400" loading="lazy" decoding="async">
             </div>
         </section>
         <!-- breadcrumb-area-end -->
@@ -558,7 +488,7 @@ $conn->close();
             <div class="footer__widget">
               <div class="logo logo_footer">
                 <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
-                    style="height: 120px;" /></a>
+                    style="height: 120px;" loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
@@ -572,7 +502,7 @@ $conn->close();
           <!-- Col 2: Quick Links -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Quick Links</h4>
+              <h2 class="footer__widget-title">Quick Links</h2>
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
@@ -589,12 +519,12 @@ $conn->close();
           <!-- Col 3: Get In Touch -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Get In Touch</h4>
+              <h2 class="footer__widget-title">Get In Touch</h2>
               <div class="footer__contact-content">
                 <div class="footer__content">
                   <ul class="list-wrap">
                     <li>
-                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201, Navkar
+                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201, Navkar
                         Complex, Teen Batti Chauraha, Ujjain MP 456010</a>
                     </li>
                     <li>
@@ -628,69 +558,9 @@ $conn->close();
         </div>
     </footer>
     <!-- footer-area-end -->
- <script>
-        // Check if the current URL path is '/certificate-form'
-        // if (window.location.pathname === '/certificate-form') {
-        //     // Redirect to the correct URL
-        //     window.location.href = "https://skilledu.in/certificate-form.php";
-        // }
-    </script>
+ <script src="assets/js/certificate-form-3.js"></script>
 
-<script>
-document.getElementById('certification_form').addEventListener('submit', function(event) {
-    event.preventDefault();  // Prevent the form from submitting immediately
-
-    // Get form elements
-    let certificateNumber = document.getElementById('recipient-name').value.trim();
-    let certificateFile = document.getElementById('certificate-name').files.length;
-
-    // Clear previous error messages
-    document.getElementById('certificate-number-error').innerText = '';
-    document.getElementById('certificate-error').innerText = '';
-
-    let isValid = true;
-
-    // Validate Certificate Number
-     if (certificateNumber === "") {
-        document.getElementById('certificate-number-error').innerText = "Certificate Number is required.";
-        isValid = false;
-    }
-    // Step 2: Validate first two digits are 'SU'
-    else if (!certificateNumber.startsWith('SU')) {
-        document.getElementById('certificate-number-error').innerText = "Certificate Number must start with 'SU'.";
-        isValid = false;
-    }
-    // Step 3: Check if the part after 'SU' is at least 3 digits long
-    else {
-        var remainingDigits = certificateNumber.slice(2);  // Remove 'SU' from the start
-        
-        // Check if the remaining part has at least 3 digits
-        if (remainingDigits.length < 3 || isNaN(remainingDigits.slice(0, 3))) {
-            document.getElementById('certificate-number-error').innerText = "Certificate Number should have at least 3 digits after 'SU'.";
-            isValid = false;
-        } else {
-            // Step 4: Validate total length (should be exactly 7 characters)
-            if (certificateNumber.length <= 7) {
-                document.getElementById('certificate-number-error').innerText = "Certificate Number should be grather than 7.";
-                isValid = false;
-            }
-        }
-    }
-    
-
-    // Validate Certificate File
-    if (certificateFile === 0) {
-        document.getElementById('certificate-error').innerText = "Certificate file is required.";
-        isValid = false;
-    }
-
-    // If validation passes, manually submit the form
-    if (isValid) {
-        var form = document.getElementById('certification_form');
-        form.submit();  // This triggers the form submission to "submit_certification.php"
-    }
-});
-</script>
+<script src="assets/js/certificate-form-4.js"></script>
 
 
     <!-- JS here -->
@@ -714,9 +584,7 @@ document.getElementById('certification_form').addEventListener('submit', functio
     <script src="assets/js/aos.js"></script>
     <script src="assets/js/main.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script>
-    <script>
-        SVGInject(document.querySelectorAll("img.injectable"));
-    </script>
+    <script src="assets/js/React-Native-development.js"></script>
 </body>
 
 </html>

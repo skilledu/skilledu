@@ -50,7 +50,7 @@
   --tg-heading-line-height: 1.3;
   --tg-body-color: #6D6C80;
   --tg-heading-color: #161439;
-  
+
   /* Brand Primary (SkillEdU Blue) + Dark Shadow */
   --tg-theme-primary: #0b66c3;
   --tg-theme-primary-dark: #082a5e;
@@ -58,33 +58,37 @@
   --tg-primary-hover: #082a5e;
   --tg-primary-tint: #EFEEFE;
   --tg-primary-light: #EFEEFE;
-  
+
   /* Brand Secondary Yellow */
   --tg-theme-secondary: #FFC224;
   --tg-secondary: #FFC224;
   --tg-secondary-hover: #e5ad1f;
-  
+
   /* Shadows */
   --tg-common-color-blue: #082a5e;
   --tg-common-color-blue-2: #282568;
   --tg-shadow-card: #CAC9D6;
   --tg-shadow-secondary: #3D3D3D;
-  
+
   /* Darks */
   --tg-common-color-dark: #1C1A4A;
   --tg-common-color-black: #06042E;
   --tg-common-color-black-2: #161439;
   --tg-common-color-black-3: #000;
   --tg-common-color-white: #fff;
-  
+
   /* 4 Core Neutrals */
-  --tg-common-color-gray: #F7F7F9;   /* Section background */
-  --tg-common-color-gray-2: #EFEEFE; /* Badge background */
+  --tg-common-color-gray: #F7F7F9;
+  /* Section background */
+  --tg-common-color-gray-2: #EFEEFE;
+  /* Badge background */
   --tg-common-color-gray-3: #7F7E97;
-  --tg-border-1: #B5B5C3;           /* Card border */
+  --tg-border-1: #B5B5C3;
+  /* Card border */
   --tg-border-card: #B5B5C3;
-  --tg-input-bg: #F4F3F8;           /* Form input fill */
-  
+  --tg-input-bg: #F4F3F8;
+  /* Form input fill */
+
   --tg-fw-extra-bold: 800;
   --tg-fw-bold: 700;
   --tg-fw-semi-bold: 600;
@@ -1504,7 +1508,7 @@ textarea {
 }
 
 .tgmenu__navbar-wrap ul li a {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: var(--tg-fw-medium);
   text-transform: capitalize;
   color: var(--tg-heading-color);
@@ -4251,11 +4255,12 @@ textarea {
   box-shadow: none;
 }
 
-.courses__item-tag a{
+.courses__item-tag a {
 
   background-color: #E0f2fe;
   color: #0b66c3;
 }
+
 .courses__item-bottom .price {
   font-size: 20px;
   line-height: 1;
@@ -5530,6 +5535,7 @@ textarea {
 .widget-title {
   font-size: 20px;
   margin-bottom: 20px;
+  line-height: 1.4;
 }
 
 .tab-content {
@@ -9640,7 +9646,7 @@ textarea {
 
 .blog__post-meta .list-wrap li a {
   color: var(--tg-body-color);
-  margin-left:1px;
+  margin-left: 1px;
 }
 
 .blog__post-meta .list-wrap li a:hover {
@@ -10601,6 +10607,7 @@ blockquote>p {
 .work__list-box-top .title {
   font-size: 20px;
   margin-bottom: 0;
+  line-height: 1.4;
 }
 
 .work__list-box .icon {
@@ -11605,27 +11612,36 @@ h3.title.tg-svg.aos-init.aos-animate {
     text-align: start !important;
   }
 }
+
 /* SkillGro Mobile Typography Standardization */
 @media (max-width: 767.98px) {
   h1 {
     font-size: 34px !important;
     line-height: 1.25 !important;
   }
+
   h2,
   .section__title .title {
     font-size: 28px !important;
     line-height: 1.33 !important;
   }
+
   h3 {
     font-size: 22px !important;
     line-height: 1.35 !important;
   }
-  p, .desc {
+
+  p,
+  .desc {
     font-size: 15px !important;
     line-height: 1.7 !important;
   }
+
   /* Mobile minimum font-size floor (14px) */
-  small, .sub-title, .courses__item-meta span, .badge {
+  small,
+  .sub-title,
+  .courses__item-meta span,
+  .badge {
     font-size: 14px !important;
   }
 }
@@ -11660,6 +11676,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   box-shadow: 4px 6px 0px 0px var(--tg-common-color-blue) !important;
   overflow: hidden;
 }
+
 .btn:hover {
   background: var(--tg-heading-color) !important;
   color: var(--tg-common-color-white) !important;
@@ -11679,6 +11696,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   padding: 16px 30px !important;
   transition: all 0.3s ease-out 0s;
 }
+
 .btn-two:hover,
 .btn.btn-two:hover {
   background: var(--tg-theme-primary) !important;
@@ -11701,6 +11719,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   transition: all 0.2s ease-out 0s;
   transform: none !important;
 }
+
 .courses__item:hover,
 .skilledu-feature-card:hover,
 .event__item:hover,
@@ -11723,6 +11742,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   color: var(--tg-theme-primary) !important;
   margin-bottom: 14px;
 }
+
 .section__title .title {
   font-size: 36px;
   line-height: 1.33;
@@ -11750,6 +11770,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   width: 100%;
   transition: all 0.3s ease-out 0s;
 }
+
 .form-grp textarea,
 .contact-form-wrap .form-grp textarea {
   background: #F4F3F8 !important;
@@ -11762,6 +11783,7 @@ h3.title.tg-svg.aos-init.aos-animate {
   min-height: 120px;
   transition: all 0.3s ease-out 0s;
 }
+
 .form-grp input:focus,
 .form-grp select:focus,
 .form-grp textarea:focus,
@@ -11778,12 +11800,14 @@ h3.title.tg-svg.aos-init.aos-animate {
 .footer__area,
 .footer-bg,
 .footer__area-two {
-  background: var(--tg-common-color-dark) !important; /* #1C1A4A */
+  background: var(--tg-common-color-dark) !important;
+  /* #1C1A4A */
   color: var(--tg-common-color-gray-5) !important;
 }
 
 .footer__bottom {
-  background: var(--tg-common-color-black) !important; /* #06042E */
+  background: var(--tg-common-color-black) !important;
+  /* #06042E */
   padding: 30px 0;
 }
 
@@ -11803,13 +11827,15 @@ h3.title.tg-svg.aos-init.aos-animate {
 
 .footer__link a:hover,
 .footer__content .list-wrap li a:hover {
-  color: var(--tg-theme-secondary) !important; /* #FFC224 */
+  color: var(--tg-theme-secondary) !important;
+  /* #FFC224 */
 }
 
 /* Unified CTA Area Background */
 .cta__area,
 .cta__area-two {
-  background: var(--tg-common-color-dark) !important; /* #1C1A4A */
+  background: var(--tg-common-color-dark) !important;
+  /* #1C1A4A */
   color: var(--tg-common-color-white);
 }
 
@@ -11829,12 +11855,12 @@ h3.title.tg-svg.aos-init.aos-animate {
   background: #ffffff !important;
 }
 
-.tgmobile__menu .navigation li > a {
+.tgmobile__menu .navigation li>a {
   color: #161439 !important;
 }
 
-.tgmobile__menu .navigation li.active > a,
-.tgmobile__menu .navigation li > a:hover {
+.tgmobile__menu .navigation li.active>a,
+.tgmobile__menu .navigation li>a:hover {
   color: var(--tg-theme-primary, #0b66c3) !important;
 }
 
@@ -11858,7 +11884,8 @@ button.scroll__top,
 
 /* Fix 6: Reduce desktop nav link horizontal padding to 10px between 992px and 1199.98px to prevent Contact item wrapping without !important */
 @media (min-width: 992px) and (max-width: 1199.98px) {
-  .tgmenu__navbar-wrap .navigation > li > a,
+
+  .tgmenu__navbar-wrap .navigation>li>a,
   .tgmenu__navbar-wrap ul li a {
     padding-left: 10px;
     padding-right: 10px;
@@ -11868,6 +11895,7 @@ button.scroll__top,
 
 /* Fix 8 (Medium Fix 2): Course sidebar CTA buttons below 767.98px without !important */
 @media (max-width: 767.98px) {
+
   .courses__details-sidebar .courses__details-enroll .btn,
   .courses__details-sidebar .courses__details-enroll a.btn,
   .courses__details-sidebar .course-info-card__actions .btn,
@@ -11927,7 +11955,7 @@ i.fa-whatsapp {
 .tg-header__area .header-btn .btn,
 .tgmenu__action .header-btn .btn,
 .header-btn.login-btn a,
-.tgmenu__action > ul li.login-btn a {
+.tgmenu__action>ul li.login-btn a {
   background: var(--tg-theme-secondary, #ffc224) !important;
   color: var(--tg-heading-color, #161439) !important;
   box-shadow: 4px 6px 0px 0px var(--tg-common-color-blue, #050071) !important;
@@ -11943,8 +11971,8 @@ i.fa-whatsapp {
 .tgmenu__action .header-btn .btn:focus-visible,
 .header-btn.login-btn a:hover,
 .header-btn.login-btn a:focus-visible,
-.tgmenu__action > ul li.login-btn a:hover,
-.tgmenu__action > ul li.login-btn a:focus-visible {
+.tgmenu__action>ul li.login-btn a:hover,
+.tgmenu__action>ul li.login-btn a:focus-visible {
   background: var(--tg-theme-primary, #0b66c3) !important;
   color: var(--tg-common-color-white, #ffffff) !important;
   box-shadow: 0 0 0 0 var(--tg-common-color-blue, #050071) !important;
@@ -11955,27 +11983,27 @@ i.fa-whatsapp {
 .tg-header__area .header-btn .btn:hover i,
 .tgmenu__action .header-btn .btn:hover i,
 .header-btn.login-btn a:hover i,
-.tgmenu__action > ul li.login-btn a:hover i {
+.tgmenu__action>ul li.login-btn a:hover i {
   color: var(--tg-common-color-white, #ffffff) !important;
 }
 
 /* Ensure navbar button box-shadow is fully visible without clipping */
 .tgmenu__action,
-.tgmenu__action > ul,
-.tgmenu__action > ul li.header-btn,
-.tgmenu__action > ul li.login-btn,
+.tgmenu__action>ul,
+.tgmenu__action>ul li.header-btn,
+.tgmenu__action>ul li.login-btn,
 .tg-header__area .header-btn,
 #sticky-header .tgmenu__action,
-#sticky-header .tgmenu__action > ul {
+#sticky-header .tgmenu__action>ul {
   overflow: visible !important;
 }
 
-.tgmenu__action > ul {
+.tgmenu__action>ul {
   padding-bottom: 0 !important;
   padding-right: 10px !important;
 }
 
-.tgmenu__action > ul li.login-btn {
+.tgmenu__action>ul li.login-btn {
   margin-bottom: 0 !important;
   padding-right: 6px !important;
 }
@@ -12010,6 +12038,7 @@ body.scroll-animations-ready [data-aos].aos-animate {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -12025,4 +12054,8 @@ body.scroll-animations-ready [data-aos].aos-animate {
     transform: none !important;
     transition: none !important;
   }
+}
+
+.blog__post-content h3.title {
+  line-height: 1.4;
 }

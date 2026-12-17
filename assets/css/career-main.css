@@ -10607,8 +10607,7 @@ blockquote>p {
 
 .work__list-box-top .title {
   font-size: 20px;
-  margin-bottom: 0;
-}
+  margin-bottom: 0; line-height: 1.4; }
 
 .work__list-box .icon {
   width: 60px;
@@ -12059,3 +12058,4 @@ i.fa-whatsapp {
     opacity: 1 !important;
   }
 }
+.blog__post-content h3.title { line-height: 1.4; }

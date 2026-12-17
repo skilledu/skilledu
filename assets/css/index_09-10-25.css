@@ -1,0 +1,91 @@
+
+    .footer__content .list-wrap li a.f_contact {
+      color: #ffc224 !important;
+    }
+
+    .footer__content .list-wrap li a.f_contact:hover {
+      color: #1c1ab8 !important;
+    }
+
+    /*.footer__widget .footer__contact-content .footer__content .list-wrap a.f_contact {*/
+    /*    color: red !important;*/
+    /*}*/
+
+    .bg-cust {
+      position: relative;
+      background: url('../img/skilleduAI/bg.png') bottom fixed no-repeat;
+      background-size: cover;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .bg-cust::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.3);
+      /* white overlay */
+      z-index: 0;
+    }
+
+    .bg-cust>* {
+      position: relative;
+      z-index: 1;
+      /* content upar rahe */
+    }
+
+    .about-box-2 {
+      position: relative;
+      background: url('../img/skilleduAI/bg.jpg') center/cover no-repeat;
+      border-radius: 20px;
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .about-box-2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      /* dark overlay */
+      border-radius: 20px;
+    }
+
+    .about-box-2>* {
+      position: relative;
+      /* taaki text upar rahe */
+      z-index: 1;
+    }
+ .cust-chip {
+    color: #000;
+    font-weight: 600;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    background: #fff;
+}
+.parent-cust-chip{
+  position: absolute;
+  top: 15px;
+  right:14px;
+}
+    @media (max-width: 767.98px) {
+  .scratch-column {
+   flex-direction: column;
+   gap:20px !important;
+  }
+}
+/* .btn-00{
+  background-color:#0b66c3; 
+  border-radius:18px; 
+  color:#ffffffde;
+   padding:8px 30px; 
+  box-shadow:6px 6px #969a9b;
+}
+.btn-00:hover {
+  background-color: #ffc224;
+  color: black;
+  cursor: pointer;
+ box-shadow: none;
+} */
+  

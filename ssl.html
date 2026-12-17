@@ -16,7 +16,6 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
     rel="stylesheet" />
 
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
   <!-- CSS here -->
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -29,7 +28,7 @@
   <link rel="stylesheet" href="assets/css/select2.min.css">
   <link rel="stylesheet" href="assets/css/odometer.css">
   <link rel="stylesheet" href="assets/css/aos.css">
-  <link rel="stylesheet" href="assets/css/plyr.css">
+
   <link rel="stylesheet" href="assets/css/spacing.css">
   <link rel="stylesheet" href="assets/css/tg-cursor.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -39,609 +38,10 @@
   <!-- Font Awesome 4.7 (header ke fa fa-phone / fa fa-whatsapp icons ke liye) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
-  <style>
-    /* =========================================================
-           SMS CARDS: simple + clean white cards, Instagram / LinkedIn buttons
-           ========================================================= */
-    .blog-area {
-      background: #f6f8fc;
-    }
-
-    .blog-area .row.gutter-20 {
-      --bs-gutter-x: 16px;
-      row-gap: 16px;
-    }
-
-    .blog-area .row.gutter-20>[class*="col-"] {
-      display: flex;
-    }
-
-    .blog__post-item {
-      display: flex !important;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      padding: 8px !important;
-      overflow: hidden;
-      border-radius: 14px !important;
-      background: #ffffff !important;
-      border: 1px solid #e6eaf2 !important;
-      box-shadow: 0 2px 10px rgba(22, 20, 57, 0.05);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .blog__post-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(22, 20, 57, 0.12);
-    }
-
-    /* poster image: sabka same size */
-    .blog__post-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      margin: 0 !important;
-      border-radius: 10px !important;
-    }
-
-    .blog__post-thumb a {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .blog__post-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* buttons wala area */
-    .blog__post-content {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      background: transparent !important;
-      margin: 0 !important;
-      padding: 8px 0 0 !important;
-      border-radius: 0 !important;
-    }
-
-    .sms-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 !important;
-    }
-
-    /* simple white buttons */
-    .sms-btn {
-      flex: 1;
-      height: 40px;
-      padding: 0 10px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #dde2ec;
-      line-height: 1;
-      white-space: nowrap;
-      text-decoration: none !important;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    /* CTA button hover – blue background */
-    .sms-btn:hover {
-      background: var(--blue) !important;
-      color: #fff !important;
-      border-color: var(--blue) !important;
-    }
-
-    /* Instagram */
-    .sms-btn.sms-insta i {
-      font-size: 20px;
-      line-height: 1;
-      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
-
-    .sms-btn .ig-word {
-      font-family: 'Poppins', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      color: #161439;
-    }
-
-    .sms-btn.sms-insta:hover {
-      background: #fff3f8;
-      border-color: #d6249f;
-    }
-
-    /* LinkedIn: Linked + [in] */
-    .li-logo {
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #0a66c2;
-      display: inline-flex;
-      align-items: center;
-      line-height: 1;
-    }
-
-    .li-logo em {
-      font-style: normal;
-      background: #0a66c2;
-      color: #ffffff;
-      border-radius: 4px;
-      padding: 2px 4px 3px;
-      margin-left: 2px;
-      font-size: 15px;
-    }
-
-    .sms-btn.sms-linkedin:hover {
-      background: #eef6fd;
-      border-color: #0a66c2;
-    }
-
-    /* Mobile */
-    @media (max-width: 575.98px) {
-      .blog-area.section-py-120 {
-        padding: 50px 0;
-      }
-
-      .blog-area .row.gutter-20 {
-        row-gap: 12px;
-      }
-
-      .blog__post-item:hover {
-        transform: none;
-      }
-
-      .sms-btn {
-        height: 38px;
-        padding: 0 8px;
-      }
-
-      .sms-btn .ig-word {
-        font-size: 13px;
-      }
-
-      .li-logo {
-        font-size: 16px;
-      }
-    }
-
-    /* =========================================================
-           HEADER & FOOTER FONTS (Inter & Poppins) - index se copy
-           ========================================================= */
-    .tg-header__top,
-    .tg-header__top-info,
-    .tg-header__top-info li,
-    .tg-header__top-info li span,
-    .tg-header__top-info li a,
-    .tg-header__phone,
-    .tg-header__phone a,
-    .tg-header__top-social,
-    .tg-header__top-social li {
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 500 !important;
-    }
-
-    .tgmenu__navbar-wrap ul.navigation>li>a,
-    .tgmenu__main-menu ul li a,
-    .mobile-menu .navigation li a {
-      font-family: 'Poppins', sans-serif !important;
-      font-weight: 700 !important;
-    }
-
-    .footer__area,
-    .footer__widget,
-    .footer__content,
-    .footer__content p,
-    .footer__link ul li a,
-    .footer__contact-content,
-    .footer__content .list-wrap li a,
-    .copy-right-text,
-    .copy-right-text p,
-    .copy-right-text a,
-    .footer__bottom-menu ul li a {
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 500 !important;
-    }
-
-    .footer__widget-title {
-      font-family: 'Poppins', sans-serif !important;
-    }
-
-    /* =========================================================
-           FOOTER ELEMENT ALIGNMENT & SPACING SETUP - index se copy
-           ========================================================= */
-    .footer__top {
-      padding: 45px 0 15px !important;
-    }
-
-    .footer__top .row [class*=col-]:nth-child(2) .footer__widget,
-    .footer__top .row [class*=col-]:nth-child(3) .footer__widget {
-      margin-left: 0 !important;
-    }
-
-    .footer__widget {
-      margin-bottom: 15px !important;
-    }
-
-    .footer__widget .logo {
-      margin-bottom: 10px !important;
-    }
-
-    .footer__widget-title {
-      font-size: 20px !important;
-      font-weight: 600 !important;
-      margin-bottom: 14px !important;
-      padding-bottom: 10px !important;
-      position: relative;
-    }
-
-    .footer__widget-title::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 32px;
-      height: 3px;
-      border-radius: 2px;
-      background: var(--tg-theme-secondary, #ffc224);
-    }
-
-    .footer__content p {
-      font-size: 15px;
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .footer__link .list-wrap li {
-      margin-bottom: 8px !important;
-    }
-
-    .footer__link .list-wrap li a {
-      font-size: 15px;
-      transition: color 0.3s ease;
-    }
-
-    .footer__contact-content .footer__content .list-wrap li {
-      margin-bottom: 8px !important;
-      line-height: 1.5;
-    }
-
-    .footer__content .list-wrap li a.f_contact {
-      color: #ffc224 !important;
-      font-size: 15px;
-      display: inline-block;
-      transition: color 0.3s ease;
-    }
-
-    .footer__content .list-wrap li a.f_contact:hover {
-      color: #ffffff !important;
-    }
-
-    /* Social Icons Alignment */
-    .footer__social {
-      display: flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      margin-top: 20px !important;
-      margin-bottom: 0 !important;
-      padding: 0 !important;
-    }
-
-    .footer__social li {
-      margin: 0 !important;
-      list-style: none !important;
-    }
-
-    .footer__social li a {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      width: 36px !important;
-      height: 36px !important;
-      border-radius: 50% !important;
-      background: rgba(255, 255, 255, 0.08) !important;
-      color: #ffffff !important;
-      font-size: 14px !important;
-      transition: all 0.3s ease !important;
-      text-decoration: none !important;
-    }
-
-    .footer__social li a:hover {
-      background: #0b66c3 !important;
-      color: #ffffff !important;
-      transform: translateY(-2px);
-    }
-
-    /* Map Alignment */
-    .footer__map-wrapper {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .footer__map-wrapper iframe {
-      display: block;
-      width: 100%;
-      height: 150px;
-      border: 0;
-    }
-
-    /* Footer Bottom Alignment */
-    .footer__bottom {
-      padding: 14px 0 !important;
-      background: #0c0a2a !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .footer__bottom .copy-right-text p {
-      font-size: 14px;
-      margin-bottom: 0;
-      color: #8C9AB4;
-    }
-
-    .footer__bottom .copy-right-text p a {
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .footer__bottom-menu .list-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 25px;
-      margin: 0;
-      padding: 0;
-    }
-
-    .footer__bottom-menu .list-wrap li a {
-      font-size: 14px;
-      color: #8C9AB4;
-      transition: color 0.3s ease;
-    }
-
-    .footer__bottom-menu .list-wrap li a:hover {
-      color: #ffc224;
-    }
-
-    @media (max-width: 767.98px) {
-      .footer__bottom .copy-right-text {
-        text-align: center;
-        margin-bottom: 12px;
-      }
-
-      .footer__bottom-menu .list-wrap {
-        justify-content: center !important;
-      }
-    }
-
-    /* Header buttons (Call Us / WhatsApp) - index se copy */
-    .tg-header__area .header-btn .btn,
-    .tgmenu__action .header-btn .btn,
-    .header-btn.login-btn a {
-      background: var(--tg-theme-secondary, #ffc224) !important;
-      color: var(--tg-heading-color, #161439) !important;
-    }
-
-    .tg-header__area .header-btn .btn:hover,
-    .tgmenu__action .header-btn .btn:hover,
-    .header-btn.login-btn a:hover {
-      background: var(--tg-theme-primary, #0b66c3) !important;
-      color: var(--tg-common-color-white, #ffffff) !important;
-    }
-
-    /* =========================================================
-           HEADER / PAGE SPACING: kam gap
-           ========================================================= */
-    .blog-area.section-py-120 {
-      padding-top: 50px !important;
-      padding-bottom: 50px !important;
-    }
-
-    @media (max-width: 575.98px) {
-      .blog-area.section-py-120 {
-        padding-top: 30px !important;
-        padding-bottom: 30px !important;
-      }
-
-      .footer__top {
-        padding: 35px 0 10px !important;
-      }
-    }
-
-    /* =========================================================
-           CARD ke andar neeche ka extra khali space hatao
-           ========================================================= */
-    .blog-area .row.gutter-20>[class*="col-"] {
-      align-items: flex-start;
-    }
-
-    .blog__post-item {
-      height: auto !important;
-      min-height: 0 !important;
-      padding: 8px !important;
-    }
-
-    .blog__post-item::after {
-      display: none !important;
-    }
-
-    .blog__post-content {
-      flex: 0 0 auto !important;
-      height: auto !important;
-      min-height: 0 !important;
-      padding: 8px 0 0 !important;
-      margin: 0 !important;
-    }
-
-    .sms-actions,
-    .sms-btn {
-      margin-bottom: 0 !important;
-    }
-
-    /* "See post on" line */
-    .sms-note {
-      margin: 0 0 8px !important;
-      padding: 0 2px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.3;
-      color: #5b6477;
-    }
-
-    /* SSL heading uses the All Courses section title styling. */
-    .sms-section-heading.section__title {
-      margin-bottom: 40px;
-    }
-
-    .sms-section-heading.section__title .title {
-      font-family: 'Poppins', sans-serif !important;
-      font-size: 36px;
-      font-weight: 700 !important;
-      line-height: 1.33;
-      margin: 0;
-      letter-spacing: -0.75px;
-      text-transform: capitalize;
-      color: var(--tg-heading-color, #161439) !important;
-    }
-
-    .sms-section-heading.section__title p {
-      margin-top: 15px;
-      margin-bottom: 0;
-    }
-
-    .sms-section-heading .sms-subtitle {
-      display: inline-block;
-      line-height: 1.62;
-      background: var(--tg-common-color-gray-2, #EFEEFE);
-      border-radius: 30px;
-      padding: 3px 16px;
-      font-family: 'Inter', sans-serif !important;
-      font-size: 14px;
-      font-weight: 500 !important;
-      letter-spacing: normal;
-      text-transform: capitalize;
-      color: var(--tg-theme-primary, #0b66c3);
-      margin: 0 0 14px;
-    }
-
-    @media (max-width: 767.98px) {
-      .sms-section-heading.section__title .title {
-        font-size: 29px;
-      }
-    }
-
-    @media only screen and (min-width: 576px) and (max-width: 767px) {
-      .sms-section-heading.section__title .title {
-        font-size: 36px;
-      }
-    }
-
-    main .find-courses .find-courses-wrapper>a.find-courses-cta {
-      border: 1px solid #f7b32b;
-      border-radius: 30px;
-      background: #f7b32b;
-      color: #16113f;
-      box-shadow: 0 8px 18px rgba(247, 179, 43, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
-    }
-
-    main .find-courses .find-courses-wrapper>a.find-courses-cta:hover,
-    main .find-courses .find-courses-wrapper>a.find-courses-cta:focus-visible {
-      background: #0b66c3 !important;
-      border-color: #0b66c3 !important;
-      color: #ffffff !important;
-      box-shadow: 0 12px 24px rgba(11, 102, 195, 0.34) !important;
-      transform: translateY(-3px) !important;
-    }
-
-    main .find-courses .find-courses-wrapper>a.find-courses-cta:focus-visible {
-      outline: 3px solid #f7b32b;
-      outline-offset: 4px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      main .find-courses .find-courses-wrapper>a.find-courses-cta {
-        transition: none !important;
-      }
-
-      main .find-courses .find-courses-wrapper>a.find-courses-cta:hover,
-      main .find-courses .find-courses-wrapper>a.find-courses-cta:focus-visible {
-        transform: none !important;
-      }
-    }
-
-    /* CTA typography matching Index */
-    .find-courses .section__title .title {
-      font-family: 'Poppins', sans-serif !important;
-      font-weight: 700 !important;
-      font-size: 36px !important;
-      line-height: 1.33 !important;
-      letter-spacing: -0.75px !important;
-      text-transform: capitalize !important;
-    }
-
-    .find-courses .section__title .title span.position-relative {
-      position: relative !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      white-space: nowrap !important;
-      color: var(--tg-common-color-white, #ffffff) !important;
-      font-family: 'Poppins', sans-serif !important;
-      font-size: 25px !important;
-      font-weight: 700 !important;
-      line-height: 1.2 !important;
-      padding: 4px 20px 6px 20px !important;
-      z-index: 1 !important;
-    }
-
-    .find-courses .section__title .title span.position-relative>svg {
-      position: absolute !important;
-      left: 0 !important;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 48px !important;
-      z-index: -1 !important;
-      color: var(--tg-theme-secondary, #ffc224) !important;
-      pointer-events: none;
-    }
-
-    @media (max-width: 900px) {
-      .find-courses .section__title .title span.position-relative {
-        font-size: 20px !important;
-        padding: 3px 14px 4px 14px !important;
-      }
-    }
-
-    .find-courses .find-right>h1,
-    .find-courses .find-right>h2 {
-      font-family: 'Poppins', sans-serif !important;
-      font-size: 28px !important;
-    }
-
-    .find-courses .find-right p {
-      font-family: 'Inter', sans-serif !important;
-      font-size: 16px !important;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/ssl.css">
 <link rel="stylesheet" href="assets/css/global-header-footer.css" />
+  <link rel="stylesheet" href="assets/css/Advanced%20AI%20Engineering-inline.css">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon/skilledU_Icon.png" />
 </head>
 
 <body>
@@ -650,7 +50,7 @@
     <div id="loader" class="loader">
       <div class="loader-container">
         <div class="loader-icon">
-          <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" />
+          <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" decoding="async" />
         </div>
       </div>
     </div>
@@ -669,32 +69,32 @@
       <div class="container custom-container">
         <div class="row">
           <div class="col-lg-6">
-            <ul class="tg-header__top-info list-wrap" style="margin-left: 20px;">
+            <ul class="tg-header__top-info list-wrap sk-inline-1">
               <li>
-                <img src="assets/img/icons/map_marker.svg" alt="Icon" />
-                <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen
+                <img src="assets/img/icons/map_marker.svg" alt="Icon" decoding="async" />
+                <span><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen
                     Batti Chauraha , Ujjain, MP</a></span>
               </li>
               <li>
-                <img src="assets/img/icons/envelope.svg" alt="Icon" />
+                <img src="assets/img/icons/envelope.svg" alt="Icon" decoding="async" />
                 <a href="mailto:info@skilledu.in">info@skilledu.in</a>
               </li>
             </ul>
           </div>
           <div class="col-lg-6">
-            <div class="tg-header__top-right" style="margin-right: 20px;">
+            <div class="tg-header__top-right sk-inline-2">
               <div class="tg-header__phone">
-                <img src="assets/img/icons/phone.svg" alt="Icon" />Call us:
+                <img src="assets/img/icons/phone.svg" alt="Icon" decoding="async" />Call us:
                 <a href="tel:+918989099962">+91 89890 99962</a>
               </div>
               <ul class="tg-header__top-social list-wrap">
                 <li>Follow Us On :</li>
                 <li>
-                  <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"><i
+                  <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Facebook"><i
                       class="fab fa-facebook-f"></i></a>
                 </li>
                 <li>
-                  <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
+                  <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i
                       class="fab fa-whatsapp"></i></a>
                 </li>
                 <li>
@@ -712,22 +112,21 @@
       </div>
     </div>
     <div id="header-fixed-height"></div>
-    <div id="sticky-header" class="tg-header__area py-1" style="margin-bottom: -15px;">
+    <div id="sticky-header" class="tg-header__area py-1 sk-inline-3">
       <div class="container custom-container">
         <div class="row">
           <div class="col-12">
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
-                      style="margin-left: 20px;" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" class="sk-inline-4" decoding="async" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
                  
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
-                      <a href="contact.html">Contact US</a>
+                      <a href="contact.html">Contact Us</a>
                     </li>
                     <li class="menu-item">
                       <a href="ceremony.html">Events</a>
@@ -739,7 +138,7 @@
                 </div>
 
                 <div class="tgmenu__action">
-                  <ul class="list-wrap" style="margin-right: 20px;">
+                  <ul class="list-wrap sk-inline-5">
 
                     <li class="header-btn login-btn">
                       <a href="tel:+918989099962" class="btn">
@@ -747,7 +146,7 @@
                     </li>
 
                     <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
+                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn" rel="noopener"><i
                           class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
                     </li>
                   </ul>
@@ -764,7 +163,7 @@
                   <i class="tg-flaticon-close-1"></i>
                 </div>
                 <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png"
-                      alt="Logo" /></a>
+                      alt="Logo" decoding="async" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -777,11 +176,11 @@
                 </div>
                 <div class="social-links">
                   <ul class="list-wrap">
-                    <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"><i
+                    <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Facebook"><i
                           class="fab fa-facebook-f"></i></a></li>
-                    <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"><i
+                    <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i
                           class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i
                           class="fab fa-instagram"></i></a></li>
                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
                           class="fab fa-linkedin-in"></i></a>
@@ -819,11 +218,11 @@
       </div>
     </div>
     <div class="breadcrumb__shape-wrap">
-      <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown">
-      <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300">
-      <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400">
-      <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400">
-      <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400">
+      <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown" decoding="async">
+      <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300" decoding="async">
+      <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400" decoding="async">
+      <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400" decoding="async">
+      <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400" decoding="async">
     </div>
   </section>
   <!-- breadcrumb-area-end -->
@@ -850,7 +249,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/6.png" alt="img">
+                    <img src="assets/img/SSL/6.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -869,7 +268,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/9.png" alt="img">
+                    <img src="assets/img/SSL/9.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -888,7 +287,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/2.png" alt="img">
+                    <img src="assets/img/SSL/2.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -907,7 +306,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/25.png" alt="img">
+                    <img src="assets/img/SSL/25.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -926,7 +325,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/11.png" alt="img">
+                    <img src="assets/img/SSL/11.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -945,7 +344,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/14.png" alt="img">
+                    <img src="assets/img/SSL/14.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -964,7 +363,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/17.png" alt="img">
+                    <img src="assets/img/SSL/17.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -983,7 +382,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/29.png" alt="img">
+                    <img src="assets/img/SSL/29.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1002,7 +401,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/28.png" alt="img">
+                    <img src="assets/img/SSL/28.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1021,7 +420,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/27.png" alt="img">
+                    <img src="assets/img/SSL/27.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1040,7 +439,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/25.png" alt="img">
+                    <img src="assets/img/SSL/25.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1059,7 +458,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/22.png" alt="img">
+                    <img src="assets/img/SSL/22.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1078,7 +477,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/20.png" alt="img">
+                    <img src="assets/img/SSL/20.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1097,7 +496,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/23.png" alt="img">
+                    <img src="assets/img/SSL/23.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1116,7 +515,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/18.png" alt="img">
+                    <img src="assets/img/SSL/18.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1135,7 +534,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/24.png" alt="img">
+                    <img src="assets/img/SSL/24.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1154,7 +553,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/12.png" alt="img">
+                    <img src="assets/img/SSL/12.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1173,7 +572,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/13.png" alt="img">
+                    <img src="assets/img/SSL/13.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1192,7 +591,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/15.png" alt="img">
+                    <img src="assets/img/SSL/15.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1211,7 +610,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/8.png" alt="img">
+                    <img src="assets/img/SSL/8.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1230,7 +629,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/16.png" alt="img">
+                    <img src="assets/img/SSL/16.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1249,7 +648,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/4.png" alt="img">
+                    <img src="assets/img/SSL/4.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1268,7 +667,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/3.png" alt="img">
+                    <img src="assets/img/SSL/3.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1287,7 +686,7 @@
               <div class="col-xl-3 col-lg-4 col-md-6">
                 <div class="blog__post-item shine__animate-item">
                   <div class="blog__post-thumb">
-                    <img src="assets/img/SSL/1.png" alt="img">
+                    <img src="assets/img/SSL/1.jpg" alt="img" loading="lazy" decoding="async">
                   </div>
                   <div class="blog__post-content">
                     <p class="sms-note">See post on</p>
@@ -1313,11 +712,11 @@
     <section class="find-courses">
       <div class="find-courses-wrapper">
         <div class="find-left">
-          <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape">
+          <img src="https://skillgro.websolutionus.com/frontend/img/others/h7_cta_shape.svg" alt="shape" class="shape" loading="lazy" decoding="async">
 
 
 
-          <img src="assets/evant/AI-study.png" alt="Students">
+          <img src="assets/evant/AI-study.png" alt="Students" loading="lazy" decoding="async">
         </div>
         <div class="find-right">
           <div class="col-lg-8">
@@ -1332,11 +731,11 @@
               </h2>
             </div>
           </div>
-          <h1 style="color: #fff;">Learn Beyond Saturday</h1>
+          <h1 class="sk-inline-6">Learn Beyond Saturday</h1>
           <p>Take your Saturday Learning forward with content built around your learning goals and career. SSL comes with every Skilled.U course, and it's open to everyone, even if you're not a Skilled.U student.</p>
         </div>
         <a href="https://sss.skilledu.in/" target="_blank"
-          class="btn btn-two arrow-btn find-courses-cta">Register Now →</a>
+          class="btn btn-two arrow-btn find-courses-cta" rel="noopener">Register Now →</a>
       </div>
     </section>
 
@@ -1351,8 +750,7 @@
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
               <div class="logo logo_footer">
-                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
-                    style="height: 120px;" /></a>
+                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo" class="sk-inline-7" loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
@@ -1366,7 +764,7 @@
           <!-- Col 2: Quick Links -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Quick Links</h4>
+              <h2 class="footer__widget-title">Quick Links</h2>
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
@@ -1383,12 +781,12 @@
           <!-- Col 3: Get In Touch -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Get In Touch</h4>
+              <h2 class="footer__widget-title">Get In Touch</h2>
               <div class="footer__contact-content">
                 <div class="footer__content">
                   <ul class="list-wrap">
                     <li>
-                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201, Navkar
+                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201, Navkar
                         Complex, Teen Batti Chauraha, Ujjain MP 456010</a>
                     </li>
                     <li>
@@ -1402,12 +800,12 @@
 
                 <ul class="list-wrap footer__social">
                   <li>
-                    <a href="https://www.linkedin.com/company/skilled-u/" target="_blank" aria-label="LinkedIn"><i
+                    <a href="https://www.linkedin.com/company/skilled-u/" target="_blank" aria-label="LinkedIn" rel="noopener"><i
                         class="fab fa-linkedin-in"></i></a>
                   </li>
                   <li>
                     <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" target="_blank"
-                      aria-label="Facebook">
+                      aria-label="Facebook" rel="noopener">
                       <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M5 5.65773V3.60037C5 3.03254 5.448 2.5717 6 2.5717H7V0H5C3.343 0 2 1.38152 2 3.08603V5.65773H0V8.22943H2V16.4589H5V8.22943H7L8 5.65773H5Z"
@@ -1417,7 +815,7 @@
                   </li>
                   <li>
                     <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"
-                      aria-label="WhatsApp">
+                      aria-label="WhatsApp" rel="noopener">
                       <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M7.50187 0H7.49813C3.36281 0 0 3.36375 0 7.5C0 9.14062 0.52875 10.6613 1.42781 11.8959L0.493125 14.6822L3.37594 13.7606C4.56187 14.5463 5.97656 15 7.50187 15C11.6372 15 15 11.6353 15 7.5C15 3.36469 11.6372 0 7.50187 0ZM11.8659 10.5909C11.685 11.1019 10.9669 11.5256 10.3941 11.6494C10.0022 11.7328 9.49031 11.7994 7.76719 11.085C5.56312 10.1719 4.14375 7.93219 4.03312 7.78687C3.92719 7.64156 3.1425 6.60094 3.1425 5.52469C3.1425 4.44844 3.68906 3.92438 3.90938 3.69938C4.09031 3.51469 4.38937 3.43031 4.67625 3.43031C4.76906 3.43031 4.8525 3.435 4.9275 3.43875C5.14781 3.44812 5.25844 3.46125 5.40375 3.80906C5.58469 4.245 6.02531 5.32125 6.07781 5.43188C6.13125 5.5425 6.18469 5.6925 6.10969 5.83781C6.03938 5.98781 5.9775 6.05437 5.86687 6.18187C5.75625 6.30937 5.65125 6.40688 5.54062 6.54375C5.43937 6.66281 5.325 6.79031 5.4525 7.01063C5.58 7.22625 6.02063 7.94531 6.66937 8.52281C7.50656 9.26812 8.18531 9.50625 8.42812 9.6075C8.60906 9.6825 8.82469 9.66469 8.95687 9.52406C9.12469 9.34313 9.33187 9.04313 9.54281 8.74781C9.69281 8.53594 9.88219 8.50969 10.0809 8.58469C10.2834 8.655 11.355 9.18469 11.5753 9.29437C11.7956 9.405 11.9409 9.4575 11.9944 9.55031C12.0469 9.64313 12.0469 10.0791 11.8659 10.5909Z"
@@ -1426,7 +824,7 @@
                     </a>
                   </li>
                   <li>
-                    <a href="https://www.instagram.com/skilled.u_/" target="_blank" aria-label="Instagram"><i
+                    <a href="https://www.instagram.com/skilled.u_/" target="_blank" aria-label="Instagram" rel="noopener"><i
                         class="fab fa-instagram"></i></a>
                   </li>
                 </ul>
@@ -1437,11 +835,11 @@
           <!-- Col 4: Our Location & Map -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Our Location</h4>
+              <h2 class="footer__widget-title">Our Location</h2>
               <div class="footer__map-wrapper">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin"
-                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SkillEdU Academy location map"></iframe>
               </div>
             </div>
           </div>
@@ -1492,214 +890,13 @@
   <script src="assets/js/svg-inject.min.js"></script>
   <script src="assets/js/jquery.circleType.js"></script>
   <script src="assets/js/jquery.lettering.min.js"></script>
-  <script src="assets/js/plyr.min.js"></script>
+
   <script src="assets/js/wow.min.js"></script>
   <script src="assets/js/aos.js"></script>
   <script src="assets/js/main.js"></script>
-  <script>
-    (function () {
-      function initCardLazyLoad() {
-        const cardGrid = document.querySelector('.blog-area .row.gutter-20');
-        if (!cardGrid) return;
-
-        const cards = Array.from(cardGrid.children).filter(function (card) {
-          return card.classList.contains('col-xl-3') || card.matches('[class*="col-"]');
-        });
-        if (!cards.length) return;
-
-        function getCardsPerRow() {
-          if (window.matchMedia('(min-width: 1200px)').matches) return 4;
-          if (window.matchMedia('(min-width: 992px)').matches) return 3;
-          if (window.matchMedia('(min-width: 768px)').matches) return 2;
-          return 1;
-        }
-
-        let visibleCount = getCardsPerRow();
-        let observer = null;
-        let currentTrigger = null;
-        let hasUserScrolled = window.scrollY > 0;
-
-        function showCard(card) {
-          card.hidden = false;
-          card.style.display = '';
-          const img = card.querySelector('.blog__post-thumb img');
-          if (img) img.loading = 'eager';
-        }
-
-        function hideCard(card) {
-          card.hidden = true;
-          card.style.display = 'none';
-          const img = card.querySelector('.blog__post-thumb img');
-          if (img) img.loading = 'lazy';
-        }
-
-        // Initially display only the first row of cards
-        cards.forEach(function (card, index) {
-          if (index < visibleCount) {
-            showCard(card);
-          } else {
-            hideCard(card);
-          }
-        });
-
-        function loadNextRow() {
-          if (visibleCount >= cards.length) return;
-          const perRow = getCardsPerRow();
-          const nextTarget = Math.min(cards.length, visibleCount + perRow);
-          for (let i = visibleCount; i < nextTarget; i++) {
-            showCard(cards[i]);
-          }
-          visibleCount = nextTarget;
-
-          if (window.AOS && typeof window.AOS.refresh === 'function') {
-            window.AOS.refresh();
-          }
-
-          updateTrigger();
-        }
-
-        function updateTrigger() {
-          if (currentTrigger && observer) {
-            observer.unobserve(currentTrigger);
-            currentTrigger = null;
-          }
-          if (visibleCount >= cards.length) {
-            if (observer) {
-              observer.disconnect();
-              observer = null;
-            }
-            window.removeEventListener('scroll', onScroll);
-            return;
-          }
-          currentTrigger = cards[visibleCount - 1];
-          if (currentTrigger && observer) {
-            observer.observe(currentTrigger);
-          }
-        }
-
-        function checkAndLoad() {
-          if (!hasUserScrolled || visibleCount >= cards.length) return;
-          const vh = window.innerHeight || document.documentElement.clientHeight;
-          while (visibleCount < cards.length) {
-            const lastVisible = cards[visibleCount - 1];
-            if (!lastVisible) break;
-            const rect = lastVisible.getBoundingClientRect();
-            if (rect.top <= vh + 150) {
-              loadNextRow();
-            } else {
-              break;
-            }
-          }
-        }
-
-        if ('IntersectionObserver' in window) {
-          observer = new IntersectionObserver(function (entries) {
-            for (let i = 0; i < entries.length; i++) {
-              if (entries[i].isIntersecting) {
-                checkAndLoad();
-                break;
-              }
-            }
-          }, {
-            rootMargin: '0px 0px 150px 0px',
-            threshold: 0
-          });
-
-          updateTrigger();
-        }
-
-        function onScroll() {
-          hasUserScrolled = true;
-          checkAndLoad();
-        }
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-
-        let resizeTimer;
-        window.addEventListener('resize', function () {
-          clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(function () {
-            const perRow = getCardsPerRow();
-            const target = Math.min(cards.length, Math.ceil(visibleCount / perRow) * perRow);
-            if (target > visibleCount) {
-              for (let i = visibleCount; i < target; i++) {
-                showCard(cards[i]);
-              }
-              visibleCount = target;
-              updateTrigger();
-            }
-            if (hasUserScrolled) {
-              checkAndLoad();
-            }
-          }, 150);
-        });
-
-        // If the page was reloaded when already scrolled down
-        if (window.scrollY > 0) {
-          hasUserScrolled = true;
-          checkAndLoad();
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCardLazyLoad);
-      } else {
-        initCardLazyLoad();
-      }
-    })();
-  </script>
-  <script>
-    SVGInject(document.querySelectorAll("img.injectable"));
-  </script>
-  <script>
-    /* Scroll reveal: card jitni baar screen mein aayega, utni baar animate hoga */
-    (function () {
-      var grid = document.querySelector('.blog-area .row.gutter-20');
-      if (!grid || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-
-      var cards = Array.prototype.slice.call(grid.children).filter(function (c) {
-        return c.matches('[class*="col-"]');
-      });
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-
-      /* Enter: card screen mein aaya -> animate */
-      var enterIO = new IntersectionObserver(function (entries) {
-        var n = 0;
-        entries.forEach(function (e) {
-          var c = e.target;
-          if (!e.isIntersecting || c._shown) return;
-          c._shown = true;
-          c.animate(
-            [
-              { opacity: 0, transform: 'translateY(40px)' },
-              { opacity: 1, transform: 'none' }
-            ],
-            { duration: 700, delay: n * 150, easing: 'ease', fill: 'backwards' }
-          );
-          c.style.opacity = '';
-          n++;
-        });
-      }, { rootMargin: '0px 0px -60px 0px', threshold: 0.05 });
-
-      /* Leave: card poora screen se bahar gaya -> reset, taaki agli baar phir animate ho */
-      var leaveIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var c = e.target;
-          if (e.isIntersecting || !c._shown) return;
-          c._shown = false;
-          c.style.opacity = '0';
-        });
-      }, { threshold: 0 });
-
-      cards.forEach(function (c) {
-        var inView = c.offsetParent !== null && c.getBoundingClientRect().top < vh;
-        c._shown = inView;
-        if (!inView) c.style.opacity = '0';
-        enterIO.observe(c);
-        leaveIO.observe(c);
-      });
-    })();
-  </script>
+  <script src="assets/js/sms.js"></script>
+  <script src="assets/js/AI-Courses-3.js"></script>
+  <script src="assets/js/sms-3.js"></script>
 </body>
 
 </html>
