@@ -108,6 +108,7 @@ $conn->close();
 
 
         <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/global-header-footer.css">
 </head>
 
 <body>
@@ -177,7 +178,6 @@ $conn->close();
           </div>
         </div>
       </div>
-    </div>
     <div id="header-fixed-height"></div>
     <div id="sticky-header" class="tg-header__area py-1">
       <div class="container custom-container">
@@ -193,7 +193,7 @@ $conn->close();
                   <ul class="navigation">
                     <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
                     <li class="menu-item">
-                      <a href="contact.html">Contact US</a>
+                      <a href="contact.html">Contact Us</a>
                     </li>
                     <li class="menu-item">
                       <a href="ceremony.html">Events</a>
@@ -223,9 +223,39 @@ $conn->close();
                 </div>
               </nav>
             </div>
+            <!-- Mobile Menu  -->
+            <div class="tgmobile__menu">
+              <nav class="tgmobile__menu-box">
+                <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
+                  <i class="tg-flaticon-close-1"></i>
+                </div>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                      decoding="async" /></a>
+                </div>
+                <div class="tgmobile__menu-outer">
+                  <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                </div>
+                <div class="social-links">
+                  <ul class="list-wrap">
+                    <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"
+                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"
+                        aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i
+                          class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                          class="fab fa-linkedin-in"></i></a>
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+            <div class="tgmobile__menu-backdrop"></div>
+            <!-- End Mobile Menu -->
           </div>
         </div>
       </div>
+    </div>
     </header>
     <!-- main-area -->
     
