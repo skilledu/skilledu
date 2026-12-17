@@ -41626,8 +41626,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       aspect-ratio: 1.46 / 1 !important;
     }
 
-    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
-    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"] {
+    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.jpg"],
+    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.jpg"] {
       object-position: 5% center !important;
     }
   }
