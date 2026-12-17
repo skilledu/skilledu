@@ -3231,7 +3231,7 @@ img {
       font-weight: 500;
       color: var(--tg-theme-primary);
       font-size: 14px;
-      text-transform: uppercase;
+      text-transform: none;
       letter-spacing: 0.8px;
       margin: 0 0 14px;
     }
