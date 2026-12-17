@@ -73,9 +73,9 @@ $conn->close();
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Skilled.u - Admin Login</title>
+    <title>Skilled.U - Admin Login</title>
      <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
-    <meta name="description" content="Skilled.u - Empowering Future Developers">
+    <meta name="description" content="Skilled.U - Empowering Future Developers">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,7 +243,7 @@ $conn->close();
                         aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
                     <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn"><i
                           class="fab fa-linkedin-in"></i></a>
                     </li>
                   </ul>
@@ -368,7 +368,7 @@ $conn->close();
                 </div>
                 <div class="footer__content">
                   <p>
-                    Skilled.u aims to empower learners nationwide in frontend,
+                    Skilled.U aims to empower learners nationwide in frontend,
                     backend development, machine learning, and more.
                   </p>
                 </div>
@@ -505,7 +505,7 @@ $conn->close();
                 <div class="footer__link">
                   <ul class="list-wrap">
                     <div class="contact-map contact-map-my2 mt-0">
-                      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SkillEdU Academy location map"></iframe>
+                      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Skilled.U Academy location map"></iframe>
                     </div>
                   </ul>
                 </div>
@@ -520,7 +520,7 @@ $conn->close();
             <div class="col-md-7">
               <div class="copy-right-text">
                 <p>
-                  © 2024 <a href="index.html">Skilled.u</a> All rights
+                  © 2024 <a href="index.html">Skilled.U</a> All rights
                   reserved.
                 </p>
               </div>

@@ -249,6 +249,7 @@ body {
     align-items: center;
     gap: 8px;
     background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border: 1px solid var(--border-light);
     padding: 6px 14px;
@@ -908,6 +909,7 @@ body {
                 background-color 0.2s ease,
                 color 0.2s ease,
                 box-shadow var(--dur-norm) ease;
+    -webkit-user-select: none;
     user-select: none;
     box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04);
     position: relative;
@@ -1406,6 +1408,7 @@ body {
     font-weight: 600;
     color: var(--text-secondary);
     border-radius: var(--radius-md);
+    -webkit-backdrop-filter: blur(3px);
     backdrop-filter: blur(3px);
 }
 

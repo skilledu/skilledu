@@ -207,7 +207,10 @@ header .fa-facebook-f::before {
 
 #sticky-header .logo img {
   display: block;
+  width: 170px;
+  height: auto;
   max-height: none;
+  object-fit: contain;
 }
 
 #sticky-header .tgmenu__navbar-wrap {
@@ -635,7 +638,7 @@ header .fa-facebook-f::before {
   html,
   body {
     overflow-x: clip !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
   }
 
   #sticky-header.tg-header__area,

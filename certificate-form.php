@@ -162,9 +162,9 @@ $conn->close();
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Skilled.u - Generate Certificate</title>
+    <title>Skilled.U - Generate Certificate</title>
    <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
-    <meta name="description" content="Skilled.u - Empowering Future Developers">
+    <meta name="description" content="Skilled.U - Empowering Future Developers">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -487,12 +487,12 @@ $conn->close();
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
               <div class="logo logo_footer">
-                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
+                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.U Logo"
                     style="height: 120px;" loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
-                  Skilled.u aims to empower learners nationwide in frontend,
+                  Skilled.U aims to empower learners nationwide in frontend,
                   backend development, machine learning, and more.
                 </p>
               </div>
@@ -542,7 +542,7 @@ $conn->close();
                 <div class="row align-items-center">
                     <div class="col-md-7">
                         <div class="copy-right-text">
-                            <p>© 2026 <a href="index.html">Skilled.u</a> All rights reserved.</p>
+                            <p>© 2026 <a href="index.html">Skilled.U</a> All rights reserved.</p>
                         </div>
                     </div>
                     <div class="col-md-5">
