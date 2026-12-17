@@ -149,12 +149,18 @@
   object-position: top center;
 }
 
+<<<<<<< HEAD
 /* Per-person framing: keep faces fully visible inside the arch frames */
 .leadership-showcase .lead-figure-bhupendra .lead-portrait-frame img {
   object-position: center 20%;
 }
 
 .leadership-showcase .lead-figure-dhiraj .lead-portrait-frame img {
+=======
+.leadership-showcase .lead-figure-bhupendra .lead-portrait-frame img,
+.leadership-showcase .lead-figure-dhiraj .lead-portrait-frame img {
+  object-fit: cover;
+>>>>>>> 09c68deb76d0e958cb5b2ccabf579d38cd95b663
   object-position: center top;
 }
 
