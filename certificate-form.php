@@ -242,10 +242,10 @@ $conn->close();
                             </div>
                             <ul class="tg-header__top-social list-wrap">
                                 <li>Follow Us On :</li>
-                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                 <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -373,10 +373,10 @@ $conn->close();
                                 </div>
                           <div class="social-links">
                                      <ul class="list-wrap">
-                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                         <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                         <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                                     </ul>
                                 </div>

@@ -185,10 +185,10 @@ if ($conn && !$conn->connect_errno) {
                             </div>
                             <ul class="tg-header__top-social list-wrap">
                                 <li>Follow Us On :</li>
-                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                 <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="Skilled.U on Instagram"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -290,10 +290,10 @@ if ($conn && !$conn->connect_errno) {
                                 </div>
                           <div class="social-links">
                                     <ul class="list-wrap">
-                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                         <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Skilled.U on Instagram"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                         <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                                     </ul>
                                 </div>
@@ -556,7 +556,7 @@ if ($conn && !$conn->connect_errno) {
                                 </div>
                                
                                 <ul class="list-wrap footer__social">
-                                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                     <li>
                                         <a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" target="_blank" aria-label="Facebook" rel="noopener">
                                             <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">

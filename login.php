@@ -156,7 +156,7 @@ $conn->close();
                   <li>Follow Us On :</li>
                   <li>
                     <a
-                      href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook"><i class="fab fa-facebook-f"></i
+                      href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i
                     ></a>
                   </li>
                   <li>
@@ -164,12 +164,12 @@ $conn->close();
                     ></a>
                   </li>
                   <li>
-                    <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i
+                    <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i
                     ></a>
                   </li>
                   <li>
                     <a
-                      href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i class="fab fa-instagram"></i
+                      href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i
                     ></a>
                   </li>
                 </ul>
@@ -238,12 +238,12 @@ $conn->close();
                 <div class="social-links">
                   <ul class="list-wrap">
                     <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa"
-                        aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                        aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                     <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"
                         aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram"><i
+                    <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i
                           class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn"><i
+                    <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i
                           class="fab fa-linkedin-in"></i></a>
                     </li>
                   </ul>
@@ -413,7 +413,7 @@ $conn->close();
 
                   <ul class="list-wrap footer__social">
                     <li>
-                      <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i
+                      <a href="https://www.linkedin.com/company/skilled-u/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i
                       ></a>
                     </li>
                     <li>
