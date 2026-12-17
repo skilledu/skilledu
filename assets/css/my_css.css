@@ -2134,10 +2134,10 @@ p.achievw-card {
   transition: transform 0.4s ease !important;
 }
 
-#Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-#Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
-#AI-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-#AI-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"] {
+#Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+#Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"],
+#AI-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+#AI-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"] {
   width: 100% !important;
   height: 100% !important;
   aspect-ratio: 1.47 !important;

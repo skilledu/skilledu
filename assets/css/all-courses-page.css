@@ -8,12 +8,12 @@
     }
 
     /* Match image dimensions, aspect ratio, and fitting of Python and MERN Stack cards to existing cards */
-    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
-    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"],
-    #all-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-    #all-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
-    #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-    #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"] {
+    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.jpg"],
+    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.jpg"],
+    #all-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+    #all-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"],
+    #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+    #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"] {
       display: block;
       width: 100%;
       height: auto;
@@ -57,8 +57,8 @@
         aspect-ratio: 1.46 / 1 !important;
       }
 
-      #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
-      #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"] {
+      #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.jpg"],
+      #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.jpg"] {
         object-position: 5% center !important;
       }
     }
