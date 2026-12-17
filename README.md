@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="reviews/logo.png" alt="SkillEdU Logo" width="140">
+<img src="reviews/logo.png" alt="Skilled.U Logo" width="140">
 
-# SkillEdU
+# Skilled.U
 
 ### AI & Coding Institute Website, Ujjain
 
@@ -32,7 +32,7 @@ Industry-focused courses, internships and verified certificates, all in one plac
 
 ## 📖 About
 
-**SkillEdU (Skilled.U)** is a tech academy offering hands-on programs in frontend, backend, full stack and AI engineering. This repository holds its website, including course pages and PHP features for certificates, enquiries and reviews.
+**Skilled.U (Skilled.U)** is a tech academy offering hands-on programs in frontend, backend, full stack and AI engineering. This repository holds its website, including course pages and PHP features for certificates, enquiries and reviews.
 
 ## ✨ Features
 
@@ -155,7 +155,7 @@ Open <http://localhost:8080> in your browser.
 
 <div align="center">
 
-**Made with ❤️ by the SkillEdU Team, Ujjain**
+**Made with ❤️ by the Skilled.U Team, Ujjain**
 
 ⭐ Star this repository if you find it helpful!
 
