@@ -631,4 +631,72 @@
             font-size: 28px;
         }
     }
+
+    /* Floating Google Review Action Buttons */
+    .testimonial-floating-reviews {
+        position: fixed;
+        right: 24px;
+        bottom: 88px;
+        z-index: 98;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+    }
+
+    .floating-review-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 50px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none !important;
+        box-shadow: 0 6px 18px rgba(8, 42, 94, 0.18);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .floating-review-btn--genuine {
+        background-color: #ffffff;
+        color: #0b66c3;
+        border: 1px solid rgba(11, 102, 195, 0.25);
+    }
+
+    .floating-review-btn--genuine:hover {
+        background-color: #0b66c3;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(11, 102, 195, 0.28);
+    }
+
+    .floating-review-btn--write {
+        background-color: #FFC224;
+        color: #161439;
+        border: 1px solid #e5ac14;
+    }
+
+    .floating-review-btn--write:hover {
+        background-color: #082a5e;
+        color: #ffffff;
+        border-color: #082a5e;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(8, 42, 94, 0.28);
+    }
+
+    @media (max-width: 575.98px) {
+        .testimonial-floating-reviews {
+            right: 14px;
+            bottom: 78px;
+            gap: 8px;
+        }
+
+        .floating-review-btn {
+            padding: 9px 13px;
+            font-size: 12px;
+        }
+    }
   
