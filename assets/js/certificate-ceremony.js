@@ -1,7 +1,28 @@
 (function () {
+  function initInfiniteSliderTracks(section) {
+    var tracks = section.querySelectorAll('.slider .slide-track');
+    tracks.forEach(function (track) {
+      if (track.dataset.loopReady === 'true') return;
+      var slides = Array.prototype.slice.call(track.children);
+      if (!slides.length) return;
+
+      var fragment = document.createDocumentFragment();
+      slides.forEach(function (slide) {
+        var clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        fragment.appendChild(clone);
+      });
+
+      track.appendChild(fragment);
+      track.dataset.loopReady = 'true';
+    });
+  }
+
   function revealCertificateCeremony() {
     var section = document.querySelector('.certificate-ceremony');
     if (!section) return;
+
+    initInfiniteSliderTracks(section);
 
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       section.classList.add('certificate-ceremony--visible');

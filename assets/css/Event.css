@@ -42,8 +42,9 @@
 
     .slide-track {
       display: flex;
-      width: calc(200%);
-      animation: scroll 21s linear infinite;
+      width: max-content;
+      animation: scroll 62s linear infinite;
+      will-change: transform;
     }
 
     .slide {
@@ -55,12 +56,12 @@
     }
 
     .slide img {
-      width: 100%;
+      width: auto;
+      max-width: none;
       height: 100%;
       object-fit: cover;
       border-radius: 12px;
       display: block;
-
     }
 
     
@@ -71,4 +72,32 @@
     @keyframes scroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
+    }
+
+    .certificate-ceremony__cta {
+      display: flex;
+      justify-content: center;
+      margin-top: -52px;
+      padding: 0 16px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 767.98px) {
+      .certificate-ceremony__cta {
+        margin-top: -56px;
+        padding: 0 16px 28px;
+      }
+    }
+
+    .certificate-ceremony__cta .btn {
+      transition: all 0.3s ease-out 0s;
+    }
+
+    .certificate-ceremony__cta .btn:hover,
+    .certificate-ceremony__cta .btn:focus-visible {
+      background: var(--tg-theme-primary, #0b66c3);
+      color: var(--tg-common-color-white, #ffffff);
+      box-shadow: 0 0 0 0 #082a5e;
+      border-color: transparent;
     }
