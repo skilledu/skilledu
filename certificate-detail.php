@@ -88,22 +88,22 @@ if ($conn && !$conn->connect_errno) {
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Verify Certificate Credentials Online | SkillEdU Registry</title>
-  <meta name="description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+    <title>Verify Certificate Credentials Online | Skilled.U Registry</title>
+  <meta name="description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <link rel="canonical" href="https://skilledu.in/certificate-detail.php">
   
   <!-- Open Graph / Social Media Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SkillEdU Academy">
-  <meta property="og:title" content="Verify Certificate Credentials Online | SkillEdU Registry">
-  <meta property="og:description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+  <meta property="og:site_name" content="Skilled.U Academy">
+  <meta property="og:title" content="Verify Certificate Credentials Online | Skilled.U Registry">
+  <meta property="og:description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <meta property="og:url" content="https://skilledu.in/certificate-detail.php">
   <meta property="og:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Verify Certificate Credentials Online | SkillEdU Registry">
-  <meta name="twitter:description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+  <meta name="twitter:title" content="Verify Certificate Credentials Online | Skilled.U Registry">
+  <meta name="twitter:description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <meta name="twitter:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
     <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,8 +141,8 @@ if ($conn && !$conn->connect_errno) {
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Verify Certificate Credentials Online | SkillEdU Registry",
-  "description": "Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.",
+  "name": "Verify Certificate Credentials Online | Skilled.U Registry",
+  "description": "Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.",
   "url": "https://skilledu.in/certificate-detail.php"
 }
   </script>
@@ -185,10 +185,10 @@ if ($conn && !$conn->connect_errno) {
                             </div>
                             <ul class="tg-header__top-social list-wrap">
                                 <li>Follow Us On :</li>
-                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="SkillEdU on Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                 <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -290,10 +290,10 @@ if ($conn && !$conn->connect_errno) {
                                 </div>
                           <div class="social-links">
                                     <ul class="list-wrap">
-                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="SkillEdU on Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
                                         <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
-                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                         <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                                     </ul>
                                 </div>
@@ -356,7 +356,7 @@ if ($conn && !$conn->connect_errno) {
                                 Congratulations! 🎉
                             </h3>
                             <p class="su-success-desc">
-                                This certificate has been successfully verified by Skilled.u.
+                                This certificate has been successfully verified by Skilled.U.
                             </p>
                         </div>
                         <?php endif; ?>
@@ -511,12 +511,12 @@ if ($conn && !$conn->connect_errno) {
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
               <div class="logo logo_footer">
-                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
+                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.U Logo"
                     style="height: 120px;" loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
-                  Skilled.u aims to empower learners nationwide in frontend,
+                  Skilled.U aims to empower learners nationwide in frontend,
                   backend development, machine learning, and more.
                 </p>
               </div>
@@ -556,7 +556,7 @@ if ($conn && !$conn->connect_errno) {
                                 </div>
                                
                                 <ul class="list-wrap footer__social">
-                                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                     <li>
                                         <a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" target="_blank" aria-label="Facebook" rel="noopener">
                                             <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -609,7 +609,7 @@ if ($conn && !$conn->connect_errno) {
                             <div class="footer__link">
                                 <ul class="list-wrap">
                                     <div class="contact-map contact-map-my2 mt-0">
-                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="SkillEdU Academy location map"></iframe>                                    </div>
+                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Skilled.U Academy location map"></iframe>                                    </div>
                                 </ul>
                             </div>
                         </div>
@@ -622,7 +622,7 @@ if ($conn && !$conn->connect_errno) {
                 <div class="row align-items-center">
                     <div class="col-md-7">
                         <div class="copy-right-text">
-                            <p>© 2024 <a href="index.html">Skilled.u</a> All rights reserved.</p>
+                            <p>© 2024 <a href="index.html">Skilled.U</a> All rights reserved.</p>
                         </div>
                     </div>
                     <div class="col-md-5">
