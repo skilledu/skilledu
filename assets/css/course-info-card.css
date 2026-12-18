@@ -7,11 +7,23 @@
   position: relative;
   flex: 0 0 auto;
   width: 100%;
+  max-width: 331.99px;
+  height: auto;
   overflow: hidden;
   border-radius: 10px;
-  margin: 0 0 14px;
+  margin: 0 auto 14px;
   line-height: 0;
-  aspect-ratio: 300 / 170;
+  aspect-ratio: 331.99 / 160.74;
+}
+
+@media (max-width: 991.98px) {
+  .course-info-card__image,
+  .courses__details-sidebar .courses__side-thumb {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 331.99 / 160.74;
+  }
 }
 
 .course-info-card__image img,
@@ -171,6 +183,15 @@
 }
 
 .course-info-card .course-info-card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   max-width: 100%;
   white-space: nowrap;
+}
+
+.course-info-card .course-info-card__action i {
+  line-height: 1;
+  flex-shrink: 0;
 }

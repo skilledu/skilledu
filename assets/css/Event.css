@@ -90,14 +90,60 @@
       }
     }
 
-    .certificate-ceremony__cta .btn {
-      transition: all 0.3s ease-out 0s;
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      padding: 16px 30px !important;
+      border-radius: 50px !important;
+      font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      line-height: 1.12 !important;
+      background: var(--tg-theme-primary, #0b66c3) !important;
+      color: var(--tg-common-color-white, #ffffff) !important;
+      border: medium none !important;
+      box-shadow: 4px 6px 0px 0px var(--tg-common-color-blue, #050071) !important;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
     }
 
-    .certificate-ceremony__cta .btn:hover,
-    .certificate-ceremony__cta .btn:focus-visible {
-      background: var(--tg-theme-primary, #0b66c3);
-      color: var(--tg-common-color-white, #ffffff);
-      box-shadow: 0 0 0 0 #082a5e;
-      border-color: transparent;
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn img,
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn svg {
+      width: 16px !important;
+      height: auto !important;
+      display: inline-block !important;
+      vertical-align: middle !important;
+      filter: brightness(0) invert(1) !important;
+      color: #ffffff !important;
+      flex-shrink: 0 !important;
+    }
+
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn svg path {
+      stroke: #ffffff !important;
+      fill: #ffffff !important;
+    }
+
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:hover,
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:focus-visible {
+      background: var(--tg-theme-secondary, #ffc224) !important;
+      color: var(--tg-heading-color, #161439) !important;
+      box-shadow: 0 0 0 0 var(--tg-common-color-blue, #050071) !important;
+      border-color: transparent !important;
+    }
+
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:hover img,
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:focus-visible img {
+      filter: brightness(0) !important;
+    }
+
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:hover svg,
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:focus-visible svg {
+      color: var(--tg-heading-color, #161439) !important;
+    }
+
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:hover svg path,
+    .certificate-ceremony .certificate-ceremony__cta .btn.arrow-btn:focus-visible svg path {
+      stroke: var(--tg-heading-color, #161439) !important;
+      fill: var(--tg-heading-color, #161439) !important;
     }
