@@ -134,8 +134,6 @@
               : (latestBlogs.length === 3
                 ? "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4"
                 : (latestBlogs.length === 1 ? "col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6" : "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-3"));
-            col.setAttribute("data-aos", "fade-up");
-            col.setAttribute("data-aos-delay", (200 + index * 100).toString());
 
             col.innerHTML = `
               <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='${blog.url}';">
