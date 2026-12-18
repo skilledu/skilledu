@@ -2151,6 +2151,12 @@ p.achievw-card {
   transform: scale(1.05) !important;
 }
 
+#Full_Stack-tab-pane .courses__item:hover .courses__item-thumb img[src*="python ds img new.jpg"],
+#Full_Stack-tab-pane .courses__item:hover .courses__item-thumb img[src*="Mern stack development img.jpg"] {
+  transform: scale(1.05) !important;
+  transform-origin: 10% center !important;
+}
+
 #Full_Stack-tab-pane .courses__item-content,
 #AI-tab-pane .courses__item-content {
   min-width: 0;

@@ -536,8 +536,7 @@ function aosAnimation() {
 		AOS.init({
 			duration: 1000,
 			mirror: true,
-			once: true,
-			disable: 'mobile',
+			once: false,
 		});
 	}
 }
