@@ -402,6 +402,12 @@
       text-align: left
     }
 
+    @media (max-width: 900px) {
+      .find-courses .find-right {
+        text-align: center
+      }
+    }
+
     .find-courses .find-courses-heading {
       display: flex;
       flex-direction: column;

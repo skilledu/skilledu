@@ -21,11 +21,4 @@
             border-radius: 7px;
           }
         }
-
-        .find-left img:not(.shape) {
-          border-radius: 14px;
-          object-fit: cover;
-          aspect-ratio: 4 / 3;
-          box-shadow: 0 10px 26px rgba(15, 44, 70, 0.14);
-        }
     
