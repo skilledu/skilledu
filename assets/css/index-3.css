@@ -35,3 +35,148 @@
       stroke: #ffffff !important;
     }
   
+
+    /* Disable all entrance, looping, transition, and hover motion effects
+       strictly for the four requested Index sections */
+    main section.about-area-four,
+    main section.about-area-four *,
+    main section.about-area-four *::before,
+    main section.about-area-four *::after,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *) i,
+    main section.mern-hero-section,
+    main section.mern-hero-section *,
+    main section.mern-hero-section *::before,
+    main section.mern-hero-section *::after,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *) i,
+    main section.cta__area.feedback-experience,
+    main section.cta__area.feedback-experience *,
+    main section.cta__area.feedback-experience *::before,
+    main section.cta__area.feedback-experience *::after,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *) i,
+    main section#home-blog,
+    main section#home-blog *,
+    main section#home-blog *::before,
+    main section#home-blog *::after,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *) svg,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *) i {
+      -webkit-animation: none !important;
+      animation: none !important;
+      -webkit-transition: none !important;
+      transition: none !important;
+    }
+
+    main section.about-area-four a:hover .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section.about-area-four a:focus-visible .btn.arrow-btn:not(.header-btn *):not(.login-btn *),
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible {
+      background: var(--tg-theme-primary, #0b66c3) !important;
+      background-color: var(--tg-theme-primary, #0b66c3) !important;
+      color: var(--tg-common-color-white, #ffffff) !important;
+      box-shadow: 4px 6px 0px 0px var(--tg-common-color-blue, #082a5e) !important;
+      border-color: transparent !important;
+      transform: none !important;
+    }
+
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:not(.header-btn *):not(.login-btn *):hover,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible {
+      background: var(--tg-theme-primary, #0b66c3) !important;
+      background-color: var(--tg-theme-primary, #0b66c3) !important;
+      color: var(--tg-common-color-white, #ffffff) !important;
+      border: none !important;
+      box-shadow: 4px 4px 0px 0px #3D3D3D !important;
+      transform: none !important;
+    }
+
+    main section.about-area-four .arrow-btn:hover span,
+    main section.about-area-four .arrow-btn:focus-visible span,
+    main section.mern-hero-section .arrow-btn:hover span,
+    main section.mern-hero-section .arrow-btn:focus-visible span,
+    main section.cta__area.feedback-experience .arrow-btn:hover span,
+    main section.cta__area.feedback-experience .arrow-btn:focus-visible span,
+    main section#home-blog .arrow-btn:hover span,
+    main section#home-blog .arrow-btn:focus-visible span {
+      color: var(--tg-common-color-white, #ffffff) !important;
+    }
+
+    main section.about-area-four a:hover .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section.about-area-four a:focus-visible .btn.arrow-btn:not(.header-btn *):not(.login-btn *) img,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:not(.header-btn *):not(.login-btn *):hover img,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible img {
+      transform: none !important;
+      filter: brightness(0) invert(1) !important;
+    }
+
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg path,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover i,
+    main section.about-area-four .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible i,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg path,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover i,
+    main section.mern-hero-section .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible i,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg path,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover i,
+    main section.cta__area.feedback-experience .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible i,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover svg path,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible svg path,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):hover i,
+    main section#home-blog .btn.arrow-btn:not(.header-btn *):not(.login-btn *):focus-visible i {
+      transform: none !important;
+      color: var(--tg-common-color-white, #ffffff) !important;
+      stroke: var(--tg-common-color-white, #ffffff) !important;
+    }
+
+    main section.cta__area.feedback-experience .QR_parent_my img:hover {
+      transform: none !important;
+    }
+
+    main section#home-blog .shine__animate-link::before {
+      display: none !important;
+      content: none !important;
+    }
+
+    main section#home-blog .blog__post-item:hover {
+      filter: none !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    main section#home-blog .blog__post-content .title a:hover,
+    main section#home-blog .blog__post-item:hover .blog__post-content .title a {
+      color: var(--tg-heading-color, #161439) !important;
+      background-size: 0% 2px !important;
+    }
+
+    main section#home-blog .blog__post-meta .list-wrap li a:hover {
+      color: inherit !important;
+    }
