@@ -12008,35 +12008,6 @@ i.fa-whatsapp {
   padding-right: 6px !important;
 }
 
-body:not(.scroll-animations-ready) [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-body.scroll-animations-ready [data-aos] {
-  opacity: 0 !important;
-  transform: translate3d(-100px, 0, 0) !important;
-  transition: opacity 1s ease, transform 1s ease !important;
-  transition-delay: 0s !important;
-}
-
-body.scroll-animations-ready [data-aos="fade-left"] {
-  transform: translate3d(100px, 0, 0) !important;
-}
-
-body.scroll-animations-ready [data-aos="fade-right"].aos-animate {
-  transition-delay: 200ms !important;
-}
-
-body.scroll-animations-ready [data-aos="fade-left"].aos-animate {
-  transition-delay: 300ms !important;
-}
-
-body.scroll-animations-ready [data-aos].aos-animate {
-  opacity: 1 !important;
-  transform: translate3d(0, 0, 0) !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
 
   *,
