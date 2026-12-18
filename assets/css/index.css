@@ -2006,4 +2006,45 @@
         margin-top: 35px;
       }
     }
+
+    /* Google Reviews Section (#testimonial) */
+    #testimonial .testimonial__item {
+      background: #ffffff;
+      padding: 40px 45px 40px;
+      border: 2px solid #edf1f7;
+      -moz-border-radius: 10px;
+      -o-border-radius: 10px;
+      -ms-border-radius: 10px;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 5px 10px rgba(20, 40, 90, 0.035);
+      position: relative;
+      z-index: 1;
+    }
+
+    #testimonial .testimonial__author-content .rating {
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 15px;
+      color: #ffc224;
+      margin-bottom: 10px;
+    }
+
+    #testimonial .testimonial__item::before {
+      content: "\f10e";
+      font-size: 48px;
+      line-height: 1;
+      color: #D9D6F5;
+      font-family: var(--tg-icon-font-family);
+      position: absolute;
+      right: 21px;
+      top: 11px;
+      font-weight: 700;
+      z-index: -1;
+    }
   

@@ -137,4 +137,25 @@
 
         }
 
+        /* Responsive Contact Us Map Sizing (Tablet & Mobile only; Desktop >= 1200px unchanged) */
+        @media (max-width: 1199.98px) {
+            .contact-area .contact-map.contact-map-my {
+                width: 100%;
+                height: 480px;
+            }
+
+            .contact-area .contact-map.contact-map-my iframe {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .contact-area .contact-map.contact-map-my {
+                width: 100%;
+                height: 420px;
+            }
+        }
+
         
