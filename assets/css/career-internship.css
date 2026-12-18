@@ -258,21 +258,26 @@
       margin-bottom: -15px;
     }
 
-    /* Flat, clean review card: neutral background, rounded corners, zero borders, zero shadows/shifts */
+    /* Review Card */
     .testimonial__item.success-story-card,
     .career-success-area .testimonial__item {
-      background: var(--brand-accent) !important;
-      border: none !important;
-      border-radius: 16px !important;
-      padding: 32px 28px 30px;
+      background: #ffffff;
+      padding: 40px 45px 40px;
+      border: 2px solid #edf1f7;
+      -moz-border-radius: 10px;
+      -o-border-radius: 10px;
+      -ms-border-radius: 10px;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 5px 10px rgba(20, 40, 90, 0.035);
+      position: relative;
+      z-index: 1;
       height: 100%;
       min-height: 275px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       box-sizing: border-box;
-      box-shadow: none !important;
       transform: none !important;
     }
 
@@ -288,19 +293,24 @@
     .career-success-area .testimonial__item:active,
     .career-success-area .swiper-slide-active .testimonial__item,
     .career-success-area .swiper-slide .testimonial__item {
-      border: none !important;
-      box-shadow: none !important;
+      border: 2px solid #edf1f7;
+      box-shadow: 0 5px 10px rgba(20, 40, 90, 0.035);
       transform: none !important;
       outline: none !important;
     }
 
-    /* Remove any pseudo-element layers (e.g. ::before quote font from main.css) */
     .testimonial__item.success-story-card::before,
-    .testimonial__item.success-story-card::after,
-    .career-success-area .testimonial__item::before,
-    .career-success-area .testimonial__item::after {
-      display: none !important;
-      content: none !important;
+    .career-success-area .testimonial__item::before {
+      content: "\f10e";
+      font-size: 48px;
+      line-height: 1;
+      color: #D9D6F5;
+      font-family: var(--tg-icon-font-family);
+      position: absolute;
+      right: 21px;
+      top: 11px;
+      font-weight: 700;
+      z-index: -1;
     }
 
     .testimonial__item-top {
@@ -341,14 +351,17 @@
       min-width: 0;
     }
 
-    .testimonial__author-content .rating {
+    .career-success-area .testimonial__author-content .rating {
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
       display: flex;
       align-items: center;
       gap: 3px;
-      font-size: 13.5px;
-      color: #FFC224;
-      margin-bottom: 6px;
-      line-height: 1;
+      font-size: 15px;
+      color: #ffc224;
+      margin-bottom: 10px;
     }
 
     .testimonial__author-content .title {
@@ -373,14 +386,7 @@
     }
 
     .career-success-area .testimonial__icon {
-      flex: 0 0 auto;
-      color: #D9D4F4;
-      font-size: 34px;
-      line-height: 1;
-      opacity: 0.9;
-      margin-top: 2px;
-      transition: none;
-      transform: none;
+      display: none;
     }
 
     body:has(.career-success-area:hover) .cb-cursor {
