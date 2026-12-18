@@ -137,4 +137,10 @@
 
         }
 
+        #submit-btn svg {
+
+            color: var(--tg-common-color-white) !important;
+
+        }
+
         

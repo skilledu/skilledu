@@ -38,6 +38,10 @@
       max-width: 100%
     }
 
+    #preloader .loader .loader-icon img {
+      display: inline-block;
+    }
+
     .badge {
       display: inline-block;
       background: var(--soft);

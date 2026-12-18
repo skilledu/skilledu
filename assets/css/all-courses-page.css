@@ -82,4 +82,16 @@
         aspect-ratio: 1.46 / 1 !important;
       }
     }
+
+    /* Standardize Best Picks chip size & centering to match canonical Skilled.U chips */
+    #our_courses .section__title .sub-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1.62;
+      padding: 3px 16px;
+      border-radius: 30px;
+      text-align: center;
+    }
   
