@@ -41476,15 +41476,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     grid-auto-rows: 1fr;
     gap: 24px;
     height: auto;
-    transform: none !important;
     transition: none;
   }
 
   #our_courses .sk-course-list .swiper-slide {
-    width: 100% !important;
     height: auto;
-    margin: 0 !important;
     flex-shrink: 1;
+  }
+
+  @media (min-width: 768px) {
+    #our_courses .sk-course-list>.swiper-wrapper {
+      transform: none !important;
+    }
+
+    #our_courses .sk-course-list .swiper-slide {
+      width: 100% !important;
+      margin: 0 !important;
+    }
   }
 
   #our_courses .sk-course-main .courses__item {
