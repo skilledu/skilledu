@@ -35,11 +35,167 @@
       stroke: #ffffff !important;
     }
 
-    /* Keep entrance/looping animations disabled on these four Index sections without blocking hover */
+    /* Disable entrance, looping, card, and link animations strictly for the four
+       static Index sections while preserving reference CTA button hover effects */
     main section.about-area-four,
+    main section.about-area-four *,
+    main section.about-area-four *::before,
+    main section.about-area-four *::after,
     main section.mern-hero-section,
+    main section.mern-hero-section *,
+    main section.mern-hero-section *::before,
+    main section.mern-hero-section *::after,
     main section.cta__area.feedback-experience,
-    main section#home-blog {
+    main section.cta__area.feedback-experience *,
+    main section.cta__area.feedback-experience *::before,
+    main section.cta__area.feedback-experience *::after,
+    main section#home-blog,
+    main section#home-blog *,
+    main section#home-blog *::before,
+    main section#home-blog *::after {
       -webkit-animation: none !important;
       animation: none !important;
+      -webkit-transition: none !important;
+      transition: none !important;
+    }
+
+    /* Reference button transitions & hover effect (matches hero .arrow-btn) */
+    main section.about-area-four .arrow-btn,
+    main section.mern-hero-section .arrow-btn,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn {
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+      cursor: pointer;
+    }
+
+    main section.about-area-four .arrow-btn img,
+    main section.mern-hero-section .arrow-btn img,
+    main section.cta__area.feedback-experience .arrow-btn img,
+    main section#home-blog .arrow-btn img {
+      transition: transform 0.3s ease, filter 0.3s ease !important;
+    }
+
+    main section.about-area-four .arrow-btn svg,
+    main section.mern-hero-section .arrow-btn svg,
+    main section.cta__area.feedback-experience .arrow-btn svg,
+    main section#home-blog .arrow-btn svg {
+      transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease !important;
+    }
+
+    main section.about-area-four .arrow-btn i,
+    main section.mern-hero-section .arrow-btn i,
+    main section.cta__area.feedback-experience .arrow-btn i,
+    main section#home-blog .arrow-btn i {
+      transition: transform 0.3s ease, color 0.3s ease !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn,
+    main section.about-area-four a:focus-visible .arrow-btn,
+    main section.about-area-four .arrow-btn:hover,
+    main section.about-area-four .arrow-btn:focus-visible,
+    main section.mern-hero-section .arrow-btn:hover,
+    main section.mern-hero-section .arrow-btn:focus-visible,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:hover,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:focus-visible,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:hover,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:focus-visible {
+      background: var(--tg-theme-secondary, #ffc224) !important;
+      background-color: var(--tg-theme-secondary, #ffc224) !important;
+      color: var(--tg-heading-color, #161439) !important;
+      box-shadow: 0 0 0 0 var(--tg-common-color-blue, #050071) !important;
+      border-color: transparent !important;
+      transform: none !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn span,
+    main section.about-area-four a:focus-visible .arrow-btn span,
+    main section.about-area-four .arrow-btn:hover span,
+    main section.about-area-four .arrow-btn:focus-visible span,
+    main section.mern-hero-section .arrow-btn:hover span,
+    main section.mern-hero-section .arrow-btn:focus-visible span,
+    main section.cta__area.feedback-experience .arrow-btn:hover span,
+    main section.cta__area.feedback-experience .arrow-btn:focus-visible span,
+    main section#home-blog .arrow-btn:hover span,
+    main section#home-blog .arrow-btn:focus-visible span {
+      color: var(--tg-heading-color, #161439) !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn img,
+    main section.about-area-four a:focus-visible .arrow-btn img,
+    main section.about-area-four .arrow-btn:hover img,
+    main section.about-area-four .arrow-btn:focus-visible img,
+    main section.mern-hero-section .arrow-btn:hover img,
+    main section.mern-hero-section .arrow-btn:focus-visible img,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:hover img,
+    main section.cta__area.feedback-experience .tg-button-wrap .btn.arrow-btn:focus-visible img,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:hover img,
+    main section#home-blog .blog__post-bottom .btn.btn-two.arrow-btn:focus-visible img {
+      transform: translateX(4px) !important;
+      filter: brightness(0) !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn svg,
+    main section.about-area-four a:focus-visible .arrow-btn svg,
+    main section.about-area-four .arrow-btn:hover svg,
+    main section.about-area-four .arrow-btn:focus-visible svg,
+    main section.mern-hero-section .arrow-btn:hover svg,
+    main section.mern-hero-section .arrow-btn:focus-visible svg,
+    main section.cta__area.feedback-experience .arrow-btn:hover svg,
+    main section.cta__area.feedback-experience .arrow-btn:focus-visible svg,
+    main section#home-blog .arrow-btn:hover svg,
+    main section#home-blog .arrow-btn:focus-visible svg {
+      color: var(--tg-heading-color, #161439) !important;
+      transform: translateX(4px) !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn svg path,
+    main section.about-area-four a:focus-visible .arrow-btn svg path,
+    main section.about-area-four .arrow-btn:hover svg path,
+    main section.about-area-four .arrow-btn:focus-visible svg path,
+    main section.mern-hero-section .arrow-btn:hover svg path,
+    main section.mern-hero-section .arrow-btn:focus-visible svg path,
+    main section.cta__area.feedback-experience .arrow-btn:hover svg path,
+    main section.cta__area.feedback-experience .arrow-btn:focus-visible svg path,
+    main section#home-blog .arrow-btn:hover svg path,
+    main section#home-blog .arrow-btn:focus-visible svg path {
+      stroke: var(--tg-heading-color, #161439) !important;
+    }
+
+    main section.about-area-four a:hover .arrow-btn i,
+    main section.about-area-four a:focus-visible .arrow-btn i,
+    main section.about-area-four .arrow-btn:hover i,
+    main section.about-area-four .arrow-btn:focus-visible i,
+    main section.mern-hero-section .arrow-btn:hover i,
+    main section.mern-hero-section .arrow-btn:focus-visible i,
+    main section.cta__area.feedback-experience .arrow-btn:hover i,
+    main section.cta__area.feedback-experience .arrow-btn:focus-visible i,
+    main section#home-blog .arrow-btn:hover i,
+    main section#home-blog .arrow-btn:focus-visible i {
+      color: var(--tg-heading-color, #161439) !important;
+      transform: translateX(4px) !important;
+    }
+
+    main section.cta__area.feedback-experience .QR_parent_my img:hover {
+      transform: none !important;
+    }
+
+    main section#home-blog .shine__animate-link::before {
+      display: none !important;
+      content: none !important;
+    }
+
+    main section#home-blog .blog__post-item:hover {
+      filter: none !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    main section#home-blog .blog__post-content .title a:hover,
+    main section#home-blog .blog__post-item:hover .blog__post-content .title a {
+      color: var(--tg-heading-color, #161439) !important;
+      background-size: 0% 2px !important;
+    }
+
+    main section#home-blog .blog__post-meta .list-wrap li a:hover {
+      color: inherit !important;
     }

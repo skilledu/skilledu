@@ -2550,4 +2550,160 @@
         padding-right: 7px !important;
       }
     }
+
+    /* Exact Index Page (.features__area-two.bread_bg & .features__item-two)
+       section background, card styling & interactive behavior
+       scoped strictly to the two target sections on career-internship.html. */
+    .career-page .career-eligibility-area,
+    .career-page .why-choose-area {
+      background-color: transparent !important;
+      background-image: url("../img/banner/banner_bg.png") !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card,
+    .career-page .why-choose-area .advantage-box {
+      background: #f8fcff !important;
+      border: 1px solid #d4ecfc !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.04) !important;
+      filter: none !important;
+      transform: none !important;
+      padding: 32px 30px !important;
+      transition: all 0.3s ease-out 0s !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card::before,
+    .career-page .why-choose-area .advantage-box::before {
+      display: none !important;
+      animation: none !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card:hover,
+    .career-page .career-eligibility-area .eligibility-card:focus-within,
+    .career-page .career-eligibility-area .eligibility-card:active,
+    .career-page .why-choose-area .advantage-box:hover,
+    .career-page .why-choose-area .advantage-box:focus-within,
+    .career-page .why-choose-area .advantage-box:active {
+      background: #f8fcff !important;
+      transform: translateY(-4px) !important;
+      border-color: #93c5fd !important;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12) !important;
+      filter: none !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-icon,
+    .career-page .why-choose-area .adv-icon-wrap {
+      width: 64px !important;
+      height: 64px !important;
+      flex: 0 0 64px !important;
+      border-radius: 50% !important;
+      background: #e0f2fe !important;
+      border: 1px solid #bae6fd !important;
+      color: #0284c7 !important;
+      transform: none !important;
+      transition: all 0.3s ease-out 0s !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-icon i,
+    .career-page .why-choose-area .adv-icon-wrap i {
+      color: #0284c7 !important;
+      transition: all 0.3s ease-out 0s !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card:hover .eligibility-icon,
+    .career-page .career-eligibility-area .eligibility-card:active .eligibility-icon,
+    .career-page .career-eligibility-area .eligibility-card:focus-within .eligibility-icon,
+    .career-page .why-choose-area .advantage-box:hover .adv-icon-wrap,
+    .career-page .why-choose-area .advantage-box:active .adv-icon-wrap,
+    .career-page .why-choose-area .advantage-box:focus-within .adv-icon-wrap {
+      background: #0284c7 !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
+      transform: none !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card:hover .eligibility-icon i,
+    .career-page .career-eligibility-area .eligibility-card:active .eligibility-icon i,
+    .career-page .career-eligibility-area .eligibility-card:focus-within .eligibility-icon i,
+    .career-page .why-choose-area .advantage-box:hover .adv-icon-wrap i,
+    .career-page .why-choose-area .advantage-box:active .adv-icon-wrap i,
+    .career-page .why-choose-area .advantage-box:focus-within .adv-icon-wrap i {
+      color: #ffffff !important;
+    }
+
+    .career-page .career-eligibility-area .eligibility-card h3,
+    .career-page .career-eligibility-area .eligibility-card p,
+    .career-page .why-choose-area .advantage-box .adv-text h4,
+    .career-page .why-choose-area .advantage-box .adv-text p {
+      color: #111827 !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .career-page .career-eligibility-area .eligibility-card,
+      .career-page .why-choose-area .advantage-box {
+        padding: 24px 20px !important;
+        gap: 15px !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-icon,
+      .career-page .why-choose-area .adv-icon-wrap {
+        width: 52px !important;
+        height: 52px !important;
+        flex: 0 0 52px !important;
+      }
+    }
+
+    @media (hover: none) {
+      .career-page .career-eligibility-area .eligibility-card:hover,
+      .career-page .why-choose-area .advantage-box:hover {
+        transform: none !important;
+        border-color: #d4ecfc !important;
+        box-shadow: 0 4px 20px rgba(2, 132, 199, 0.04) !important;
+        filter: none !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-card:hover .eligibility-icon,
+      .career-page .why-choose-area .advantage-box:hover .adv-icon-wrap {
+        background: #e0f2fe !important;
+        border-color: #bae6fd !important;
+        color: #0284c7 !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-card:hover .eligibility-icon i,
+      .career-page .why-choose-area .advantage-box:hover .adv-icon-wrap i {
+        color: #0284c7 !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-card:active,
+      .career-page .why-choose-area .advantage-box:active {
+        transform: translateY(-4px) !important;
+        border-color: #93c5fd !important;
+        box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12) !important;
+        filter: none !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-card:active .eligibility-icon,
+      .career-page .why-choose-area .advantage-box:active .adv-icon-wrap {
+        background: #0284c7 !important;
+        border-color: #0284c7 !important;
+        color: #ffffff !important;
+      }
+
+      .career-page .career-eligibility-area .eligibility-card:active .eligibility-icon i,
+      .career-page .why-choose-area .advantage-box:active .adv-icon-wrap i {
+        color: #ffffff !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .career-page .career-eligibility-area .eligibility-card,
+      .career-page .why-choose-area .advantage-box,
+      .career-page .career-eligibility-area .eligibility-icon,
+      .career-page .why-choose-area .adv-icon-wrap,
+      .career-page .career-eligibility-area .eligibility-icon i,
+      .career-page .why-choose-area .adv-icon-wrap i {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
   
