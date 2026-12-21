@@ -52,7 +52,7 @@
       display: block;
     }
 
-    #our_courses .courses__item-thumb img[src*="Mern stack development img.png"] {
+    #our_courses .courses__item-thumb img[src*="Mern stack development img.jpg"] {
       object-position: 25% center;
     }
 

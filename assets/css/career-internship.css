@@ -1150,6 +1150,7 @@
       overflow-wrap: anywhere;
       word-break: break-all;
       line-height: 1.4;
+      -webkit-user-select: all;
       user-select: all;
     }
 

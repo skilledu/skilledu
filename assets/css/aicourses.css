@@ -1930,6 +1930,7 @@ section.fact__area {
 }
 
 .cta__area .tg-button-wrap .btn.arrow-btn {
+    -webkit-user-select: none;
     user-select: none;
     -moz-user-select: none;
     background: #0b66c3 !important;

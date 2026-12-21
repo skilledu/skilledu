@@ -621,35 +621,44 @@
         transition: transform 0.4s ease !important;
       }
 
-      #our_courses .courses__item-thumb img[src*="python ds img new.png"],
-      #our_courses .courses__item-thumb img[src*="Mern stack development img.png"],
-      #Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-      #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
-      #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.png"] {
+      #our_courses .courses__item-thumb img[src*="python ds img new.jpg"],
+      #our_courses .courses__item-thumb img[src*="Mern stack development img.jpg"],
+      #Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+      #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"],
+      #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"] {
         width: 100% !important;
         height: 100% !important;
         max-width: 100% !important;
-        aspect-ratio: 1.47 !important;
+        aspect-ratio: 1.46 / 1 !important;
         object-fit: cover !important;
-        object-position: center !important;
+        object-position: 5% center !important;
         display: block !important;
         border-radius: 7px !important;
         margin: 0 !important;
       }
 
-      #our_courses .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
-      #our_courses .courses__item-thumb:has(img[src*="python ds img new.png"]),
-      #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
-      #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.png"]) {
+      #our_courses .courses__item-thumb:has(img[src*="Mern stack development img.jpg"]),
+      #our_courses .courses__item-thumb:has(img[src*="python ds img new.jpg"]),
+      #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.jpg"]),
+      #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.jpg"]) {
         width: 100% !important;
       height: auto !important;
-      aspect-ratio: 1.47 !important;
+      aspect-ratio: 1.46 / 1 !important;
         border-radius: 7px !important;
         overflow: hidden !important;
       }
 
       #our_courses .courses__item:hover .courses__item-thumb img {
       transform: scale(1.05) !important;
+      }
+
+      #our_courses .courses__item:hover .courses__item-thumb img[src*="python ds img new.jpg"],
+      #our_courses .courses__item:hover .courses__item-thumb img[src*="Mern stack development img.jpg"],
+      #Full_Stack-tab-pane .courses__item:hover .courses__item-thumb img[src*="python ds img new.jpg"],
+      #Full_Stack-tab-pane .courses__item:hover .courses__item-thumb img[src*="Mern stack development img.jpg"],
+      #Programming-tab-pane .courses__item:hover .courses__item-thumb img[src*="python ds img new.jpg"] {
+        transform: scale(1.05) !important;
+        transform-origin: 10% center !important;
       }
 
       /* Card Content Flex Distribution */
@@ -1146,10 +1155,10 @@
         }
 
         #our_courses .courses__item-thumb,
-        #our_courses .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
-        #our_courses .courses__item-thumb:has(img[src*="python ds img new.png"]),
-        #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.png"]),
-        #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.png"]) {
+        #our_courses .courses__item-thumb:has(img[src*="Mern stack development img.jpg"]),
+        #our_courses .courses__item-thumb:has(img[src*="python ds img new.jpg"]),
+        #Full_Stack-tab-pane .courses__item-thumb:has(img[src*="Mern stack development img.jpg"]),
+        #Programming-tab-pane .courses__item-thumb:has(img[src*="python ds img new.jpg"]) {
           width: 100% !important;
           height: auto !important;
           aspect-ratio: 1.47 !important;
@@ -1160,16 +1169,16 @@
         }
 
         #our_courses .courses__item-thumb img,
-        #our_courses .courses__item-thumb img[src*="python ds img new.png"],
-        #our_courses .courses__item-thumb img[src*="Mern stack development img.png"],
-        #Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.png"],
-        #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.png"],
-        #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.png"] {
+        #our_courses .courses__item-thumb img[src*="python ds img new.jpg"],
+        #our_courses .courses__item-thumb img[src*="Mern stack development img.jpg"],
+        #Full_Stack-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"],
+        #Full_Stack-tab-pane .courses__item-thumb img[src*="Mern stack development img.jpg"],
+        #Programming-tab-pane .courses__item-thumb img[src*="python ds img new.jpg"] {
           width: 100% !important;
           height: 100% !important;
-          aspect-ratio: 1.47 !important;
+          aspect-ratio: 1.46 / 1 !important;
           object-fit: cover !important;
-          object-position: center !important;
+          object-position: 5% center !important;
           display: block !important;
         }
       }
@@ -1769,7 +1778,7 @@
     html,
     body {
       overflow-x: hidden !important;
-      max-width: 100vw !important;
+      max-width: 100% !important;
       scroll-behavior: smooth;
     }
 
