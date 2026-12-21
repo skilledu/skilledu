@@ -34,7 +34,6 @@
     #home-course-cta .btn:focus-visible svg path {
       stroke: #ffffff !important;
     }
-  
 
     /* Disable entrance, looping, card, and link animations strictly for the four
        static Index sections while preserving reference CTA button hover effects */

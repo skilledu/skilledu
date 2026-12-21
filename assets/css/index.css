@@ -47,6 +47,7 @@
       /* 3. Typography Scale */
       --tg-body-font-family: 'Inter', sans-serif;
       --tg-heading-font-family: 'Poppins', sans-serif;
+    }
 
       /* =========================================================
        8. UNIFIED MASTER COMPONENTS: ONE BUTTON & ONE CARD
@@ -1573,10 +1574,6 @@
         position: relative !important;
         z-index: 2 !important;
       }
-
-      position: relative;
-      z-index: 1;
-    }
 
     .webinar-header {
       margin-bottom: 32px !important;
