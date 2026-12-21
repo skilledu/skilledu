@@ -137,8 +137,33 @@
 
         }
 
+        #submit-btn img {
+            filter: brightness(0) invert(1) !important;
+            transition: transform 0.3s ease, filter 0.3s ease !important;
+        }
+
         #submit-btn svg {
             color: var(--tg-common-color-white) !important;
+            transition: transform 0.3s ease, stroke 0.3s ease, color 0.3s ease !important;
+        }
+
+        #submit-btn svg path {
+            stroke: var(--tg-common-color-white) !important;
+        }
+
+        #submit-btn:hover img,
+        #submit-btn:focus-visible img {
+            filter: brightness(0) !important;
+        }
+
+        #submit-btn:hover svg,
+        #submit-btn:focus-visible svg {
+            color: #000000 !important;
+        }
+
+        #submit-btn:hover svg path,
+        #submit-btn:focus-visible svg path {
+            stroke: #000000 !important;
         }
 
         /* Responsive Contact Us Map Sizing (Tablet & Mobile only; Desktop >= 1200px unchanged) */
