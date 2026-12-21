@@ -396,22 +396,18 @@ header .fa-facebook-f::before {
 /* 4. Sticky Scroll Behavior & Animation */
 @-webkit-keyframes globalMobileStickySlideDown {
   0% {
-    opacity: 0;
     top: -68px;
   }
   100% {
-    opacity: 1;
     top: 0;
   }
 }
 
 @keyframes globalMobileStickySlideDown {
   0% {
-    opacity: 0;
     top: -68px;
   }
   100% {
-    opacity: 1;
     top: 0;
   }
 }
@@ -670,11 +666,20 @@ header .fa-facebook-f::before {
     background: #ffffff !important;
     -webkit-transform: none !important;
     transform: none !important;
-    will-change: top, opacity;
+    will-change: top;
     -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
     box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
     -webkit-animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running globalMobileStickySlideDown !important;
     animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running globalMobileStickySlideDown !important;
+  }
+
+  body.mobile-menu-visible #sticky-header.tg-header__area,
+  body.mobile-menu-visible #sticky-header.tg-header__area.sticky-menu {
+    -webkit-animation: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
   }
 
   #header-fixed-height.active-height {

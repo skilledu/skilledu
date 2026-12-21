@@ -111,18 +111,34 @@ if ($('.tgmobile__menu').length) {
 =============================================*/
 var $stickyHeader = $("#sticky-header");
 var $stickyHeaderSpacer = $("#header-fixed-height");
+var $scrollTopTarget = $('.scroll-to-target');
+var lastStickyState = null;
 
-$(window).on('scroll', function () {
+function isMobileOrTabletViewport() {
+	return window.matchMedia ? window.matchMedia('(max-width: 1199.98px)').matches : window.innerWidth <= 1199.98;
+}
+
+function updateStickyHeaderState() {
 	var scroll = $(window).scrollTop();
-	if (scroll < 245) {
-		$stickyHeader.removeClass("sticky-menu");
-		$('.scroll-to-target').removeClass('open');
-		$stickyHeaderSpacer.removeClass("active-height");
-	} else {
-		$stickyHeader.addClass("sticky-menu");
-		$('.scroll-to-target').addClass('open');
-		$stickyHeaderSpacer.addClass("active-height");
+	var shouldStick = scroll >= 245;
+
+	$scrollTopTarget.toggleClass('open', shouldStick);
+
+	if (isMobileOrTabletViewport() && document.body.classList.contains('mobile-menu-visible')) {
+		return;
 	}
+
+	if (lastStickyState !== shouldStick) {
+		lastStickyState = shouldStick;
+		$stickyHeader.toggleClass("sticky-menu", shouldStick);
+		$stickyHeaderSpacer.toggleClass("active-height", shouldStick);
+	}
+}
+
+$(window).on('scroll', updateStickyHeaderState);
+
+$('.tgmobile__menu-backdrop, .tgmobile__menu .close-btn').on('click', function () {
+	updateStickyHeaderState();
 });
 
 
