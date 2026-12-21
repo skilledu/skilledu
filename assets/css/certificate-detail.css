@@ -4,6 +4,11 @@
         --tg-heading-font-family: 'Poppins', sans-serif;
     }
 
+    body #sticky-header .logo img,
+    body .tgmobile__menu .nav-logo img {
+        aspect-ratio: 1809 / 537;
+    }
+
     .tg-header__top,
     .tg-header__top-info,
     .tg-header__top-info li,
@@ -333,5 +338,64 @@
             margin-top: 10px;
             display: flex;
         }
+    }
+
+    /* ===== Breadcrumb shapes animation (matching About page) ===== */
+    .breadcrumb__shape-wrap img {
+        opacity: 1 !important;
+        transition: none !important;
+        will-change: transform;
+    }
+
+    .breadcrumb__shape-wrap img:nth-child(1) {
+        animation: bcFloat 3s ease-in-out infinite !important;
+    }
+
+    .breadcrumb__shape-wrap img:nth-child(2) {
+        animation: bcInLeft 1s ease-out 0.3s both,
+                   bcFloat 4s ease-in-out 1.3s infinite !important;
+    }
+
+    .breadcrumb__shape-wrap img:nth-child(3) {
+        animation: bcInUp 1s ease-out 0.4s both,
+                   bcFloat 3.5s ease-in-out 1.4s infinite !important;
+    }
+
+    .breadcrumb__shape-wrap img:nth-child(4) {
+        animation: bcInDown 1s ease-out 0.4s both,
+                   bcSpin 6s ease-in-out 1.4s infinite alternate !important;
+    }
+
+    .breadcrumb__shape-wrap img:nth-child(5) {
+        animation: bcInRight 1.2s ease-out 0.4s both !important;
+    }
+
+    @keyframes bcFloat {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-18px); }
+    }
+    @keyframes bcSpin {
+        0%   { transform: rotate(-12deg) scale(1); }
+        100% { transform: rotate(12deg) scale(1.1); }
+    }
+    @keyframes bcInLeft {
+        from { opacity: 0; transform: translateX(-80px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes bcInRight {
+        from { opacity: 0; transform: translateX(80px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes bcInUp {
+        from { opacity: 0; transform: translateY(60px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bcInDown {
+        from { opacity: 0; transform: translateY(-60px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .breadcrumb__shape-wrap img { animation: none !important; }
     }
 
