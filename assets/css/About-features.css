@@ -1,0 +1,129 @@
+/* About page: "Start Your Learning Journey Today!" features section */
+.features__area {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 0 110px !important;
+  background:
+    radial-gradient(ellipse 55% 75% at 12% 108%, rgba(86, 84, 194, 0.55) 0%, rgba(86, 84, 194, 0) 65%),
+    linear-gradient(135deg, #2f2c7b 0%, #2b2873 50%, #262368 100%) !important;
+}
+
+.features__area .section__title.white-title .sub-title {
+  display: inline-block;
+  margin: 0 0 16px !important;
+  padding: 8px 22px !important;
+  border: 0 !important;
+  border-radius: 30px !important;
+  background: #5b57d9 !important;
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.4 !important;
+  text-transform: none !important;
+}
+
+.features__area .section__title.white-title .title {
+  margin: 0;
+  color: #ffffff !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.4px;
+  text-transform: none;
+}
+
+.features__area .section__title.white-title p {
+  margin: 14px 0 0;
+  color: #c9c6e8 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.features__area .features__item {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.features__area .features__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 106px;
+  min-height: 0;
+  margin-bottom: 22px;
+}
+
+.features__area .features__icon img {
+  display: block;
+  width: auto;
+  height: 104px;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.features__area .features__content .title {
+  margin: 0 0 10px;
+  color: #ffffff !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.features__area .features__content p {
+  max-width: 290px;
+  margin: 0 auto;
+  color: #bcb9df !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+@media (max-width: 991.98px) {
+  .features__area {
+    padding: 80px 0 60px !important;
+  }
+
+  .features__area .features__item {
+    margin-bottom: 26px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .features__area .section__title.white-title .title {
+    font-size: 28px;
+  }
+
+  .features__area .section__title.white-title p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .features__area {
+    padding: 64px 0 44px !important;
+  }
+
+  .features__area .features__icon {
+    height: 92px;
+  }
+
+  .features__area .features__icon img {
+    height: 90px;
+  }
+
+  .features__area .features__content .title {
+    font-size: 19px;
+  }
+
+  .features__area .features__content p {
+    font-size: 15px;
+  }
+}
