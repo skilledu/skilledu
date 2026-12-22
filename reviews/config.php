@@ -7,15 +7,17 @@
  * or add a rule in .htaccess to block direct access to *.php config files.
  */
 
+require_once dirname(__DIR__) . '/config/env.php';
+
 return [
 
     // ---- Ollama Cloud settings ----
-    'ollama_api_key' => 'bq-a1b2c3d4e5f6g7h8i9j0k',
-    'ollama_base_url' => 'https://llm.bulqai.com',
+    'ollama_api_key' => skilledu_env('OLLAMA_API_KEY', ''),
+    'ollama_base_url' => skilledu_env('OLLAMA_BASE_URL', 'https://llm.bulqai.com'),
 
     // Model name — VERIFY this in your Ollama Cloud dashboard.
     // Common valid cloud tags look like "gemma:7b" or "gemma2".
-    'ollama_model' => 'bulqai-gen',
+    'ollama_model' => skilledu_env('OLLAMA_MODEL', 'bulqai-gen'),
 
     // ---- Business settings ----
     'business_name' => 'Skilled.U - Best AI & Coding Institute in Ujjain',

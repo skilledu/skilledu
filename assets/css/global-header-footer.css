@@ -477,7 +477,7 @@ header .fa-facebook-f::before {
   width: 140px;
   max-width: 100% !important;
   height: auto !important;
-  aspect-ratio: 450 / 147;
+  aspect-ratio: 1809 / 537;
   object-fit: contain;
 }
 
@@ -726,7 +726,7 @@ header .fa-facebook-f::before {
     max-width: 100% !important;
     height: auto !important;
     max-height: none !important;
-    aspect-ratio: 450 / 147;
+    aspect-ratio: 1809 / 537;
     object-fit: contain;
     margin-left: 0 !important;
   }
@@ -994,6 +994,7 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
 
 .footer__map-wrapper {
   width: 100%;
+  max-width: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -1002,6 +1003,7 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
 .footer__map-wrapper iframe {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 175px;
   border: 0;
 }
@@ -1092,8 +1094,17 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
     gap: 10px !important;
   }
 
+  .footer__map-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
   .footer__map-wrapper iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
     height: 160px !important;
+    border: 0;
   }
 
   .footer__bottom {

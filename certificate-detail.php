@@ -1,16 +1,10 @@
 <?php
 
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 
 mysqli_report(MYSQLI_REPORT_OFF);
-
-// Database Credentials (Local Development)
-$host     = 'localhost';                  // Local DB Host
-$username = 'root';                       // Local DB User
-$password = '';                           // Local DB Password (empty)
-$dbname   = 'skilledu_dummy';             // Local DB Name
 
 // Initialize variables
 $certificate_id = '';
@@ -18,7 +12,9 @@ $certificate_data = null;
 $error_message = '';
 $pdf_missing_message = '';
 
-$conn = @new mysqli($host, $username, $password, $dbname);
+require_once __DIR__ . '/config/db.php';
+
+$conn = skilledu_db_connect();
 
 if ($conn->connect_errno) {
     error_log("Database Connection Failed: " . $conn->connect_error);
