@@ -3567,6 +3567,16 @@ img {
       object-position: center 20%;
     }
 
+    @media (min-width: 768px) {
+      :where(html.ceremony-page) #gallery-c2>.ceremony-card .ceremony-card__img[src*="DSC_8040.webp"] {
+        object-position: center 5%;
+      }
+
+      :where(html.ceremony-page) #gallery-c2>.ceremony-card .ceremony-card__img[src*="DSC_8254.webp"] {
+        object-position: center 2%;
+      }
+    }
+
     :where(html.ceremony-page) #gallery-c2>.ceremony-card:first-child {
       grid-column: span 2;
       grid-row: span 2;

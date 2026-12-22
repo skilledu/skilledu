@@ -80,6 +80,139 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
   <link rel="stylesheet" href="assets/css/global-header-footer.css" />
   <link rel="stylesheet" href="assets/css/AI-Courses-inline.css">
+  <!-- Additional scoped styles: Lightbox background & gallery cursor refinements only -->
+  <style id="ceremony-lightbox-cursor-refinement">
+    /* 1. Transparent frosted-glass lightbox backdrop matching Skilled.U light palette */
+    html.ceremony-page .mfp-bg {
+      background: rgba(247, 247, 249, 0.80);
+      opacity: 1;
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+
+    /* Clean floating elevation for opened photo (replaces harsh dark gray frame shadow) */
+    html.ceremony-page .mfp-figure::after {
+      background: transparent;
+      box-shadow: 0 20px 54px rgba(22, 20, 57, 0.18), 0 4px 14px rgba(22, 20, 57, 0.08);
+    }
+
+    /* Accessible contrast for lightbox controls, caption & counter on light glass overlay */
+    html.ceremony-page .mfp-image-holder .mfp-close,
+    html.ceremony-page .mfp-iframe-holder .mfp-close {
+      color: #161439;
+      opacity: 0.82;
+    }
+
+    html.ceremony-page .mfp-image-holder .mfp-close:hover {
+      color: #0b66c3;
+      opacity: 1;
+    }
+
+    html.ceremony-page .mfp-title {
+      color: #161439;
+      font-weight: 500;
+    }
+
+    html.ceremony-page .mfp-counter {
+      color: #6D6C80;
+    }
+
+    html.ceremony-page .mfp-arrow {
+      opacity: 0.78;
+    }
+
+    html.ceremony-page .mfp-arrow:hover,
+    html.ceremony-page .mfp-arrow:focus {
+      opacity: 1;
+    }
+
+    html.ceremony-page .mfp-arrow-left::after {
+      border-right-color: #0b66c3;
+    }
+
+    html.ceremony-page .mfp-arrow-left::before {
+      border-right-color: rgba(255, 255, 255, 0.92);
+    }
+
+    html.ceremony-page .mfp-arrow-right::after {
+      border-left-color: #0b66c3;
+    }
+
+    html.ceremony-page .mfp-arrow-right::before {
+      border-left-color: rgba(255, 255, 255, 0.92);
+    }
+
+    html.ceremony-page .mfp-preloader,
+    html.ceremony-page .mfp-preloader a {
+      color: #161439;
+    }
+
+    @media screen and (max-width: 800px) and (orientation: landscape),
+           screen and (max-height: 300px) {
+      html.ceremony-page .mfp-img-mobile .mfp-bottom-bar,
+      html.ceremony-page .mfp-img-mobile .mfp-close {
+        background: rgba(247, 247, 249, 0.92);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+
+      html.ceremony-page .mfp-img-mobile .mfp-close {
+        color: #161439;
+      }
+
+      html.ceremony-page .mfp-img-mobile .mfp-figure small {
+        color: #6D6C80;
+      }
+    }
+
+    /* 2. Match exact SkilledU custom cursor (.cb-cursor from tg-cursor.css + native pointer) */
+    html.ceremony-page .ceremony-showcase-gallery .ceremony-card,
+    html.ceremony-page .ceremony-showcase-gallery .ceremony-card__inner,
+    html.ceremony-page .ceremony-showcase-gallery .ceremony-card__img {
+      cursor: pointer;
+    }
+
+    /* Keep SkilledU .cb-cursor cleanly visible without Magnific Popup zoom-out glass icon */
+    html.ceremony-page.mfp-zoom-out-cur,
+    html.ceremony-page.mfp-zoom-out-cur .mfp-container {
+      cursor: default;
+    }
+
+    html.ceremony-page.mfp-zoom-out-cur .mfp-gallery .mfp-image-holder .mfp-figure,
+    html.ceremony-page.mfp-zoom-out-cur .mfp-gallery .mfp-image-holder img.mfp-img,
+    html.ceremony-page.mfp-zoom-out-cur .mfp-image-holder .mfp-close,
+    html.ceremony-page.mfp-zoom-out-cur .mfp-arrow {
+      cursor: pointer;
+    }
+
+    html.ceremony-page.mfp-zoom-out-cur .mfp-bottom-bar {
+      cursor: auto;
+    }
+
+    /* Modern Skilled.U expand badge icon (replaces yellow magnifying glass) */
+    html.ceremony-page .ceremony-card__zoom {
+      background: #0b66c3;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(11, 102, 195, 0.35);
+    }
+
+    html.ceremony-page .ceremony-card:hover .ceremony-card__zoom {
+      background: #0959a9;
+      transform: scale(1.08);
+    }
+
+    /* Targeted framing fixes for swapped Ceremony 2 portrait photos (desktop/tablet only) */
+    @media (min-width: 768px) {
+      html.ceremony-page #gallery-c2 > .ceremony-card .ceremony-card__img[src*="updated/DSC_8078.webp"] {
+        object-position: center 30%;
+      }
+
+      html.ceremony-page #gallery-c2 > .ceremony-card .ceremony-card__img[src*="updated/DSC_7888.webp"] {
+        object-position: center 18%;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -319,7 +452,7 @@
                       fetchpriority="high" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Ceremony Keynote</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -333,7 +466,7 @@
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Stage Honor</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -346,7 +479,7 @@
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Excellence</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -359,7 +492,7 @@
                       width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Merit Award</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -373,7 +506,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Achievement</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -387,7 +520,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Distinction</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -401,7 +534,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Certified</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -415,7 +548,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Faculty Honors</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -429,7 +562,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Milestone</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -443,7 +576,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Stage Merit</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -457,7 +590,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Graduation</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -471,7 +604,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Student Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -485,7 +618,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Celebration</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -500,240 +633,338 @@
                       aria-hidden="true"></i></span>
                   <h3 class="ceremony-section-header__title">Celebration of Success</h3>
                 </div>
-                <span class="ceremony-section-header__count">17 Photos</span>
+                <span class="ceremony-section-header__count">24 Photos</span>
               </div>
 
               <div id="gallery-c2" class="ceremony-gallery-container ceremony-gallery-grid">
-                <a href="assets/img/ceremony2/DSC_8188.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8187_edited.webp" class="ceremony-card popup-image"
                   title="Institute Certificate Ceremony - Stage Award Highlight" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner"> <img class="ceremony-card__img"
-                      src="assets/img/ceremony2/DSC_8188.webp"
+                      src="assets/img/ceremony2/updated/DSC_8187_edited.webp"
                       alt="Featured certificate distribution ceremony highlight on main stage" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Featured Stage</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_7986.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_7836.webp" class="ceremony-card popup-image"
                   title="Student Achievement Ceremony - Milestone Honor" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner"> <img class="ceremony-card__img"
-                      src="assets/img/ceremony2/DSC_7986.webp"
+                      src="assets/img/ceremony2/updated/DSC_7836.webp"
                       alt="Proud student receiving verified career certification credential on stage" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Milestone Honor</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8124.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8048.webp" class="ceremony-card popup-image"
                   title="Academic Achievement - Industry Readiness Certificate" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner"> <img class="ceremony-card__img"
-                      src="assets/img/ceremony2/DSC_8124.webp"
+                      src="assets/img/ceremony2/updated/DSC_8048.webp"
                       alt="Student receiving industry readiness certificate from institute mentor" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Certified</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8110.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8095.webp" class="ceremony-card popup-image"
                   title="Student Recognition - Live Capstone Merit" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner"> <img class="ceremony-card__img"
-                      src="assets/img/ceremony2/DSC_8110.webp"
+                      src="assets/img/ceremony2/updated/DSC_8095.webp"
                       alt="Outstanding capstone project merit certificate presented to student achiever" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Capstone Merit</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8254.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8110.webp" class="ceremony-card popup-image"
                   title="Certificate Award Ceremony - Student Anchors & Hosts" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8254.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8110.webp"
                       alt="Student hosts inaugurating the certificate distribution ceremony from the stage"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Stage Hosts</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_7907.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8078.webp" class="ceremony-card popup-image"
                   title="Institute Certificate Ceremony - Convocation Stage" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7907.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8078.webp"
                       alt="Inaugural convocation stage at the institute certificate distribution ceremony"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Inaugural Stage</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_7968.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_7898.webp" class="ceremony-card popup-image"
                   title="Faculty Mentorship Honor - Certificate Award Presentation" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7968.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_7898.webp"
                       alt="Mentor felicitating achiever with course completion certificate" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Mentorship</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_7984.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_7933.webp" class="ceremony-card popup-image"
                   title="Student Merit Distinction - Professional Certification" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7984.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_7933.webp"
                       alt="Student receiving official certificate from lead institute mentor" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Student Merit</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8006.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8166.webp" class="ceremony-card popup-image"
                   title="Academic Distinction - Practical Training Certificate" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8006.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8166.webp"
                       alt="Proud certificate holder recognized for practical project mastery" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Distinction</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8036.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8039.webp" class="ceremony-card popup-image"
                   title="Capstone Excellence Award - Institute Certificate Event" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8036.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8039.webp"
                       alt="Student recognized for outstanding project capstone delivery" loading="lazy" decoding="async"
                       width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8048.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8040.webp" class="ceremony-card popup-image"
                   title="Student Recognition - Career Skill Certification" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8048.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8040.webp"
                       alt="Student receiving career skill certificate from faculty mentor" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Skill Merit</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8078.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8043.webp" class="ceremony-card popup-image"
                   title="Institute Event Gallery - Faculty Mentorship Honor" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8078.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8043.webp"
                       alt="Faculty mentors congratulating students on certificate conferral" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Mentorship</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8090 - Copy.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8055.webp" class="ceremony-card popup-image"
                   title="Certificate Ceremony - Grand Milestone Celebration" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8090 - Copy.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8055.webp"
                       alt="Grand celebration honoring students receiving completion certificates" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Celebration</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8062.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8072.webp" class="ceremony-card popup-image"
                   title="Leadership Recognition - Certificate Ceremony Gala" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8062.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8072.webp"
                       alt="Faculty and student leaders on ceremony stage" loading="lazy" decoding="async" width="1600"
                       height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Leadership</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_7993.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8073.webp" class="ceremony-card popup-image"
                   title="Career Acceleration Award - Certificate Presentation" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7993.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8073.webp"
                       alt="Student receiving professional career readiness credential" loading="lazy" decoding="async"
                       width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Career Ready</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8066.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_7888.webp" class="ceremony-card popup-image"
                   title="Academic Milestone - Student Certification Honor" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8066.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_7888.webp"
                       alt="Student felicitated on stage during certificate award ceremony" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Achievement</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/DSC_8117.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/updated/DSC_8087.webp" class="ceremony-card popup-image"
                   title="Institute Certificate Award - Academic Distinction" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8117.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8087.webp"
                       alt="Mentors congratulating graduate on receiving course certificate" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Excellence</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8092.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 18" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8092.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 18" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8105.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 19" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8105.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 19" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8106.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 20" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8106.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 20" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8117.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 21" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8117.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 21" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8123.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 22" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8123.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 22" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_7948.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 23" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_7948.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 23" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="assets/img/ceremony2/updated/DSC_8172.webp" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 24" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8172.webp"
+                      alt="Celebration of Success certificate distribution ceremony photo 24" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -761,7 +992,7 @@
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Saraswati Vandana</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -774,7 +1005,7 @@
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Project Showcase</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -788,7 +1019,7 @@
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Ceremony Launch</span> <span
-                          class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                          class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -801,7 +1032,7 @@
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption"> <span class="ceremony-card__tag">Certificate Award</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -815,7 +1046,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Student Group</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -829,7 +1060,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -844,7 +1075,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Stage Hosts</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -858,7 +1089,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Frontend Merit</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -872,7 +1103,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -886,7 +1117,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Audience Gathering</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -900,7 +1131,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Faculty Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -914,7 +1145,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Ceremony Anchor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -928,7 +1159,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -942,7 +1173,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Academic Merit</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -956,7 +1187,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Podium Host</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -970,7 +1201,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -984,7 +1215,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Student Gathering</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -998,7 +1229,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Guest Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1012,7 +1243,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Ceremony Emblem</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1026,7 +1257,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1040,7 +1271,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Founder Keynote</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1054,7 +1285,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Dignitary Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1068,7 +1299,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Mentors Trio</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1082,7 +1313,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Project Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1096,7 +1327,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Mentor Honor</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1110,7 +1341,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Tech Quiz</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1124,7 +1355,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Faculty Recognition</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1138,7 +1369,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Audience Interaction</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1152,7 +1383,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Special Guest</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1166,7 +1397,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Stage Host</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1180,7 +1411,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Graduate Award</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1194,7 +1425,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">App Showcase</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1208,7 +1439,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Graduate Cohort</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1223,7 +1454,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Faculty Felicitation</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1237,7 +1468,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Platform Demo</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1253,7 +1484,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Closing Anchors</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
@@ -1268,7 +1499,7 @@
                     <div class="ceremony-card__overlay">
                       <div class="ceremony-card__caption">
                         <span class="ceremony-card__tag">Grand Convocation</span>
-                        <span class="ceremony-card__zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
                       </div>
                     </div>
                   </div>
