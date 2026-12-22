@@ -2,8 +2,8 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 
-# Block direct HTTP access to .env files
-<FilesMatch "^\.env">
+# Block direct HTTP access to .env, log, and leftover temp files
+<FilesMatch "(^\.env|\.log$|^cert_log\.txt$|^tatus$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

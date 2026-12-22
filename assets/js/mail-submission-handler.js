@@ -84,19 +84,27 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             if (!response.ok || !data || !data.ok) {
-                throw new Error((data && data.error) ? data.error : ('Server error (HTTP ' + response.status + ')'));
+                const technicalError = (data && data.error) ? data.error : ('HTTP ' + response.status);
+                console.error('Contact form server error:', { status: response.status, error: technicalError });
+
+                let userMessage = "We're unable to submit your message right now. Please try again later.";
+                if (response.status === 400 && data && data.error) {
+                    userMessage = data.error;
+                }
+                showResponse('error', userMessage);
+                return;
             }
 
             const whatsappUrl = buildWhatsAppUrl(payload.name, payload.message);
             contactForm.reset();
-            showResponse('success', 'Thank you! Your message has been sent. Redirecting to WhatsApp...');
+            showResponse('success', 'Thank you! Your message has been submitted successfully.');
 
             setTimeout(function () {
                 window.location.href = whatsappUrl;
             }, 800);
         } catch (error) {
             console.error('Contact form submission failed:', error);
-            showResponse('error', error && error.message ? error.message : 'Failed to send message. Please try again.');
+            showResponse('error', "We're unable to submit your message right now. Please try again later.");
         } finally {
             setLoading(false);
         }

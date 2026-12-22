@@ -135,26 +135,60 @@
                 ? "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4"
                 : (latestBlogs.length === 1 ? "col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6" : "col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3 col-xxl-3"));
 
-            col.innerHTML = `
-              <article class="blog__post-item shine__animate-item" onclick="if(!event.target.closest('a')) window.location.href='${blog.url}';">
-                <div class="blog__post-thumb">
-                  <a href="${blog.url}" class="shine__animate-link">
-                    <img src="${blog.image}" alt="${blog.alt}">
-                  </a>
-                </div>
-                <div class="blog__post-content">
-                  <div class="blog__post-meta">
-                    <ul class="list-wrap">
-                      <li><i class="flaticon-calendar"></i> ${blog.date}</li>
-                      <li><i class="flaticon-user-1"></i> by <a href="${blog.url}">${blog.author}</a></li>
-                    </ul>
-                  </div>
-                  <h3 class="title">
-                    <a href="${blog.url}">${blog.title}</a>
-                  </h3>
-                </div>
-              </article>
-            `;
+            const article = document.createElement("article");
+            article.className = "blog__post-item shine__animate-item";
+
+            const thumb = document.createElement("div");
+            thumb.className = "blog__post-thumb";
+            const thumbLink = document.createElement("a");
+            thumbLink.href = String(blog.url || "#");
+            thumbLink.className = "shine__animate-link";
+            const img = document.createElement("img");
+            img.src = String(blog.image || "");
+            img.alt = String(blog.alt || "");
+            thumbLink.appendChild(img);
+            thumb.appendChild(thumbLink);
+
+            const content = document.createElement("div");
+            content.className = "blog__post-content";
+
+            const meta = document.createElement("div");
+            meta.className = "blog__post-meta";
+            const ul = document.createElement("ul");
+            ul.className = "list-wrap";
+
+            const dateLi = document.createElement("li");
+            const dateIcon = document.createElement("i");
+            dateIcon.className = "flaticon-calendar";
+            dateLi.appendChild(dateIcon);
+            dateLi.appendChild(document.createTextNode(" " + String(blog.date || "")));
+
+            const authorLi = document.createElement("li");
+            const authorIcon = document.createElement("i");
+            authorIcon.className = "flaticon-user-1";
+            authorLi.appendChild(authorIcon);
+            authorLi.appendChild(document.createTextNode(" by "));
+            const authorLink = document.createElement("a");
+            authorLink.href = String(blog.url || "#");
+            authorLink.textContent = String(blog.author || "");
+            authorLi.appendChild(authorLink);
+
+            ul.appendChild(dateLi);
+            ul.appendChild(authorLi);
+            meta.appendChild(ul);
+
+            const titleEl = document.createElement("h3");
+            titleEl.className = "title";
+            const titleLink = document.createElement("a");
+            titleLink.href = String(blog.url || "#");
+            titleLink.textContent = String(blog.title || "");
+            titleEl.appendChild(titleLink);
+
+            content.appendChild(meta);
+            content.appendChild(titleEl);
+            article.appendChild(thumb);
+            article.appendChild(content);
+            col.appendChild(article);
             grid.appendChild(col);
           });
         }

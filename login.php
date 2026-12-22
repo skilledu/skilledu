@@ -2,13 +2,9 @@
 
 session_start();
 
-$host = 'localhost';
-$username = 'root';  // Database username
-$password = '';  // Database password
-$dbname = 'skilledu_dummy';    // Your database name
+require_once __DIR__ . '/config/db.php';
 
-
-$conn = new mysqli($host, $username, $password, $dbname);
+$conn = skilledu_db_connect();
 
 $errorMessage = '';  // Initialize error message
 $passwordError = ''; // Initialize password error message
@@ -186,7 +182,7 @@ $conn->close();
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo"
                       style="margin-left: 20px;" decoding="async" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
@@ -229,7 +225,7 @@ $conn->close();
                 <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo"
                       decoding="async" /></a>
                 </div>
                 <div class="tgmobile__menu-outer">
