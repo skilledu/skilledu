@@ -4,23 +4,21 @@ error_reporting(0);  // Disable error reporting
 ini_set('display_errors', 0);  // Hide errors
 include('auth.php');
 
-// Include SweetAlert2 library from CDN (above your script)
-echo '<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script>';
+// Helper to render a valid HTML shell for SweetAlert2 responses (no raw script before DOCTYPE)
+function skilledu_render_swal(string $scriptBody): void
+{
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skilled.U</title><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script></head><body><script>' . $scriptBody . '</script></body></html>';
+    exit();
+}
 
-// Database connection (replace with your actual connection details)
-$host = 'localhost'; // Database host
-$username = 'root';  // Database username
-$password = '';  // Database password
-$dbname = 'skilledu_dummy';    // Your database name
+require_once __DIR__ . '/config/db.php';
 
-
-$conn = new mysqli($host, $username, $password, $dbname);
+$conn = skilledu_db_connect();
 
 // Check for connection errors
 if ($conn->connect_error) {
     // Show SweetAlert2 error message and stop execution
-    echo '<script>
-    window.onload = function() {
+    skilledu_render_swal('window.onload = function() {
         Swal.fire({
             toast: true,
             icon: "error",
@@ -32,23 +30,26 @@ if ($conn->connect_error) {
         }).then(function() {
             window.location.href = "certificate-form.php"; // Redirect to the form page
         });
-    }
-</script>
-';
-    exit(); // Stop further execution after showing the alert
+    }');
 }
 
 // Handle the form data after it's posted
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Sanitize input to prevent SQL injection
-    $certificate_number = mysqli_real_escape_string($conn, $_POST['certificate_number']);
- $check_sql = "SELECT * FROM certifications WHERE certificate_id = '$certificate_number'";
-    $result = $conn->query($check_sql);
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    // Safely read certificate number and check duplicate via prepared statement
+    $certificate_number = trim((string)($_POST['certificate_number'] ?? ''));
+    $check_stmt = $conn->prepare("SELECT certificate_id FROM certifications WHERE certificate_id = ?");
+    $duplicate_exists = false;
+    if ($check_stmt) {
+        $check_stmt->bind_param("s", $certificate_number);
+        $check_stmt->execute();
+        $result = $check_stmt->get_result();
+        $duplicate_exists = ($result && $result->num_rows > 0);
+        $check_stmt->close();
+    }
 
-    if ($result->num_rows > 0) {
+    if ($certificate_number === '' || $duplicate_exists) {
         // Certificate ID already exists, show error message and stop execution
-        echo '<script>
-    window.onload = function() {
+        skilledu_render_swal('window.onload = function() {
         Swal.fire({
             toast: true,
             icon: "error",
@@ -60,9 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }).then(function() {
             window.location.href = "certificate-form.php"; // Redirect to the form page
         });
-    }
-</script>';
-        exit(); // Stop further execution after showing the alert
+    }');
     }
     // Handle file upload
     if (isset($_FILES['certificate']) && $_FILES['certificate']['error'] == 0) {
@@ -79,12 +78,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         // Specify the directory to store uploaded files
         $upload_dir = 'uploads/';  // Relative path to the uploads folder
-        $upload_path = $upload_dir . basename($file_name);
 
         // Check if the upload directory exists
         if (!is_dir($upload_dir)) {
-            mkdir($upload_dir, 0777, true);  // Create the directory if it doesn't exist
+            mkdir($upload_dir, 0755, true);  // Create the directory with safe permissions
         }
+
+        // Validate PDF extension, MIME type, and file size (max 5 MB)
+        $ext = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $file_type = $finfo->file($file_tmp);
+        if ($ext !== 'pdf' || $file_type !== 'application/pdf' || $file_size <= 0 || $file_size > 5 * 1024 * 1024) {
+            skilledu_render_swal('window.onload = function() {
+        Swal.fire({
+            toast: true,
+            icon: "error",
+            title: "Only valid PDF files up to 5 MB are allowed.",
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 2500,
+            timerProgressBar: true
+        }).then(function() {
+            window.location.href = "certificate-form.php";
+        });
+    }');
+        }
+
+        // Generate a random filename to prevent overwrite and path traversal
+        $safe_name = bin2hex(random_bytes(16)) . '.pdf';
+        $upload_path = $upload_dir . $safe_name;
 
         // Debugging: Print out the temporary and final paths
         // echo 'Temporary File: ' . $file_tmp . '<br>';
@@ -96,15 +118,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $relative_path = $upload_path;
             // print_r($relative_path);  // Debugging: Check the path
 
-            // Prepare the SQL query to insert the data (certificate_number and file path)
-            $sql = "INSERT INTO certifications (pdf, certificate_id, status)
-                    VALUES ('$relative_path', '$certificate_number', 1)";
+            // Prepare the SQL query to insert the data using a prepared statement
+            $insert_stmt = $conn->prepare("INSERT INTO certifications (pdf, certificate_id, status) VALUES (?, ?, 1)");
+            $insert_ok = false;
+            if ($insert_stmt) {
+                $insert_stmt->bind_param("ss", $relative_path, $certificate_number);
+                $insert_ok = $insert_stmt->execute();
+                if (!$insert_ok) {
+                    error_log('Certificate insert failed: ' . $insert_stmt->error);
+                }
+                $insert_stmt->close();
+            } else {
+                error_log('Certificate insert prepare failed: ' . $conn->error);
+            }
 
             // Execute the query and check for success
-            if ($conn->query($sql) === TRUE) {
+            if ($insert_ok) {
                 // Success: Show SweetAlert2 success message and redirect
-                echo '<script>
-    window.onload = function() {
+                skilledu_render_swal('window.onload = function() {
         Swal.fire({
             toast: true,
             icon: "success",
@@ -116,37 +147,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }).then(function() {
             window.location.href = "certificate-form.php"; // Redirect to another page or the same form page
         });
-    }
-</script>';
-                exit(); // Stop further execution after showing the alert
+    }');
             } else {
-                // SQL error: Show SweetAlert2 error message and stop execution
-                echo '<script>
-    window.onload = function() {
+                // SQL error: Show generic SweetAlert2 error message safely encoded
+                skilledu_render_swal('window.onload = function() {
         Swal.fire({
             icon: "error",
             title: "Database Error",
-            text: "<?php echo addslashes($conn->error); ?>", // Injecting PHP error message
+            text: ' . json_encode('Unable to save certificate right now. Please try again.', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) . ',
             showConfirmButton: false,
             timer: 1500
         }).then(function() {
             window.location.href = "certificate-form.php"; // Redirect to the form page
         });
-    }
-</script>
-';
-                exit(); // Stop further execution after showing the alert
+    }');
             }
         } else {
-            // File upload failed: Show SweetAlert2 error message and stop execution
-            echo '<script src="assets/js/certificate-form.js"></script>
-';
+            // File upload failed: Show SweetAlert2 error message inside valid HTML shell
+            echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skilled.U</title><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script></head><body><script src="assets/js/certificate-form.js"></script></body></html>';
             exit(); // Stop further execution after showing the alert
         }
     } else {
-        // No file uploaded or file error: Show SweetAlert2 error message and stop execution
-        echo '<script src="assets/js/certificate-form-2.js"></script>
-';
+        // No file uploaded or file error: Show SweetAlert2 error message inside valid HTML shell
+        echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skilled.U</title><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.10/dist/sweetalert2.all.min.js"></script></head><body><script src="assets/js/certificate-form-2.js"></script></body></html>';
         exit(); // Stop further execution after showing the alert
     }
 }
@@ -260,7 +283,7 @@ $conn->close();
                         <div class="tgmenu__wrap">
                             <nav class="tgmenu__nav">
                                 <div class="logo">
-                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" decoding="async"></a>
+                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo" decoding="async"></a>
                                 </div>
                                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex ">
                                     <ul class="navigation">
@@ -340,7 +363,7 @@ $conn->close();
                                             <a href="#">Log in</a>
                                         </li> -->
                                         <li class="header-btn login-btn">
-                                            <a href="+918989099962" class="btn"> <i class="fa fa-phone px-2"></i>Call Us</a>
+                                            <a href="tel:+918989099962" class="btn"> <i class="fa fa-phone px-2"></i>Call Us</a>
                                         </li>
                                         
                                         <li class="header-btn login-btn">
@@ -360,7 +383,7 @@ $conn->close();
                             <nav class="tgmobile__menu-box">
                                 <div class="close-btn"><i class="tg-flaticon-close-1"></i></div>
                                 <div class="nav-logo">
-                                    <a href="#"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo" decoding="async"></a>
+                                    <a href="#"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo" decoding="async"></a>
                                 </div>
                                 <!--<div class="tgmobile__search">-->
                                 <!--    <form action=" #">-->

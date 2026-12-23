@@ -136,6 +136,7 @@
         });
 
         function refreshVideos() {
+          if (document.hidden) return;
           syncPromise = syncVideoLinks();
           syncPromise.catch(function (error) {
             console.error(error);
