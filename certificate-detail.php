@@ -1,16 +1,10 @@
 <?php
 
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
 
 mysqli_report(MYSQLI_REPORT_OFF);
-
-// Database Credentials (Local Development)
-$host     = 'localhost';                  // Local DB Host
-$username = 'root';                       // Local DB User
-$password = '';                           // Local DB Password (empty)
-$dbname   = 'skilledu_dummy';             // Local DB Name
 
 // Initialize variables
 $certificate_id = '';
@@ -18,7 +12,9 @@ $certificate_data = null;
 $error_message = '';
 $pdf_missing_message = '';
 
-$conn = @new mysqli($host, $username, $password, $dbname);
+require_once __DIR__ . '/config/db.php';
+
+$conn = skilledu_db_connect();
 
 if ($conn->connect_errno) {
     error_log("Database Connection Failed: " . $conn->connect_error);
@@ -88,22 +84,22 @@ if ($conn && !$conn->connect_errno) {
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>Verify Certificate Credentials Online | SkillEdU Registry</title>
-  <meta name="description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+    <title>Verify Certificate Credentials Online | Skilled.U Registry</title>
+  <meta name="description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <link rel="canonical" href="https://skilledu.in/certificate-detail.php">
   
   <!-- Open Graph / Social Media Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SkillEdU Academy">
-  <meta property="og:title" content="Verify Certificate Credentials Online | SkillEdU Registry">
-  <meta property="og:description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+  <meta property="og:site_name" content="Skilled.U Academy">
+  <meta property="og:title" content="Verify Certificate Credentials Online | Skilled.U Registry">
+  <meta property="og:description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <meta property="og:url" content="https://skilledu.in/certificate-detail.php">
   <meta property="og:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Verify Certificate Credentials Online | SkillEdU Registry">
-  <meta name="twitter:description" content="Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
+  <meta name="twitter:title" content="Verify Certificate Credentials Online | Skilled.U Registry">
+  <meta name="twitter:description" content="Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.">
   <meta name="twitter:image" content="https://skilledu.in/assets/img/logo/skilledU_Logo.png">
     <meta name="keywords" content="education, future skills, programming, coding, skill development, HTML, CSS, ReactJS, in Ujjain, full stack development course, website development course, mobile app development">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,351 +130,15 @@ if ($conn && !$conn->connect_errno) {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 
-    <style>
-    :root {
-        --tg-body-font-family: 'Inter', sans-serif;
-        --tg-heading-font-family: 'Poppins', sans-serif;
-    }
-
-    .tg-header__top,
-    .tg-header__top-info,
-    .tg-header__top-info li,
-    .tg-header__top-info li span,
-    .tg-header__top-info li a,
-    .tg-header__phone,
-    .tg-header__phone a,
-    .tg-header__top-social,
-    .tg-header__top-social li {
-        font-family: 'Inter', sans-serif !important;
-        font-weight: 500 !important;
-    }
-
-    .tgmenu__navbar-wrap ul.navigation > li > a,
-    .tgmenu__main-menu ul li a,
-    .mobile-menu .navigation li a {
-        font-family: 'Poppins', sans-serif !important;
-        font-weight: 700 !important;
-    }
-
-    .tg-header__area .header-btn .btn,
-    .tgmenu__action .header-btn .btn,
-    .header-btn.login-btn a {
-        background: var(--tg-theme-secondary, #ffc224) !important;
-        color: var(--tg-heading-color, #161439) !important;
-    }
-
-    .tg-header__area .header-btn .btn:hover,
-    .tgmenu__action .header-btn .btn:hover,
-    .header-btn.login-btn a:hover {
-        background: var(--tg-theme-primary, #0b66c3) !important;
-        color: var(--tg-common-color-white, #ffffff) !important;
-    }
-
-    @media (min-width: 992px) and (max-width: 1199.98px) {
-        #sticky-header .col-12 {
-            margin-top: 0 !important;
-        }
-
-        #sticky-header .tgmenu__nav {
-            justify-content: space-between;
-            flex-wrap: nowrap;
-        }
-
-        #sticky-header .tgmenu__action {
-            display: none;
-        }
-    }
-
-    /* ===================================================
-       Skilled.u Certificate Detail - Original Theme Styling
-       =================================================== */
-
-    .certification-area {
-        padding: 60px 0 80px;
-        background: #fbfbfd;
-    }
-
-    .certification-form-wrapper {
-        background: #ffffff;
-        border-radius: 20px;
-        padding: 36px 32px;
-        box-shadow: 0 6px 30px rgba(12, 27, 51, 0.06);
-        border: 1px solid #eef2f6;
-        position: -webkit-sticky;
-        position: sticky;
-        top: 95px;
-        z-index: 10;
-    }
-
-    .su-form-box {
-        text-align: left;
-    }
-
-    .su-verify-title {
-        font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
-        font-size: 1.85rem;
-        font-weight: 700;
-        color: #0c1b33;
-        margin-bottom: 6px;
-    }
-
-    .su-verify-subtitle {
-        font-size: 0.95rem;
-        color: var(--tg-body-color);
-        margin-bottom: 22px;
-        line-height: 1.5;
-    }
-
-    .su-form-label {
-        font-weight: 600;
-        color: #0c1b33;
-        font-size: 0.95rem;
-        margin-bottom: 8px;
-    }
-
-    .su-input-wrapper {
-        position: relative;
-        width: 100%;
-    }
-
-    .su-input-field {
-        width: 100%;
-        height: 52px;
-        padding: 0 20px;
-        font-size: 1rem;
-        font-weight: 600;
-        font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        color: #0c1b33;
-        background: #ffffff;
-        border: 2px solid #e2e8f0;
-        border-radius: 50px;
-        outline: none;
-        transition: all 0.25s ease;
-    }
-
-    .su-input-field:focus {
-        border-color: #0b66c3;
-        box-shadow: 0 0 0 3px rgba(11, 102, 195, 0.15);
-    }
-
-    .su-btn-search {
-        height: 52px;
-        padding: 0 28px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
-        color: #ffffff;
-        background: #0b66c3;
-        border: none;
-        border-radius: 50px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        cursor: pointer;
-        box-shadow: 4px 6px 0px 0px #0c1b33;
-        transition: all 0.3s ease;
-        white-space: nowrap;
-    }
-
-    .su-btn-search:hover {
-        background: #ffc224;
-        color: #0c1b33;
-        box-shadow: 0 0 0 0 #0c1b33;
-        transform: translateY(-2px);
-    }
-
-    .su-input-error {
-        background: #fff5f5;
-        border: 1px solid #fecaca;
-        color: #b91c1c;
-        font-size: 0.85rem;
-        font-weight: 500;
-        padding: 8px 16px;
-        border-radius: 8px;
-        margin-top: 10px;
-        text-align: left;
-        display: none;
-    }
-
-    /* Invalid Certificate Error */
-    .su-error-alert {
-        background: #fff5f5;
-        border: 1px solid #fecaca;
-        border-radius: 12px;
-        padding: 14px 18px;
-        margin-top: 20px;
-        text-align: left;
-        animation: suFadeIn 0.3s ease-out;
-    }
-
-    /* Simplified Success Banner */
-    .su-success-banner {
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        border-radius: 14px;
-        padding: 18px 22px;
-        text-align: center;
-        animation: suFadeIn 0.35s ease-out;
-    }
-
-    .su-verified-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #10b981;
-        color: #ffffff;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        padding: 5px 14px;
-        border-radius: 50px;
-        margin-bottom: 8px;
-    }
-
-    .su-success-title {
-        font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
-        font-size: 1.45rem;
-        font-weight: 700;
-        color: #065f46;
-        margin-bottom: 4px;
-    }
-
-    .su-success-desc {
-        font-size: 0.92rem;
-        color: #047857;
-        margin-bottom: 0;
-    }
-
-    /* Certificate Viewer Card (Right Column) */
-    .certificate-container {
-        width: 100%;
-        margin: 0 auto;
-    }
-
-    .su-viewer-card {
-        background: #ffffff;
-        border-radius: 20px;
-        border: 1px solid #eef2f6;
-        box-shadow: 0 6px 30px rgba(12, 27, 51, 0.06);
-        padding: 20px;
-        text-align: center;
-    }
-
-    .su-canvas-frame {
-        position: relative;
-        width: 100%;
-        background: #f8fafc;
-        border-radius: 14px;
-        padding: 12px;
-        border: 1px solid #e2e8f0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 380px;
-    }
-
-    #pdfViewer {
-        max-width: 540px !important;
-        width: 100% !important;
-        height: auto !important;
-        display: none;
-        margin: 0 auto;
-        border-radius: 10px;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-    }
-
-    .loader-pdf {
-        width: 40px;
-        height: 40px;
-        border: 3px solid #e2e8f0;
-        border-top-color: #0b66c3;
-        border-radius: 50%;
-        display: inline-block;
-        box-sizing: border-box;
-        animation: suSpin 0.9s linear infinite;
-    }
-
-    .su-download-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #0b66c3;
-        color: #ffffff !important;
-        font-size: 0.95rem;
-        font-weight: 600;
-        font-family: var(--tg-heading-font-family, 'Poppins', sans-serif);
-        padding: 12px 30px;
-        border-radius: 50px;
-        box-shadow: 4px 6px 0px 0px #0c1b33;
-        transition: all 0.3s ease;
-        text-decoration: none;
-    }
-
-    .su-download-btn:hover {
-        background: #ffc224;
-        color: #0c1b33 !important;
-        box-shadow: 0 0 0 0 #0c1b33;
-        transform: translateY(-2px);
-    }
-
-    .footer__content .list-wrap li a.f_contact {
-        color: #ffc224 !important;
-    }
-
-    .footer__content .list-wrap li a.f_contact:hover {
-        color: #1c1ab8 !important;
-    }
-
-    @keyframes suSpin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-
-    @keyframes suFadeIn {
-        0% { opacity: 0; transform: translateY(-8px); }
-        100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 991px) {
-        .certification-area {
-            padding: 40px 0 60px;
-        }
-        .certification-form-wrapper {
-            position: static;
-            padding: 26px 20px;
-            margin-bottom: 24px;
-        }
-        .su-verify-title {
-            font-size: 1.5rem;
-        }
-        .su-viewer-card {
-            padding: 16px 12px;
-        }
-    }
-    
-    /* Fix 7: Full width certificate search button with 10px top margin below 576px using ID specificity without !important */
-    @media (max-width: 576px) {
-        #search_certificate .su-btn-search,
-        .su-btn-search {
-            width: 100%;
-            margin-top: 10px;
-            display: flex;
-        }
-    }
-
-</style>
+    <link rel="stylesheet" href="assets/css/certificate-detail.css">
+    <link rel="stylesheet" href="assets/css/global-header-footer.css">
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Verify Certificate Credentials Online | SkillEdU Registry",
-  "description": "Instant online credential verification for SkillEdU graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.",
+  "name": "Verify Certificate Credentials Online | Skilled.U Registry",
+  "description": "Instant online credential verification for Skilled.U graduates. Validate authentic completion certificates, internship transcripts, and skill assessments.",
   "url": "https://skilledu.in/certificate-detail.php"
 }
   </script>
@@ -488,7 +148,7 @@ if ($conn && !$conn->connect_errno) {
       <div id="loader" class="loader">
         <div class="loader-container">
           <div class="loader-icon">
-            <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" />
+            <img src="assets/img/logo/skilledU_Logo.png" alt="Preloader" decoding="async" />
           </div>
         </div>
       </div>
@@ -506,26 +166,25 @@ if ($conn && !$conn->connect_errno) {
                     <div class="col-lg-6">
                         <ul class="tg-header__top-info list-wrap">
                             <li>
-                                <img src="assets/img/icons/map_marker.svg" alt="Icon" />
+                                <img src="assets/img/icons/map_marker.svg" alt="Icon" decoding="async" />
                                 <span
-                                  ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank"
-                                    >201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
+                                  ><a href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank" rel="noopener">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain, MP</a
                                   ></span
                                 >
-                              </li>                            <li><img src="assets/img/icons/envelope.svg" alt="Icon"> <a href="mailto:info@skilledu.in">info@skilledu.in</a></li>
+                              </li>                            <li><img src="assets/img/icons/envelope.svg" alt="Icon" decoding="async"> <a href="mailto:info@skilledu.in">info@skilledu.in</a></li>
                         </ul>
                     </div>  
                     <div class="col-lg-6">
                         <div class="tg-header__top-right">
                             <div class="tg-header__phone">
-                                <img src="assets/img/icons/phone.svg" alt="Icon">Call us: <a href="tel:+918989099962">+91 89890 99962</a>
+                                <img src="assets/img/icons/phone.svg" alt="Icon" decoding="async">Call us: <a href="tel:+918989099962">+91 89890 99962</a>
                             </div>
                             <ul class="tg-header__top-social list-wrap">
                                 <li>Follow Us On :</li>
-                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="SkillEdU on Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" ><i class="fab fa-whatsapp"></i></a></li>
-                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="https://www.instagram.com/skilled.u_" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -533,27 +192,21 @@ if ($conn && !$conn->connect_errno) {
             </div>
         </div>
         <div id="header-fixed-height"></div>
-        <div id="sticky-header" class="tg-header__area py-1" style="height: 81px;">
+        <div id="sticky-header" class="tg-header__area py-1">
             <div class="container custom-container">
                 <div class="row">
-                    <div class="col-12" style="margin-top: -13px;">
+                    <div class="col-12">
                         <div class="tgmenu__wrap">
                             <nav class="tgmenu__nav">
                                 <div class="logo">
-                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"></a>
+                                    <a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" alt="Skilled.U Logo" width="1809" height="537" decoding="async"></a>
                                 </div>
-                                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex" style="margin-top: 10px;">
+                                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                                     <ul class="navigation">
-                                        <li class="menu-item">
-                                            <a href="index.html">Home</a>
-                                        </li>
                                         <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                                        <li class="menu-item">
-                                            <a href="contact.html">Contact US</a>
-                                        </li>
-                                        <li class="menu-item">
-                                            <a href="sms.html">SMS</a>
-                                        </li>
+                                        <li class="menu-item"><a href="contact.html">Contact Us</a></li>
+                                        <li class="menu-item"><a href="ceremony.html">Events</a></li>
+                                        <li class="menu-item"><a href="About.html">About Us</a></li>
                                     </ul>
                                 </div>
                                 <!-- <div class="tgmenu__search d-none d-md-block">
@@ -602,7 +255,7 @@ if ($conn && !$conn->connect_errno) {
                                         </li>
                                         
                                         <li class="header-btn login-btn">
-                                            <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"  class="btn"><i class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
+                                            <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"  class="btn" rel="noopener"><i class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
                                         </li>
                                        
                                     </ul>
@@ -614,7 +267,7 @@ if ($conn && !$conn->connect_errno) {
                         <div class="tgmobile__menu">
                             <nav class="tgmobile__menu-box">
                                 <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu"><i class="tg-flaticon-close-1"></i></div>
-                                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo.png" alt="Logo"></a>
+                                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" alt="Skilled.U Logo" width="1809" height="537" decoding="async"></a>
                                 </div>
                                 <!--<div class="tgmobile__search">-->
                                 <!--    <form action=" #">-->
@@ -627,10 +280,10 @@ if ($conn && !$conn->connect_errno) {
                                 </div>
                           <div class="social-links">
                                     <ul class="list-wrap">
-                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="SkillEdU on Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" ><i class="fab fa-whatsapp"></i></a></li>
-                                        <li><a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" aria-label="SkillEdU on Instagram"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <li><a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" aria-label="Skilled.U on Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li><a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" aria-label="WhatsApp" rel="noopener"><i class="fab fa-whatsapp"></i></a></li>
+                                        <li><a href="https://www.instagram.com/skilled.u_?igsh=M2Y4djB6dXVzb2xx" aria-label="Skilled.U on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="Skilled.U on LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a></li>
                                         <!--<li><a href="#"><i class="fab fa-youtube"></i></a></li>-->
                                     </ul>
                                 </div>
@@ -640,39 +293,6 @@ if ($conn && !$conn->connect_errno) {
                         <!-- End Mobile Menu -->
                     </div>
                 </div>
-                <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
-                  <ul class="navigation">
-                    <li class="menu-item"><a href="all-courses.html">All Courses</a></li>
-                    <li class="menu-item">
-                      <a href="contact.html">Contact US</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="ceremony.html">Events</a>
-                    </li>
-                    <li class="menu-item">
-                      <a href="About.html">About Us</a>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="tgmenu__action">
-                  <ul class="list-wrap" style="margin-right: 20px;">
-
-                    <li class="header-btn login-btn">
-                      <a href="tel:+918989099962" class="btn">
-                        <i class="fa fa-phone px-2"></i>Call Us</a>
-                    </li>
-
-                    <li class="header-btn login-btn">
-                      <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" class="btn"><i
-                          class="fab fa-whatsapp px-2"></i>whatsApp Us</a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="mobile-nav-toggler" role="button" tabindex="0" aria-label="Toggle navigation menu">
-                  <i class="tg-flaticon-menu-1"></i>
-                </div>
-              </nav>
             </div>
         </div>
     </header>
@@ -695,11 +315,11 @@ if ($conn && !$conn->connect_errno) {
                 </div>
             </div>
             <div class="breadcrumb__shape-wrap">
-                <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown">
-                <img src="assets/img/others/breadcrumb_shape02.svg" alt="img" data-aos="fade-right" data-aos-delay="300" class="aos-init aos-animate">
-                <img src="assets/img/others/breadcrumb_shape03.svg" alt="img" data-aos="fade-up" data-aos-delay="400" class="aos-init aos-animate">
-                <img src="assets/img/others/breadcrumb_shape04.svg" alt="img" data-aos="fade-down-left" data-aos-delay="400" class="aos-init aos-animate">
-                <img src="assets/img/others/breadcrumb_shape05.svg" alt="img" data-aos="fade-left" data-aos-delay="400" class="aos-init aos-animate">
+                <img src="assets/img/others/breadcrumb_shape01.svg" alt="img" class="alltuchtopdown" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape02.svg" data-aos="fade-right" data-aos-delay="300" alt="img" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape03.svg" data-aos="fade-up" data-aos-delay="400" alt="img" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape04.svg" data-aos="fade-down-left" data-aos-delay="400" alt="img" decoding="async">
+                <img src="assets/img/others/breadcrumb_shape05.svg" data-aos="fade-left" data-aos-delay="400" alt="img" decoding="async">
             </div>
         </section>
     <section id="certification-form" class="certification-area">
@@ -726,7 +346,7 @@ if ($conn && !$conn->connect_errno) {
                                 Congratulations! 🎉
                             </h3>
                             <p class="su-success-desc">
-                                This certificate has been successfully verified by Skilled.u.
+                                This certificate has been successfully verified by Skilled.U.
                             </p>
                         </div>
                         <?php endif; ?>
@@ -834,7 +454,7 @@ if ($conn && !$conn->connect_errno) {
 
                             <div class="su-canvas-frame">
                                 <?php if ($isDemo): ?>
-                                    <img id="demoCertificateImg" src="assets/img/New-Update-Certificate.png" onerror="this.onerror=null; this.src='demo-certificate.png';" alt="Demo Certificate" class="img-fluid rounded" style="max-width: 540px; width: 100%; height: auto; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); display: block; margin: 0 auto;">
+                                    <img id="demoCertificateImg" src="assets/img/New-Update-Certificate.png" onerror="this.onerror=null; this.src='demo-certificate.png';" alt="Demo Certificate" class="img-fluid rounded" style="max-width: 540px; width: 100%; height: auto; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); display: block; margin: 0 auto;" loading="lazy" decoding="async">
                                 <?php else: ?>
                                     <!-- Loader: Hidden on initial demo display; shows only while an actual PDF loads -->
                                     <div id="loaderpg" style="display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 40px 0;">
@@ -873,7 +493,7 @@ if ($conn && !$conn->connect_errno) {
     <!-- Confetti Overlay Canvas -->
     <canvas id="suConfettiCanvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999; display: none;"></canvas>
     
-     <footer class="footer__area">
+  <footer class="footer__area">
     <div class="footer__top">
       <div class="container">
         <div class="row">
@@ -881,12 +501,12 @@ if ($conn && !$conn->connect_errno) {
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
             <div class="footer__widget">
               <div class="logo logo_footer">
-                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.u Logo"
-                    style="height: 120px;" /></a>
+                <a href="index.html"><img src="assets/img/logo/Skilledu_Logo_White2.png" alt="Skilled.U Logo"
+                    loading="lazy" decoding="async" /></a>
               </div>
               <div class="footer__content">
                 <p>
-                  Skilled.u aims to empower learners nationwide in frontend,
+                  Skilled.U aims to empower learners nationwide in frontend,
                   backend development, machine learning, and more.
                 </p>
               </div>
@@ -896,117 +516,115 @@ if ($conn && !$conn->connect_errno) {
           <!-- Col 2: Quick Links -->
           <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
             <div class="footer__widget">
-              <h4 class="footer__widget-title">Quick Links</h4>
+              <h2 class="footer__widget-title">Quick Links</h2>
               <div class="footer__link">
                 <ul class="list-wrap">
                   <li><a href="contact.html">Contact Us</a></li>
                   <li><a href="About.html">About Us</a></li>
-                  <li><a href="career-internship.html">Career & Internship</a></li>
+                  <li><a href="career-internship.html">Career &amp; Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
-                  <li><a href="https://sss.skilledu.in">SSS</a></li>
+                  <li><a href="https://sss.skilledu.in">SSL</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6">
-                        <div class="footer__widget">
-                            <h4 class="footer__widget-title">Get In Touch</h4>
-                            <div class="footer__contact-content">
-                                <!-- <p>Reach out to us for inquiries, <br> assistance, or collaborations. </p> -->
-                                <div class="footer__content">
-                                    <ul class="list-wrap">
-                                        <li>                         
-                                            <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank">201 , Navkar Complex ,Teen Batti Chauraha , Ujjain MP 456010</a
-                                            >
-                                          </li>
-                                          <li><a class="f_contact" href="tel:+918989099962">+91 89890 99962</a></li>
-                                        <li><a class="f_contact" href="mailto:info@skilledu.in">info@skilledu.in</a></li>
-                                    </ul>
-                                </div>
-                               
-                                <ul class="list-wrap footer__social">
-                                     <li><a href="https://www.linkedin.com/company/skilled-u/" aria-label="SkillEdU on LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                                    <li>
-                                        <a href="https://www.facebook.com/profile.php?id=61556212776038&mibextid=ZbWKwL" target="_blank">
-                                            <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M5 5.65773V3.60037C5 3.03254 5.448 2.5717 6 2.5717H7V0H5C3.343 0 2 1.38152 2 3.08603V5.65773H0V8.22943H2V16.4589H5V8.22943H7L8 5.65773H5Z" fill="currentcolor"/>
-                                                </svg>
-                                        </a>
-                                    </li>
-                                    <!--<li>-->
-                                    <!--    <a href="#" target="_blank">-->
-                                    <!--        <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">-->
-                                    <!--            <path d="M16 1.68868C15.405 1.97506 14.771 2.16489 14.11 2.25706C14.79 1.81157 15.309 1.11152 15.553 0.267731C14.919 0.682494 14.219 0.975461 13.473 1.13895C12.871 0.435611 12.013 0 11.077 0C9.261 0 7.799 1.61736 7.799 3.6001C7.799 3.88539 7.821 4.1597 7.875 4.42085C5.148 4.27491 2.735 2.8408 1.114 0.65616C0.831 1.19491 0.665 1.81157 0.665 2.47541C0.665 3.7219 1.25 4.82683 2.122 5.46653C1.595 5.45556 1.078 5.28768 0.64 5.02324C0.64 5.03421 0.64 5.04848 0.64 5.06274C0.64 6.81177 1.777 8.26454 3.268 8.5992C3.001 8.6793 2.71 8.71771 2.408 8.71771C2.198 8.71771 1.986 8.70454 1.787 8.65626C2.212 10.0816 3.418 11.1295 4.852 11.1635C3.736 12.1214 2.319 12.6986 0.785 12.6986C0.516 12.6986 0.258 12.6854 0 12.6492C1.453 13.6773 3.175 14.2643 5.032 14.2643C11.068 14.2643 14.368 8.77806 14.368 4.02254C14.368 3.86344 14.363 3.70983 14.356 3.55731C15.007 3.05037 15.554 2.41726 16 1.68868Z" fill="currentcolor"/>-->
-                                    <!--            </svg>-->
-                                                
-                                    <!--    </a>-->
-                                    <!--</li>-->
-                                    <li>
-                                        <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank" >
-                                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M7.50187 0H7.49813C3.36281 0 0 3.36375 0 7.5C0 9.14062 0.52875 10.6613 1.42781 11.8959L0.493125 14.6822L3.37594 13.7606C4.56187 14.5463 5.97656 15 7.50187 15C11.6372 15 15 11.6353 15 7.5C15 3.36469 11.6372 0 7.50187 0ZM11.8659 10.5909C11.685 11.1019 10.9669 11.5256 10.3941 11.6494C10.0022 11.7328 9.49031 11.7994 7.76719 11.085C5.56312 10.1719 4.14375 7.93219 4.03312 7.78687C3.92719 7.64156 3.1425 6.60094 3.1425 5.52469C3.1425 4.44844 3.68906 3.92438 3.90938 3.69938C4.09031 3.51469 4.38937 3.43031 4.67625 3.43031C4.76906 3.43031 4.8525 3.435 4.9275 3.43875C5.14781 3.44812 5.25844 3.46125 5.40375 3.80906C5.58469 4.245 6.02531 5.32125 6.07781 5.43188C6.13125 5.5425 6.18469 5.6925 6.10969 5.83781C6.03938 5.98781 5.9775 6.05437 5.86687 6.18187C5.75625 6.30937 5.65125 6.40688 5.54062 6.54375C5.43937 6.66281 5.325 6.79031 5.4525 7.01063C5.58 7.22625 6.02063 7.94531 6.66937 8.52281C7.50656 9.26812 8.18531 9.50625 8.42812 9.6075C8.60906 9.6825 8.82469 9.66469 8.95687 9.52406C9.12469 9.34313 9.33187 9.04313 9.54281 8.74781C9.69281 8.53594 9.88219 8.50969 10.0809 8.58469C10.2834 8.655 11.355 9.18469 11.5753 9.29437C11.7956 9.405 11.9409 9.4575 11.9944 9.55031C12.0469 9.64313 12.0469 10.0791 11.8659 10.5909Z" fill="currentcolor"/>
-                                                </svg>
-                                                                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://www.instagram.com/SkilledU24?igsh=M2Y4djB6dXVzb2xx" target="_blank">
-                                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M10.3125 0H4.6875C2.09906 0 0 2.09906 0 4.6875V10.3125C0 12.9009 2.09906 15 4.6875 15H10.3125C12.9009 15 15 12.9009 15 10.3125V4.6875C15 2.09906 12.9009 0 10.3125 0ZM13.5938 10.3125C13.5938 12.1219 12.1219 13.5938 10.3125 13.5938H4.6875C2.87813 13.5938 1.40625 12.1219 1.40625 10.3125V4.6875C1.40625 2.87813 2.87813 1.40625 4.6875 1.40625H10.3125C12.1219 1.40625 13.5938 2.87813 13.5938 4.6875V10.3125Z" fill="currentcolor"/>
-                                                <path d="M7.5 3.75C5.42906 3.75 3.75 5.42906 3.75 7.5C3.75 9.57094 5.42906 11.25 7.5 11.25C9.57094 11.25 11.25 9.57094 11.25 7.5C11.25 5.42906 9.57094 3.75 7.5 3.75ZM7.5 9.84375C6.20813 9.84375 5.15625 8.79187 5.15625 7.5C5.15625 6.20719 6.20813 5.15625 7.5 5.15625C8.79187 5.15625 9.84375 6.20719 9.84375 7.5C9.84375 8.79187 8.79187 9.84375 7.5 9.84375Z" fill="currentcolor"/>
-                                                <path d="M11.5313 3.96844C11.8072 3.96844 12.031 3.74472 12.031 3.46875C12.031 3.19278 11.8072 2.96906 11.5313 2.96906C11.2553 2.96906 11.0316 3.19278 11.0316 3.46875C11.0316 3.74472 11.2553 3.96844 11.5313 3.96844Z" fill="currentcolor"/>
-                                                </svg>
-                                        </a>
-                                    </li>
-                                    <!--<li>-->
-                                    <!--    <a href="#" target="_blank">-->
-                                    <!--        <svg width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg">-->
-                                    <!--            <path d="M20.1075 1.58603C19.5379 0.430923 18.9197 0.218454 17.661 0.137656C16.4036 0.040399 13.2418 0 10.5026 0C7.75819 0 4.59506 0.0403991 3.339 0.13616C2.08294 0.218454 1.46344 0.429426 0.888563 1.58603C0.301875 2.73965 0 4.72668 0 8.22494C0 8.22793 0 8.22943 0 8.22943C0 8.23242 0 8.23392 0 8.23392V8.23691C0 11.7202 0.301875 13.7222 0.888563 14.8638C1.46344 16.019 2.08162 16.2284 3.33769 16.3257C4.59506 16.4095 7.75819 16.4589 10.5026 16.4589C13.2418 16.4589 16.4036 16.4095 17.6623 16.3272C18.921 16.2299 19.5392 16.0204 20.1088 14.8653C20.7008 13.7237 21 11.7217 21 8.2384C21 8.2384 21 8.23392 21 8.23092C21 8.23092 21 8.22793 21 8.22643C21 4.72668 20.7008 2.73965 20.1075 1.58603ZM7.875 12.7182V3.74065L14.4375 8.22943L7.875 12.7182Z" fill="currentcolor"/>-->
-                                    <!--            </svg>-->
-                                    <!--                                                    </a>-->
-                                    <!--</li>-->
-                                </ul>
-                            </div>
-                            <!-- <div class="app-download">
-                                <a href="#"><img src="assets/img/others/google-play.svg" alt="img"></a>
-                                <a href="#"><img src="assets/img/others/apple-store.svg" alt="img"></a>
-                            </div> -->
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-                        <div class="footer__widget">
-                            <h4 class="footer__widget-title">Our Location</h4>
-                            <div class="footer__link">
-                                <ul class="list-wrap">
-                                    <div class="contact-map contact-map-my2 mt-0">
-                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
-        </div>
-        <div class="footer__bottom">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-7">
-                        <div class="copy-right-text">
-                            <p>© 2024 <a href="index.html">Skilled.u</a> All rights reserved.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="footer__bottom-menu">
-                            <ul class="list-wrap">
-                                <li><a href="#">Term of Use</a></li>
-                                <li><a href="#">Privacy Policy</a></li>
-                            </ul>
-                        </div>
-                    </div>
+          </div>
+
+          <!-- Col 3: Get In Touch -->
+          <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+            <div class="footer__widget">
+              <h2 class="footer__widget-title">Get In Touch</h2>
+              <div class="footer__contact-content">
+                <div class="footer__content">
+                  <ul class="list-wrap">
+                    <li>
+                      <a class="f_contact" href="https://maps.app.goo.gl/TMc6gjPbDTMm1KPX7" target="_blank"
+                        rel="noopener">201, Navkar
+                        Complex, Teen Batti Chauraha, Ujjain MP 456010</a>
+                    </li>
+                    <li>
+                      <a class="f_contact" href="tel:+918989099962">+91 89890 99962</a>
+                    </li>
+                    <li>
+                      <a class="f_contact" href="mailto:info@skilledu.in">info@skilledu.in</a>
+                    </li>
+                  </ul>
                 </div>
+
+                <ul class="list-wrap footer__social">
+                  <li>
+                    <a href="https://www.linkedin.com/company/skilled-u/" target="_blank" aria-label="LinkedIn"
+                      rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+                  </li>
+                  <li>
+                    <a href="https://www.facebook.com/profile.php?id=61556212776038&sfnsn=wa" target="_blank"
+                      aria-label="Facebook" rel="noopener">
+                      <svg width="8" height="17" viewBox="0 0 8 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M5 5.65773V3.60037C5 3.03254 5.448 2.5717 6 2.5717H7V0H5C3.343 0 2 1.38152 2 3.08603V5.65773H0V8.22943H2V16.4589H5V8.22943H7L8 5.65773H5Z"
+                          fill="currentColor" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://wa.me/+918989099962?text=I%20want%20to%20code" target="_blank"
+                      aria-label="WhatsApp" rel="noopener">
+                      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M7.50187 0H7.49813C3.36281 0 0 3.36375 0 7.5C0 9.14062 0.52875 10.6613 1.42781 11.8959L0.493125 14.6822L3.37594 13.7606C4.56187 14.5463 5.97656 15 7.50187 15C11.6372 15 15 11.6353 15 7.5C15 3.36469 11.6372 0 7.50187 0ZM11.8659 10.5909C11.685 11.1019 10.9669 11.5256 10.3941 11.6494C10.0022 11.7328 9.49031 11.7994 7.76719 11.085C5.56312 10.1719 4.14375 7.93219 4.03312 7.78687C3.92719 7.64156 3.1425 6.60094 3.1425 5.52469C3.1425 4.44844 3.68906 3.92438 3.90938 3.69938C4.09031 3.51469 4.38937 3.43031 4.67625 3.43031C4.76906 3.43031 4.8525 3.435 4.9275 3.43875C5.14781 3.44812 5.25844 3.46125 5.40375 3.80906C5.58469 4.245 6.02531 5.32125 6.07781 5.43188C6.13125 5.5425 6.18469 5.6925 6.10969 5.83781C6.03938 5.98781 5.9775 6.05437 5.86687 6.18187C5.75625 6.30937 5.65125 6.40688 5.54062 6.54375C5.43937 6.66281 5.325 6.79031 5.4525 7.01063C5.58 7.22625 6.02063 7.94531 6.66937 8.52281C7.50656 9.26812 8.18531 9.50625 8.42812 9.6075C8.60906 9.6825 8.82469 9.66469 8.95687 9.52406C9.12469 9.34313 9.33187 9.04313 9.54281 8.74781C9.69281 8.53594 9.88219 8.50969 10.0809 8.58469C10.2834 8.655 11.355 9.18469 11.5753 9.29437C11.7956 9.405 11.9409 9.4575 11.9944 9.55031C12.0469 9.64313 12.0469 10.0791 11.8659 10.5909Z"
+                          fill="currentColor" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/skilled.u_/" target="_blank" aria-label="Instagram"
+                      rel="noopener"><i class="fab fa-instagram"></i></a>
+                  </li>
+                </ul>
+              </div>
             </div>
+          </div>
+
+          <!-- Col 4: Our Location & Map -->
+          <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+            <div class="footer__widget">
+              <h2 class="footer__widget-title">Our Location</h2>
+              <div class="footer__map-wrapper">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.8126686437645!2d75.78882589999999!3d23.177036299999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xde22d6ed4c1dceb%3A0x386b788349ba3f7b!2sSkilled.u!5e0!3m2!1sen!2sin!4v1733901595669!5m2!1sen!2sin"
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  title="Skilled.U Academy location map"></iframe>
+              </div>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer__bottom">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-7 col-12 text-center text-md-start mb-2 mb-md-0">
+            <div class="copy-right-text">
+              <p>
+                &copy; 2027 <a href="index.html">Skilled.U</a> All rights reserved.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-5 col-12 text-center text-md-end">
+            <div class="footer__bottom-menu">
+              <ul class="list-wrap">
+                <li><a href="Term-of-Use.html">Term of Use</a></li>
+                <li><a href="Privacy-Policy.html">Privacy Policy</a></li>
+                <li><a href="Refund-Policy.html">Refund Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
     <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
     <script src="assets/js/bootstrap.min.js"></script>
     <script src="assets/js/imagesloaded.pkgd.min.js"></script>
@@ -1024,9 +642,7 @@ if ($conn && !$conn->connect_errno) {
     <script src="assets/js/jquery.circleType.js"></script>
     <script src="assets/js/jquery.lettering.min.js"></script>
     <script src="assets/js/main.js"></script>
-    <script>
-      SVGInject(document.querySelectorAll("img.injectable"));
-    </script>
+    <script src="assets/js/index_old-2.js"></script>
 <script>
 // JavaScript validation function (client-side, no browser alerts)
 document.getElementById('search_certificate').onsubmit = function(event) {

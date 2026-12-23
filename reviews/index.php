@@ -36,14 +36,22 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Google Review Assistant — <?= $businessName ?></title>
     <meta name="description" content="Share your genuine learning experience at Skilled.U Ujjain and craft a personalized review for Google Maps.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/reviews-style.css">
+    <link rel="stylesheet" href="../assets/css/default-icons.css">
+    <link rel="stylesheet" href="../assets/css/reviews-index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Local high-performance GSAP 3 with dual CDN fallback -->
-    <script src="gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
+    <script src="../assets/js/reviews-gsap.min.js" onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'"></script>
 </head>
 <body>
+
+<!-- Scroll-top -->
+<button class="scroll__top scroll-to-target" data-target="html" aria-label="Scroll to top of page">
+    <i class="tg-flaticon-arrowhead-up"></i>
+</button>
+<!-- Scroll-top-end-->
 
 <a href="#mainContent" class="skip-to-content">Skip to content</a>
 
@@ -61,7 +69,7 @@ $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/')
     <!-- Brand Top Bar with Google Review Badge -->
     <header class="brand-top-bar" role="banner">
         <a href="https://skilledu.in" target="_blank" rel="noopener" class="brand-identity" title="Skilled.U Ujjain — Official Website">
-            <img src="logo.png" alt="Skilled.U Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
+            <img src="logo.png" alt="Skilled.U Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" decoding="async">
             <div id="logoFallback" class="brand-fallback" style="display: none;">
                 Skilled<span>.U</span>
             </div>
@@ -1287,6 +1295,21 @@ btnCopyAndSubmit.addEventListener('click', async () => {
 document.addEventListener('DOMContentLoaded', () => {
     updateReviewStrength();
     playCinematicEntrance();
+
+    const scrollTopBtn = document.querySelector('.scroll-to-target');
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 250) {
+                scrollTopBtn.classList.add('open');
+            } else {
+                scrollTopBtn.classList.remove('open');
+            }
+        }, { passive: true });
+        scrollTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });
 </script>
 

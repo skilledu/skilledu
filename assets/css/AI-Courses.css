@@ -1,0 +1,257 @@
+
+    /* Course Card & Grid Styling matching all-courses.html */
+    #our_courses .courses__grid-wrap {
+      row-gap: 30px;
+    }
+
+    #our_courses .courses__grid-wrap > [class*="col-"] {
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 0;
+    }
+
+    #our_courses .courses__item {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: var(--tg-common-color-white);
+      border-radius: 10px;
+      padding: 25px 25px 30px;
+      border: 1px solid #B5B5C3;
+      transition: all 0.2s ease-out;
+      cursor: pointer;
+    }
+
+    #our_courses .courses__item:hover {
+      filter: drop-shadow(10px 10px 0px #CAC9D6);
+    }
+
+    #our_courses .courses__item * {
+      cursor: pointer;
+    }
+
+    #our_courses .courses__item-thumb {
+      aspect-ratio: 1.47;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    #our_courses .courses__item-thumb--full-art {
+      aspect-ratio: 1721 / 914;
+      height: auto !important;
+    }
+
+    #our_courses .courses__item-thumb a,
+    #our_courses .courses__item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #our_courses .courses__item-thumb img[src*="Mern stack development img.jpg"] {
+      object-position: 25% center;
+    }
+
+    #our_courses .courses__item-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    #our_courses .courses__item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin: 0 0 12px;
+    }
+
+    #our_courses .courses__item-meta .avg-rating {
+      white-space: nowrap;
+      font-size: 13px;
+      color: #6C6C80;
+    }
+
+    #our_courses .courses__item-meta .avg-rating i {
+      color: #F8BC24 !important;
+      letter-spacing: 0;
+      margin-right: 5px;
+    }
+
+    #our_courses .courses__item-content .title {
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    #our_courses .courses__item-content .title a {
+      color: var(--tg-heading-color);
+      transition: all 0.3s ease;
+    }
+
+    #our_courses .courses__item-content .title a:hover {
+      color: var(--tg-theme-primary);
+    }
+
+    #our_courses .course-card-topics {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      color: var(--tg-body-color);
+      font-size: 13px;
+    }
+
+    #our_courses .course-card-topics li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin: 0 0 5px;
+      line-height: 1.35;
+    }
+
+    #our_courses .course-card-topics li:last-child {
+      margin-bottom: 0;
+    }
+
+    #our_courses .course-card-topics i {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      color: var(--tg-theme-primary);
+      font-size: 10px;
+    }
+
+    #our_courses .course-card-topics li span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #our_courses .courses__item-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    #our_courses .courses__item-bottom .button a {
+      display: -webkit-box;
+      display: -moz-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      padding: 10px 19px;
+      align-items: center;
+      gap: 6px;
+      border-radius: 50px;
+      border: 1px solid #000;
+      background: var(--tg-theme-secondary);
+      box-shadow: 4px 4px 0px 0px #3D3D3D;
+      font-family: var(--tg-heading-font-family);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: var(--tg-fw-semi-bold);
+      color: var(--tg-heading-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    #our_courses .courses__item-bottom .button a:hover {
+      box-shadow: none;
+    }
+
+    @media (max-width: 767.98px) {
+      #our_courses .courses__item {
+        padding: 20px 18px 24px;
+      }
+      #our_courses .courses__item-content .title {
+        font-size: 17px;
+      }
+      #our_courses .courses__item-bottom .button a {
+        padding: 9px 14px;
+        font-size: 13px;
+      }
+    }
+
+    .footer__content .list-wrap li a.f_contact {
+      color: #ffc224 !important;
+    }
+
+    .footer__content .list-wrap li a.f_contact:hover {
+      color: #1c1ab8 !important;
+    }
+
+    /*.footer__widget .footer__contact-content .footer__content .list-wrap a.f_contact {*/
+    /*    color: red !important;*/
+    /*}*/
+
+    .bg-cust {
+      position: relative;
+      background: url('../img/skilleduAI/bg.png') bottom fixed no-repeat;
+      background-size: cover;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .bg-cust::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.3);
+      /* white overlay */
+      z-index: 0;
+    }
+
+    .bg-cust>* {
+      position: relative;
+      z-index: 1;
+      /* content upar rahe */
+    }
+
+    .about-box-2 {
+      position: relative;
+      background: url('../img/skilleduAI/bg.jpg') center/cover no-repeat;
+      border-radius: 20px;
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .about-box-2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      /* dark overlay */
+      border-radius: 20px;
+    }
+
+    .about-box-2>* {
+      position: relative;
+      /* taaki text upar rahe */
+      z-index: 1;
+    }
+ .cust-chip {
+    color: #000;
+    font-weight: 600;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    background: #fff;
+}
+.parent-cust-chip{
+  position: absolute;
+  top: 15px;
+  right:14px;
+}
+    @media (max-width: 767.98px) {
+  .scratch-column {
+   flex-direction: column;
+   gap:20px !important;
+  }
+}
+  

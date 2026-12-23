@@ -37,10 +37,17 @@
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px 27px;
   margin-bottom: 0;
   padding-left: 0;
+}
+
+@media (max-width: 1399.98px) {
+  .tg-header__top-info {
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
 }
 
 .tg-header__top-info li {
@@ -50,7 +57,7 @@
   display: -webkit-flex;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   color: #E6EAEF;
   font-size: 14px;
   position: relative;
@@ -160,12 +167,17 @@ header .fa-facebook-f::before {
   height: auto !important;
   min-height: 0 !important;
   padding: 5px 0;
+  margin-bottom: 0 !important;
   border-bottom: none !important;
   box-shadow: none;
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-#sticky-header.tg-header__area > .container.custom-container {
+#sticky-header.tg-header__area:not(.sticky-menu) {
+  position: relative;
+  z-index: 99;
+}
+
+#sticky-header.tg-header__area>.container.custom-container {
   display: block !important;
   height: auto !important;
 }
@@ -195,7 +207,10 @@ header .fa-facebook-f::before {
 
 #sticky-header .logo img {
   display: block;
+  width: 170px;
+  height: auto;
   max-height: none;
+  object-fit: contain;
 }
 
 #sticky-header .tgmenu__navbar-wrap {
@@ -237,16 +252,16 @@ header .fa-facebook-f::before {
   list-style: none;
 }
 
-.tgmenu__navbar-wrap ul.navigation > li > a,
+.tgmenu__navbar-wrap ul.navigation>li>a,
 .tgmenu__main-menu ul li a,
 .mobile-menu .navigation li a,
-.tgmobile__menu .navigation li > a {
+.tgmobile__menu .navigation li>a {
   font-family: 'Poppins', sans-serif !important;
   font-weight: 400 !important;
 }
 
 #sticky-header .tgmenu__navbar-wrap ul li a {
-  font-size: 16px;
+  font-size: 18px;
   text-transform: capitalize;
   color: #161439;
   padding: 37px 10px;
@@ -261,24 +276,24 @@ header .fa-facebook-f::before {
   z-index: 1;
 }
 
-#sticky-header .tgmenu__navbar-wrap > ul > li.active > a {
-  color: #000000;
+#sticky-header .tgmenu__navbar-wrap>ul>li.active>a {
+  color: #0b66c3 !important;
 }
 
-#sticky-header .tgmenu__navbar-wrap > ul > li:hover > a {
+#sticky-header .tgmenu__navbar-wrap>ul>li:hover>a {
   color: #0b66c3;
 }
 
 /* 3. Header Action Buttons (Call Us & WhatsApp Us) */
 #sticky-header .tgmenu__action,
-#sticky-header .tgmenu__action > ul,
-#sticky-header .tgmenu__action > ul li.header-btn,
-#sticky-header .tgmenu__action > ul li.login-btn,
+#sticky-header .tgmenu__action>ul,
+#sticky-header .tgmenu__action>ul li.header-btn,
+#sticky-header .tgmenu__action>ul li.login-btn,
 #sticky-header .header-btn {
   overflow: visible !important;
 }
 
-#sticky-header .tgmenu__action > ul {
+#sticky-header .tgmenu__action>ul {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -290,12 +305,12 @@ header .fa-facebook-f::before {
   padding-left: 0;
 }
 
-#sticky-header .tgmenu__action > ul li {
+#sticky-header .tgmenu__action>ul li {
   list-style: none;
   flex: 0 0 auto;
 }
 
-#sticky-header .tgmenu__action > ul li.login-btn {
+#sticky-header .tgmenu__action>ul li.login-btn {
   margin-inline-start: 15px;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
@@ -305,7 +320,7 @@ header .fa-facebook-f::before {
 #sticky-header .header-btn .btn,
 #sticky-header .tgmenu__action .header-btn .btn,
 #sticky-header .header-btn.login-btn a,
-#sticky-header .tgmenu__action > ul li.login-btn a {
+#sticky-header .tgmenu__action>ul li.login-btn a {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -335,8 +350,8 @@ header .fa-facebook-f::before {
 #sticky-header .tgmenu__action .header-btn .btn:focus-visible,
 #sticky-header .header-btn.login-btn a:hover,
 #sticky-header .header-btn.login-btn a:focus-visible,
-#sticky-header .tgmenu__action > ul li.login-btn a:hover,
-#sticky-header .tgmenu__action > ul li.login-btn a:focus-visible {
+#sticky-header .tgmenu__action>ul li.login-btn a:hover,
+#sticky-header .tgmenu__action>ul li.login-btn a:focus-visible {
   background: #0b66c3 !important;
   color: #ffffff !important;
   box-shadow: 0 0 0 0 #082a5e !important;
@@ -347,7 +362,7 @@ header .fa-facebook-f::before {
 #sticky-header .header-btn .btn:hover i,
 #sticky-header .tgmenu__action .header-btn .btn:hover i,
 #sticky-header .header-btn.login-btn a:hover i,
-#sticky-header .tgmenu__action > ul li.login-btn a:hover i {
+#sticky-header .tgmenu__action>ul li.login-btn a:hover i {
   color: #ffffff !important;
 }
 
@@ -365,49 +380,52 @@ header .fa-facebook-f::before {
   font-weight: 400 !important;
 }
 
+#sticky-header .tgmenu__wrap,
+#sticky-header .tgmenu__nav,
+#sticky-header .tgmenu__navbar-wrap {
+  overflow: visible !important;
+}
+
+#sticky-header .tgmenu__navbar-wrap ul li:hover>.sub-menu,
+#sticky-header .tgmenu__navbar-wrap ul li:focus-within>.sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
 /* 4. Sticky Scroll Behavior & Animation */
+@-webkit-keyframes globalMobileStickySlideDown {
+  0% {
+    top: -68px;
+  }
+  100% {
+    top: 0;
+  }
+}
+
+@keyframes globalMobileStickySlideDown {
+  0% {
+    top: -68px;
+  }
+  100% {
+    top: 0;
+  }
+}
+
 #sticky-header.tg-header__area.sticky-menu {
   position: fixed !important;
   left: 0 !important;
   margin: auto !important;
   top: 0 !important;
   width: 100% !important;
-  z-index: 99 !important;
+  z-index: 990 !important;
+  overflow: visible !important;
   background: #ffffff !important;
   -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
   box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
   border-radius: 0 !important;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-#sticky-header.tg-header__area.sticky-menu,
-#sticky-header.tg-header__area.sticky-menu-entering,
-#sticky-header.tg-header__area.sticky-menu-leaving,
-#sticky-header.tg-header__area.sticky-menu-settled {
-  -webkit-animation: none !important;
-  animation: none !important;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-}
-
-#sticky-header.sticky-menu-entering,
-#sticky-header.sticky-menu-leaving {
-  transform: translate3d(0, -100%, 0);
-  opacity: 0;
-}
-
-#sticky-header.sticky-menu-settled {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #sticky-header.tg-header__area.sticky-menu,
-  #sticky-header.tg-header__area.sticky-menu-entering,
-  #sticky-header.tg-header__area.sticky-menu-leaving,
-  #sticky-header.tg-header__area.sticky-menu-settled {
-    transition: none;
-  }
+  -webkit-animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown !important;
+  animation: 1000ms ease-in-out 0s 1 normal none running fadeInDown !important;
 }
 
 /* 5. Mobile Drawer Menu */
@@ -419,7 +437,7 @@ header .fa-facebook-f::before {
   padding-right: 30px;
   max-width: 100%;
   height: 100%;
-  z-index: 99;
+  z-index: 1000 !important;
   border-radius: 0;
   transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
   -webkit-transform: translateX(101%);
@@ -456,8 +474,11 @@ header .fa-facebook-f::before {
 
 .tgmobile__menu .nav-logo img {
   display: block;
-  max-width: 140px;
-  height: auto;
+  width: 140px;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1809 / 537;
+  object-fit: contain;
 }
 
 .tgmobile__menu .close-btn {
@@ -488,7 +509,7 @@ header .fa-facebook-f::before {
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.tgmobile__menu .navigation li > a {
+.tgmobile__menu .navigation li>a {
   position: relative;
   display: block;
   line-height: 1.5;
@@ -497,6 +518,11 @@ header .fa-facebook-f::before {
   color: #161439;
   text-transform: capitalize;
   border: none;
+}
+
+.tgmobile__menu .navigation li.active>a,
+.tgmobile__menu .navigation li>a:hover {
+  color: #0b66c3 !important;
 }
 
 .tgmobile__menu .navigation:last-child {
@@ -536,7 +562,7 @@ header .fa-facebook-f::before {
   top: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  z-index: 998 !important;
   transition: all 700ms ease;
   opacity: 0;
   visibility: hidden;
@@ -554,9 +580,24 @@ header .fa-facebook-f::before {
     display: none !important;
   }
 
+  #sticky-header .tgmenu__nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  #sticky-header .logo {
+    flex: 0 0 auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   #sticky-header .tgmenu__action {
     display: flex !important;
     align-items: center !important;
+    flex: 0 0 auto;
   }
 
   #header-fixed-height.active-height {
@@ -565,46 +606,85 @@ header .fa-facebook-f::before {
   }
 }
 
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  #sticky-header .logo img {
+    margin-left: 0 !important;
+    max-width: 145px;
+    height: auto;
+  }
+
+  #sticky-header .tgmenu__navbar-wrap.tgmenu__navbar-wrap-my ul {
+    margin: 0 12px 0 24px;
+  }
+
+  #sticky-header .tgmenu__action>ul {
+    margin-right: 0 !important;
+    padding-right: 4px !important;
+  }
+
+  #sticky-header .header-btn .btn,
+  #sticky-header .tgmenu__action .header-btn .btn,
+  #sticky-header .header-btn.login-btn a,
+  #sticky-header .tgmenu__action>ul li.login-btn a {
+    padding: 14px 22px !important;
+  }
+}
+
 @media (max-width: 1199.98px) {
-  #sticky-header .mobile-nav-toggler {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    cursor: pointer;
-    position: relative;
-    font-size: 30px;
-    line-height: 1;
-    color: #0b66c3;
-  }
-}
-
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  #sticky-header .col-12 {
-    margin-top: 0 !important;
+  html,
+  body {
+    overflow-x: clip !important;
+    max-width: 100% !important;
   }
 
-  #sticky-header .tgmenu__nav {
-    justify-content: space-between;
-    flex-wrap: nowrap;
-  }
-
-  #sticky-header .tgmenu__action {
-    display: none !important;
-  }
-
-  #header-fixed-height.active-height {
-    display: block;
-    height: 57px !important;
-  }
-}
-
-@media (max-width: 991.98px) {
-  #sticky-header.tg-header__area {
+  #sticky-header.tg-header__area,
+  #sticky-header.tg-header__area:not(.sticky-menu),
+  #sticky-header.tg-header__area.sticky-menu {
     height: auto !important;
     min-height: 68px !important;
     padding: 8px 0 !important;
+    margin-bottom: 0 !important;
+    background-color: #ffffff !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  #sticky-header.tg-header__area:not(.sticky-menu) {
+    position: relative;
+    z-index: 99;
+    box-shadow: none;
+  }
+
+  #sticky-header.tg-header__area.sticky-menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    z-index: 990 !important;
+    background: #ffffff !important;
+    -webkit-transform: none !important;
+    transform: none !important;
+    will-change: top;
+    -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
+    box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1) !important;
+    -webkit-animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running globalMobileStickySlideDown !important;
+    animation: 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running globalMobileStickySlideDown !important;
+  }
+
+  body.mobile-menu-visible #sticky-header.tg-header__area,
+  body.mobile-menu-visible #sticky-header.tg-header__area.sticky-menu {
+    -webkit-animation: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+
+  #header-fixed-height.active-height {
+    display: block !important;
+    height: 68px !important;
   }
 
   #sticky-header .col-12 {
@@ -612,13 +692,43 @@ header .fa-facebook-f::before {
   }
 
   #sticky-header .tgmenu__wrap {
+    width: 100%;
+    display: flex;
     align-items: center !important;
   }
 
   #sticky-header .tgmenu__nav {
-    min-height: 52px;
+    width: 100%;
+    display: flex;
+    align-items: center !important;
     justify-content: space-between;
     flex-wrap: nowrap;
+    min-height: 52px;
+    gap: 12px;
+  }
+
+  #sticky-header .logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    max-width: calc(100% - 60px);
+  }
+
+  #sticky-header .logo a {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  #sticky-header .logo img {
+    display: block;
+    width: 145px;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1809 / 537;
+    object-fit: contain;
+    margin-left: 0 !important;
   }
 
   #sticky-header .tgmenu__action,
@@ -627,24 +737,70 @@ header .fa-facebook-f::before {
   }
 
   #sticky-header .mobile-nav-toggler {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     font-size: 26px !important;
+    line-height: 1;
     color: #0b66c3 !important;
     padding: 6px !important;
+    margin-left: auto;
+    flex: 0 0 auto;
+    cursor: pointer;
+    position: relative;
   }
 
-  #header-fixed-height.active-height {
-    display: block;
-    height: 68px !important;
+  #sticky-header .tgmobile__menu-backdrop {
+    z-index: 998 !important;
+  }
+
+  #sticky-header .tgmobile__menu {
+    z-index: 1000 !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #sticky-header .logo img {
+    width: 136px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #sticky-header .logo img {
+    width: 124px;
+  }
+}
+
+@media (max-width: 440px) {
+  #sticky-header .logo img {
+    width: 114px;
+    max-height: none !important;
+  }
+}
+
+@media (max-width: 375px) {
+  #sticky-header .logo img {
+    width: 104px;
+  }
+}
+
+@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce) {
+  #sticky-header.tg-header__area.sticky-menu {
+    -webkit-animation: none !important;
+    animation: none !important;
   }
 }
 
 @media (min-width: 1536px) {
-  header .tg-header__top > .container.custom-container,
-  header #sticky-header > .container.custom-container {
+
+  header .tg-header__top>.container.custom-container,
+  header #sticky-header>.container.custom-container {
     width: 100%;
     max-width: none;
-    padding-right: 0;
-    padding-left: 0;
+    padding-right: 15px;
+    padding-left: 15px;
   }
 
   #sticky-header .tgmenu__nav {
@@ -681,7 +837,7 @@ header .fa-facebook-f::before {
   #sticky-header .tgmenu__action {
     flex: 0 0 auto;
     margin-left: auto;
-    margin-right: -16px;
+    margin-right: 0;
     transform: none;
   }
 }
@@ -838,6 +994,7 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
 
 .footer__map-wrapper {
   width: 100%;
+  max-width: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -846,6 +1003,7 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
 .footer__map-wrapper iframe {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 175px;
   border: 0;
 }
@@ -936,8 +1094,17 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
     gap: 10px !important;
   }
 
+  .footer__map-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
   .footer__map-wrapper iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
     height: 160px !important;
+    border: 0;
   }
 
   .footer__bottom {
@@ -964,5 +1131,42 @@ footer.footer__area .footer__content .list-wrap li a.f_contact:hover {
 
   .footer__bottom-menu .list-wrap {
     justify-content: center !important;
+  }
+}
+
+/* Prevent fixed Go to Top button from overlapping Refund Policy across viewports */
+@media (min-width: 1400px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(758px - 50vw));
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(668px - 50vw));
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(548px - 50vw));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .footer__bottom-menu {
+    padding-right: max(0px, calc(436px - 50vw));
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .footer__bottom-menu {
+    padding-inline: max(0px, calc(330px - 50vw));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .footer__bottom-menu {
+    padding-inline: 60px;
   }
 }

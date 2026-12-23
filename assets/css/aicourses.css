@@ -1930,6 +1930,7 @@ section.fact__area {
 }
 
 .cta__area .tg-button-wrap .btn.arrow-btn {
+    -webkit-user-select: none;
     user-select: none;
     -moz-user-select: none;
     background: #0b66c3 !important;
@@ -2751,7 +2752,7 @@ section.fact__area {
     position: relative;
     overflow: hidden;
 
-    background-image: url("../img/banner/parallex.png");
+    background-image: url("../img/banner/parallex.jpg");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

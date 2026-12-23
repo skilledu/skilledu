@@ -28644,9 +28644,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     00. Scroll Top
 ===============================*/
   .scroll__top {
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
     text-align: center;
     position: fixed;
     bottom: -10%;
@@ -28678,9 +28678,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   @media (max-width: 767.98px) {
     .scroll__top {
       right: 15px;
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
+      width: 45px;
+      height: 45px;
+      line-height: 45px;
       text-align: center;
     }
   }
@@ -29200,7 +29200,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   }
 
   .tgmenu__navbar-wrap>ul>li.active a {
-    color: #000000;
+    color: #0b66c3;
   }
 
   .tgmenu__navbar-wrap>ul>li:hover a {
@@ -38199,8 +38199,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
   .work__list-box-top .title {
     font-size: 20px;
-    margin-bottom: 0;
-  }
+    margin-bottom: 0; line-height: 1.4; }
 
   .work__list-box .icon {
     width: 60px;
@@ -39839,6 +39838,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   .docker__badge-card {
     position: absolute;
     background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-radius: 16px;
     padding: 10px 16px;
@@ -40025,7 +40025,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     html,
     body {
       overflow-x: hidden !important;
-      max-width: 100vw !important;
+      max-width: 100% !important;
     }
 
     .main-area {
@@ -41476,15 +41476,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     grid-auto-rows: 1fr;
     gap: 24px;
     height: auto;
-    transform: none !important;
     transition: none;
   }
 
   #our_courses .sk-course-list .swiper-slide {
-    width: 100% !important;
     height: auto;
-    margin: 0 !important;
     flex-shrink: 1;
+  }
+
+  @media (min-width: 768px) {
+    #our_courses .sk-course-list>.swiper-wrapper {
+      transform: none !important;
+    }
+
+    #our_courses .sk-course-list .swiper-slide {
+      width: 100% !important;
+      margin: 0 !important;
+    }
   }
 
   #our_courses .sk-course-main .courses__item {
@@ -41627,8 +41635,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       aspect-ratio: 1.46 / 1 !important;
     }
 
-    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.png"],
-    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.png"] {
+    #our_courses .sk-course-main .courses__item-thumb img[src*="python ds img new.jpg"],
+    #our_courses .sk-course-main .courses__item-thumb img[src*="Mern stack development img.jpg"] {
       object-position: 5% center !important;
     }
   }
@@ -41661,5 +41669,49 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       border-radius: 6px !important;
       display: block !important;
       aspect-ratio: 1.46 / 1 !important;
+    }
+  }
+
+  /* Sticky Categories Sidebar in All Courses */
+  main.main-area.fix {
+    overflow: clip visible;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  @media (min-width: 768px) {
+    #our_courses .sk-course-sidebar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 116px;
+      align-self: start;
+      z-index: 2;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: calc(100vh - 132px);
+      overflow-y: auto;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    #our_courses .sk-course-sidebar {
+      top: 96px;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: calc(100vh - 112px);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    #our_courses .sk-course-sidebar {
+      position: static;
+      top: auto;
+    }
+
+    #our_courses .sk-category-panel {
+      max-height: none;
+      overflow-y: visible;
     }
   }

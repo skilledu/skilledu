@@ -66,4 +66,67 @@
         initCourseCardClicks();
       }
     })();
+
+    // Mobile-only single-card carousel for the All Courses tab
+    (function () {
+      function initAllCoursesMobileSwiper() {
+        var pane = document.getElementById("all-tab-pane");
+        if (!pane || typeof Swiper === "undefined") return;
+
+        var listEl = pane.querySelector(".sk-course-list");
+        var prevEl = pane.querySelector(".courses-button-prev");
+        var nextEl = pane.querySelector(".courses-button-next");
+        if (!listEl || !prevEl || !nextEl) return;
+
+        var mobileMq = window.matchMedia("(max-width: 767.98px)");
+        var swiperInstance = null;
+
+        function mountOrDestroy() {
+          if (mobileMq.matches) {
+            if (!swiperInstance) {
+              swiperInstance = new Swiper(listEl, {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                speed: 450,
+                observer: true,
+                observeParents: true,
+                loop: true,
+                navigation: {
+                  nextEl: nextEl,
+                  prevEl: prevEl,
+                },
+              });
+            } else {
+              swiperInstance.update();
+            }
+          } else if (swiperInstance) {
+            swiperInstance.destroy(true, true);
+            swiperInstance = null;
+          }
+        }
+
+        mountOrDestroy();
+
+        if (typeof mobileMq.addEventListener === "function") {
+          mobileMq.addEventListener("change", mountOrDestroy);
+        } else if (typeof mobileMq.addListener === "function") {
+          mobileMq.addListener(mountOrDestroy);
+        }
+
+        var allTabBtn = document.getElementById("all-tab");
+        if (allTabBtn) {
+          allTabBtn.addEventListener("shown.bs.tab", function () {
+            if (mobileMq.matches) {
+              mountOrDestroy();
+            }
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAllCoursesMobileSwiper);
+      } else {
+        initAllCoursesMobileSwiper();
+      }
+    })();
   

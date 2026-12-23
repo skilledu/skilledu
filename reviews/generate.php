@@ -23,7 +23,35 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// ---- Basic IP-based rate limiting (max 5 requests per 60 seconds) ----
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$rateFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'skilledu_rev_rl_' . sha1($clientIp) . '.json';
+$now = time();
+$windowSeconds = 60;
+$maxRequests = 5;
+$timestamps = [];
+if (is_file($rateFile)) {
+    $rawRate = @file_get_contents($rateFile);
+    $decodedRate = json_decode($rawRate ?: '[]', true);
+    if (is_array($decodedRate)) {
+        $timestamps = array_values(array_filter($decodedRate, fn($t) => is_int($t) && ($now - $t) < $windowSeconds));
+    }
+}
+if (count($timestamps) >= $maxRequests) {
+    http_response_code(429);
+    echo json_encode(['ok' => false, 'error' => 'Too many requests. Please wait a minute and try again.']);
+    exit;
+}
+$timestamps[] = $now;
+@file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
+
 $config = require __DIR__ . '/config.php';
+
+if (empty($config['ollama_api_key'])) {
+    http_response_code(503);
+    echo json_encode(['ok' => false, 'error' => 'AI review service is not configured. Please set OLLAMA_API_KEY in the server environment.']);
+    exit;
+}
 
 // ---- Read and sanitize input ----
 $rawInput = file_get_contents('php://input');
@@ -204,43 +232,25 @@ $payloadJson = json_encode($payload);
 $responseBody = false;
 $httpCode = 0;
 
-if (function_exists('curl_init')) {
-    $ch = curl_init($config['ollama_base_url'] . '/api/chat');
-    curl_setopt($ch, CURLOPT_HTTPHEADER, [
-        'Content-Type: application/json',
-        'Authorization: Bearer ' . $config['ollama_api_key']
-    ]);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $payloadJson);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    $responseBody = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+if (!function_exists('curl_init')) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'PHP cURL extension is required on the server.']);
+    exit;
 }
 
-// Fallback to system curl if native curl fails
-if (!$responseBody || $httpCode < 200 || $httpCode >= 300) {
-    $tempFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('ollama_') . '.json';
-    file_put_contents($tempFile, $payloadJson);
-
-    $url = escapeshellarg($config['ollama_base_url'] . '/api/chat');
-    $header1 = '-H "Content-Type: application/json"';
-    $header2 = '-H "Authorization: Bearer ' . $config['ollama_api_key'] . '"';
-    $dataFile = escapeshellarg($tempFile);
-
-    $cmd = "curl -s -w \"\\n%{http_code}\" -X POST {$url} {$header1} {$header2} --data-binary @{$dataFile}";
-    $output = shell_exec($cmd);
-    @unlink($tempFile);
-
-    if ($output) {
-        $lines = explode("\n", str_replace("\r", "", trim($output)));
-        $httpCodeStr = array_pop($lines);
-        $httpCode = intval($httpCodeStr);
-        $responseBody = implode("\n", $lines);
-    }
-}
+$ch = curl_init($config['ollama_base_url'] . '/api/chat');
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Content-Type: application/json',
+    'Authorization: Bearer ' . $config['ollama_api_key']
+]);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $payloadJson);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+$responseBody = curl_exec($ch);
+$httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
 
 if (!$responseBody) {
     echo json_encode(['ok' => false, 'error' => 'Connection error: Unable to connect to AI server.']);
