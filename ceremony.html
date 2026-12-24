@@ -148,7 +148,8 @@
     }
 
     @media screen and (max-width: 800px) and (orientation: landscape),
-           screen and (max-height: 300px) {
+    screen and (max-height: 300px) {
+
       html.ceremony-page .mfp-img-mobile .mfp-bottom-bar,
       html.ceremony-page .mfp-img-mobile .mfp-close {
         background: rgba(247, 247, 249, 0.92);
@@ -204,13 +205,25 @@
 
     /* Targeted framing fixes for swapped Ceremony 2 portrait photos (desktop/tablet only) */
     @media (min-width: 768px) {
-      html.ceremony-page #gallery-c2 > .ceremony-card .ceremony-card__img[src*="updated/DSC_8078.webp"] {
+      html.ceremony-page #gallery-c2>.ceremony-card .ceremony-card__img[src*="updated/DSC_8078.webp"] {
         object-position: center 30%;
       }
 
-      html.ceremony-page #gallery-c2 > .ceremony-card .ceremony-card__img[src*="updated/DSC_7888.webp"] {
+      html.ceremony-page #gallery-c2>.ceremony-card .ceremony-card__img[src*="DSC_7968.JPG.jpeg"],
+      html.ceremony-page #gallery-c2>.ceremony-card .ceremony-card__img[src*="DSC_7986.JPG.jpeg"],
+      html.ceremony-page #gallery-c2>.ceremony-card .ceremony-card__img[src*="DSC_8090 - Copy.JPG (1).jpeg"] {
+        object-fit: cover;
         object-position: center 18%;
       }
+    }
+
+    html.ceremony-page #gallery-c3>.ceremony-card .ceremony-card__img[src*="skilledu_team2.jpg"] {
+      object-position: center 36%;
+    }
+
+    html.ceremony-page #gallery-c3>.ceremony-card .ceremony-card__img[src*="_DSC8308.JPG"] {
+      object-fit: cover;
+      object-position: center 18%;
     }
   </style>
 </head>
@@ -283,8 +296,8 @@
             <div class="tgmenu__wrap">
               <nav class="tgmenu__nav">
                 <div class="logo">
-                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo" class="sk-inline-4"
-                      decoding="async" /></a>
+                  <a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537"
+                      alt="Skilled.U Logo" class="sk-inline-4" decoding="async" /></a>
                 </div>
                 <div class="tgmenu__navbar-wrap tgmenu__navbar-wrap-my tgmenu__main-menu d-none d-xl-flex">
                   <ul class="navigation">
@@ -327,8 +340,8 @@
                 <div class="close-btn" role="button" tabindex="0" aria-label="Close navigation menu">
                   <i class="tg-flaticon-close-1"></i>
                 </div>
-                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png" width="1809" height="537" alt="Skilled.U Logo"
-                      decoding="async" /></a>
+                <div class="nav-logo"><a href="index.html"><img src="assets/img/logo/skilledU_Logo_navbar.png"
+                      width="1809" height="537" alt="Skilled.U Logo" decoding="async" /></a>
                 </div>
                 <!--<div class="tgmobile__search">-->
                 <!--    <form action=" #">-->
@@ -843,10 +856,10 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/updated/DSC_7888.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/DSC_7968.JPG.jpeg" class="ceremony-card popup-image"
                   title="Academic Milestone - Student Certification Honor" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_7888.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7968.JPG.jpeg"
                       alt="Student felicitated on stage during certificate award ceremony" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -871,10 +884,10 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceremony2/updated/DSC_8092.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceremony2/DSC_7986.JPG.jpeg" class="ceremony-card popup-image"
                   title="Celebration of Success - Ceremony 2 Photo 18" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceremony2/updated/DSC_8092.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_7986.JPG.jpeg"
                       alt="Celebration of Success certificate distribution ceremony photo 18" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -969,6 +982,20 @@
                     </div>
                   </div>
                 </a>
+                <a href="assets/img/ceremony2/DSC_8090 - Copy.JPG (1).jpeg" class="ceremony-card popup-image"
+                  title="Celebration of Success - Ceremony 2 Photo 25" data-gallery="ceremony-gallery">
+                  <div class="ceremony-card__inner">
+                    <img class="ceremony-card__img" src="assets/img/ceremony2/DSC_8090 - Copy.JPG (1).jpeg"
+                      alt="Celebration of Success certificate distribution ceremony photo 25" loading="lazy"
+                      decoding="async" width="1600" height="1067">
+                    <div class="ceremony-card__overlay">
+                      <div class="ceremony-card__caption">
+                        <span class="ceremony-card__tag">Ceremony 2</span>
+                        <span class="ceremony-card__zoom"><i class="fas fa-expand-alt" aria-hidden="true"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
 
@@ -983,11 +1010,11 @@
               </div>
 
               <div id="gallery-c3" class="ceremony-gallery-container ceremony-gallery-grid">
-                <a href="assets/img/ceramony3/_DSC8423.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceramony3/_DSC8426.JPG" class="ceremony-card popup-image"
                   title="Institute Certificate Ceremony Batch 03 - Saraswati Vandana & Traditional Puja"
                   data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner"> <img class="ceremony-card__img"
-                      src="assets/img/ceramony3/_DSC8423.webp"
+                      src="assets/img/ceramony3/_DSC8426.JPG"
                       alt="Auspicious Saraswati Vandana prayer ceremony by students and faculty marking the inauguration of Batch 03 certificate distribution"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -1234,10 +1261,10 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceramony3/_DSC8021.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceramony3/_DSC8021.jpeg" class="ceremony-card popup-image"
                   title="Certificate Ceremony 2026 - 52 Certificates Milestone Poster" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8021.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8021.jpeg"
                       alt="Official Certificate Ceremony 2026 invitation poster commemorating 52 certificates awarded"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -1388,10 +1415,10 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceramony3/_DSC8253.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceramony3/_DSC8308.JPG" class="ceremony-card popup-image"
                   title="Certificate Distribution Ceremony - Stage Announcement" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8253.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8308.JPG"
                       alt="Institute host addressing students with microphone during the awards ceremony" loading="lazy"
                       decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -1459,10 +1486,10 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceramony3/_DSC8384.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceramony3/_DSC8381.JPG" class="ceremony-card popup-image"
                   title="Student Project Showcase - Skilled.U Platform Feature Demo" data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8384.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8381.JPG"
                       alt="Student presenting Skilled.U learning portal features on large digital display"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
@@ -1489,11 +1516,11 @@
                     </div>
                   </div>
                 </a>
-                <a href="assets/img/ceramony3/_DSC8423.webp" class="ceremony-card popup-image"
+                <a href="assets/img/ceramony3/skilledu_team2.jpg" class="ceremony-card popup-image"
                   title="Institute Certificate Ceremony Batch 03 - Grand Batch Group Photo"
                   data-gallery="ceremony-gallery">
                   <div class="ceremony-card__inner">
-                    <img class="ceremony-card__img" src="assets/img/ceramony3/_DSC8423.webp"
+                    <img class="ceremony-card__img" src="assets/img/ceramony3/skilledu_team2.jpg"
                       alt="Complete graduating batch and faculty in a grand celebration group portrait marking completion of 52 certificates"
                       loading="lazy" decoding="async" width="1600" height="1067">
                     <div class="ceremony-card__overlay">
