@@ -58,6 +58,24 @@ main section#home-blog *::after {
   transition: none !important;
 }
 
+main section#home-blog .blog__post-item {
+  transition: all 0.2s ease-out 0s !important;
+}
+
+main section#home-blog .blog__post-item:hover .shine__animate-link::before {
+  -webkit-animation: hoverShine 1.2s !important;
+  animation: hoverShine 1.2s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main section#home-blog .blog__post-item,
+  main section#home-blog .blog__post-item:hover .shine__animate-link::before,
+  main section#home-blog .shine__animate-link::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Reference button transitions & hover effect (matches hero .arrow-btn) */
 main section.about-area-four .arrow-btn,
 main section.mern-hero-section .arrow-btn,
@@ -178,16 +196,6 @@ main section.cta__area.feedback-experience .QR_parent_my img:hover {
   transform: none !important;
 }
 
-main section#home-blog .shine__animate-link::before {
-  display: none !important;
-  content: none !important;
-}
-
-main section#home-blog .blog__post-item:hover {
-  filter: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
 
 main section#home-blog .blog__post-content .title a:hover,
 main section#home-blog .blog__post-item:hover .blog__post-content .title a {

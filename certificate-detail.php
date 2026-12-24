@@ -523,7 +523,7 @@ if ($conn && !$conn->connect_errno) {
                   <li><a href="About.html">About Us</a></li>
                   <li><a href="career-internship.html">Career &amp; Internship</a></li>
                   <li><a href="index.html#faq">FAQ</a></li>
-                  <li><a href="https://sss.skilledu.in">SSS</a></li>
+                  <li><a href="https://sss.skilledu.in">SSL</a></li>
                   <li><a href="certificate-detail.php">Verify Certificate</a></li>
                 </ul>
               </div>
