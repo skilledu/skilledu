@@ -1,0 +1,1 @@
+const path=window.location.pathname.toLowerCase(),redirectKeywords=["cer","certi","cat","ate","tifi"];for(let keyword of redirectKeywords)if(path.includes(keyword)&&"/certificate.html"!==path){window.location.href="certificate-detail.php";break}

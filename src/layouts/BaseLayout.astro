@@ -1,0 +1,20 @@
+---
+interface Props {
+  htmlClass?: string;
+  lang?: string;
+  bodyClass?: string;
+}
+
+const { htmlClass, lang = 'en', bodyClass } = Astro.props;
+---
+<!doctype html>
+<html class={htmlClass || undefined} lang={lang}>
+  <head>
+    <slot name="head" />
+    <link rel="stylesheet" href="/assets/css/scroll-reveal.css" />
+  </head>
+  <body class={bodyClass || undefined}>
+    <slot />
+    <script is:inline src="/assets/js/scroll-reveal.js" defer></script>
+  </body>
+</html>
