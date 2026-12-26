@@ -1,0 +1,29 @@
+---
+interface Props {
+  assetPrefix?: string;
+  variant?: 'logo' | 'spinner';
+}
+
+const { assetPrefix = '', variant = 'logo' } = Astro.props;
+---
+{variant === 'spinner' ? (
+  <div id="preloader">
+    <div class="spinner">
+      <div class="rect1"></div>
+      <div class="rect2"></div>
+      <div class="rect3"></div>
+      <div class="rect4"></div>
+      <div class="rect5"></div>
+    </div>
+  </div>
+) : (
+  <div id="preloader">
+    <div id="loader" class="loader">
+      <div class="loader-container">
+        <div class="loader-icon">
+          <img src={`${assetPrefix}assets/img/logo/skilledU_Logo.png`} alt="Preloader" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </div>
+)}
