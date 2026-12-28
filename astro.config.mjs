@@ -6,6 +6,14 @@ export default defineConfig({
   },
   compressHTML: false,
   vite: {
+    server: {
+      proxy: {
+        '^/.*\\.php$': {
+          target: 'http://127.0.0.1:8089',
+          changeOrigin: true,
+        },
+      },
+    },
     plugins: [
       {
         name: 'html-extension-dev-rewrite',

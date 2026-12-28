@@ -16,5 +16,8 @@ const { htmlClass, lang = 'en', bodyClass } = Astro.props;
   <body class={bodyClass || undefined}>
     <slot />
     <script is:inline src="/assets/js/scroll-reveal.js" defer></script>
+    <script>
+      import '../scripts/smooth-scroll.js';
+    </script>
   </body>
 </html>
