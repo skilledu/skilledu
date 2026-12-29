@@ -38,6 +38,180 @@ html.hero-domino-init.hero-domino-ready .domino-cta {
 }
 
 /* ==========================================================================
+   1B. HOMEPAGE HERO — RIGHT VISUAL AREA ENTRANCE (coordinated with Domino)
+   Scoped to .hero-banner-custom; uses individual `translate` / `scale`
+   properties on .hero-card so existing @keyframes floatCard and :hover
+   `transform` rules are preserved with zero conflict.
+   Does not touch .hero-mug-caption transform/rotation.
+   ========================================================================== */
+html.hero-domino-init .hero-banner-custom .hero-person-img {
+  opacity: 0;
+  transform: translate3d(56px, 0, 0) scale(0.97);
+  will-change: transform, opacity;
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-person-img {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 140ms;
+}
+
+html.hero-domino-init .hero-banner-custom .hero-floating-cards .hero-card {
+  opacity: 0;
+  scale: 0.96;
+  will-change: opacity, translate, scale;
+}
+
+html.hero-domino-init .hero-banner-custom .hero-floating-cards .hero-card.card-learn {
+  translate: 36px 0;
+}
+
+html.hero-domino-init .hero-banner-custom .hero-floating-cards .hero-card.card-build {
+  translate: 0 32px;
+}
+
+html.hero-domino-init .hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+  translate: 36px 0;
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-floating-cards .hero-card {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-floating-cards .hero-card.card-learn {
+  transition-delay: 420ms;
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-floating-cards .hero-card.card-build {
+  transition-delay: 560ms;
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+  transition-delay: 700ms;
+}
+
+/* Coordinated exit animation for floating hero cards (subtle upward + fade-out, non-conflicting with floatCard) */
+html.hero-domino-init.hero-cards-exit .hero-banner-custom .hero-floating-cards .hero-card,
+.hero-banner-custom .hero-floating-cards.is-exiting .hero-card {
+  opacity: 0;
+  translate: 0 -18px;
+  transition-property: opacity, translate;
+  transition-duration: 520ms, 520ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.hero-domino-init.hero-cards-exit .hero-banner-custom .hero-floating-cards .hero-card.card-learn,
+.hero-banner-custom .hero-floating-cards.is-exiting .hero-card.card-learn {
+  transition-delay: 0ms;
+}
+
+html.hero-domino-init.hero-cards-exit .hero-banner-custom .hero-floating-cards .hero-card.card-build,
+.hero-banner-custom .hero-floating-cards.is-exiting .hero-card.card-build {
+  transition-delay: 65ms;
+}
+
+html.hero-domino-init.hero-cards-exit .hero-banner-custom .hero-floating-cards .hero-card.card-grow,
+.hero-banner-custom .hero-floating-cards.is-exiting .hero-card.card-grow {
+  transition-delay: 130ms;
+}
+
+html.hero-domino-init .hero-banner-custom .hero-mug-caption {
+  opacity: 0;
+  will-change: opacity;
+}
+
+html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-mug-caption {
+  opacity: 1;
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 780ms;
+}
+
+/* Responsive hero animation distances for tablet & mobile (desktop >= 992px untouched) */
+@media (max-width: 991.98px) {
+  html.hero-domino-init:not(.hero-domino-ready) .domino-word,
+  html.hero-domino-init:not(.hero-domino-ready) .domino-sub,
+  html.hero-domino-init:not(.hero-domino-ready) .domino-cta {
+    transform: translateX(-18px);
+    filter: blur(3px);
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-person-img {
+    transform: translate3d(28px, 0, 0) scale(0.98);
+  }
+
+  html.hero-domino-init .hero-banner-custom .hero__visual-wrapper {
+    padding-bottom: 16px;
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card {
+    scale: 0.975;
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-learn,
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+    translate: 18px 0;
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-build {
+    translate: 0 18px;
+  }
+
+  html.hero-domino-init.hero-cards-exit .hero-banner-custom .hero-floating-cards .hero-card,
+  .hero-banner-custom .hero-floating-cards.is-exiting .hero-card {
+    translate: 0 -12px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html.hero-domino-init:not(.hero-domino-ready) .domino-word,
+  html.hero-domino-init:not(.hero-domino-ready) .domino-sub,
+  html.hero-domino-init:not(.hero-domino-ready) .domino-cta {
+    transform: translateX(-12px);
+    filter: blur(2px);
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-person-img {
+    transform: translate3d(18px, 0, 0) scale(0.985);
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-learn,
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+    translate: 12px 0;
+  }
+
+  html.hero-domino-init:not(.hero-domino-ready) .hero-banner-custom .hero-floating-cards .hero-card.card-build {
+    translate: 0 14px;
+  }
+}
+
+/* ==========================================================================
+   1C. BREADCRUMB HEADING ENTRANCE (ALL BREADCRUMB PAGES)
+   Subtle slide-up + fade-in applied ONLY to .breadcrumb__area .breadcrumb__content .title.
+   ========================================================================== */
+html.bc-title-init .breadcrumb__area .breadcrumb__content .title {
+  opacity: 0 !important;
+  transform: translate3d(0, 18px, 0) !important;
+  will-change: transform, opacity;
+}
+
+html.bc-title-init.bc-title-ready .breadcrumb__area .breadcrumb__content .title {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition:
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* ==========================================================================
    2. GLOBAL 3D SCROLL-REVEAL (ALL 56 ASTRO ROUTES — SECTIONS + FOOTER)
    Pure CSS + single shared IntersectionObserver.
    Duration: 1000ms, Easing: cubic-bezier(0.16, 1, 0.3, 1), Stagger: 100ms.
@@ -65,17 +239,34 @@ html.sr-ready body .sr-reveal.sr-reveal.sr-no-transition {
 
 /* Accessibility: respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+
   html.hero-domino-init .domino-word,
   html.hero-domino-init .domino-sub,
   html.hero-domino-init .domino-cta,
   html.hero-domino-init.hero-domino-ready .domino-word,
   html.hero-domino-init.hero-domino-ready .domino-sub,
   html.hero-domino-init.hero-domino-ready .domino-cta,
+  html.hero-domino-init .hero-banner-custom .hero-person-img,
+  html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-person-img,
+  html.hero-domino-init .hero-banner-custom .hero-floating-cards .hero-card,
+  html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-floating-cards .hero-card,
+  html.bc-title-init .breadcrumb__area .breadcrumb__content .title,
+  html.bc-title-init.bc-title-ready .breadcrumb__area .breadcrumb__content .title,
   html.sr-ready .sr-reveal,
   html.sr-ready .sr-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
     filter: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+    will-change: auto !important;
+  }
+
+  html.hero-domino-init .hero-banner-custom .hero-mug-caption,
+  html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-mug-caption {
+    opacity: 1 !important;
     transition: none !important;
     transition-delay: 0ms !important;
     will-change: auto !important;

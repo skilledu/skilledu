@@ -71,6 +71,27 @@
   }
 
   /* ------------------------------------------------------------------
+     1C. BREADCRUMB HEADING ENTRANCE (48 BREADCRUMB PAGES)
+     ------------------------------------------------------------------ */
+  function initBreadcrumbTitle() {
+    var title = document.querySelector('.breadcrumb__area .breadcrumb__content .title');
+    if (!title) return;
+
+    var root = document.documentElement;
+    if (REDUCED_MOTION) {
+      root.classList.add('bc-title-ready');
+      return;
+    }
+
+    root.classList.remove('bc-title-ready');
+    root.classList.add('bc-title-init');
+
+    afterPreloader(function () {
+      root.classList.add('bc-title-ready');
+    });
+  }
+
+  /* ------------------------------------------------------------------
      2. GLOBAL 3D SCROLL-REVEAL — SMOOTH & COMPLETE
      ------------------------------------------------------------------ */
   var EXCLUDE_SELECTOR = [
@@ -82,6 +103,7 @@
     '#preloader',
     '.scroll__top',
     '.scroll-to-target',
+    '.breadcrumb__area',
     '.banner-area',
     '.hero-banner-custom',
     '.domino-word',
@@ -199,7 +221,7 @@
     '.mv-card',
     '.about-area .main-img',
     '.about__images-two',
-    // Navigation tabs, breadcrumb headings, headers inside content sections
+    // Navigation tabs, headers inside content sections
     '.courses__nav',
     '.section__title',
     '.section__title-wrap',
@@ -210,7 +232,6 @@
     '.blog-post-header',
     '.course-section-header',
     '.webinar-header',
-    '.breadcrumb__content',
     // Lists, CTAs, buttons, forms, maps
     '.about__info-list-item',
     '.contact__info-wrap li',
@@ -354,6 +375,7 @@
   function initScrollReveal() {
     cleanupPrevious();
     initHeroDomino();
+    initBreadcrumbTitle();
 
     var root = document.documentElement;
     if (REDUCED_MOTION || typeof window.IntersectionObserver !== 'function') {
