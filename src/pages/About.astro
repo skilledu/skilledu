@@ -49,12 +49,90 @@ import ScrollTop from '../components/ScrollTop.astro';
   <link rel="stylesheet" href="assets/css/About-7.css?v=18">
   <link rel="stylesheet" href="assets/css/About-inline.css">
   <link rel="stylesheet" href="assets/css/About-features.css?v=5">
-  <script is:inline src="/assets/js/certificate-ceremony.js" defer></script>
   <script is:inline src="/assets/js/About-events.js" defer></script>
   <link rel="icon" type="image/x-icon" href="assets/img/favicon/skilledU_Icon.png" />
 
   <link rel="stylesheet" href="assets/css/global-header-footer.css" />
   <link rel="stylesheet" href="assets/css/course-cta.css" />
+  <style is:inline>
+    .about-story__milestone-note {
+      margin: 4px 0 0;
+      color: #5b6475;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .about-story__milestone-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      margin-top: 6px;
+      max-width: 100%;
+    }
+    .about-story__milestone-row .about-story__milestone-note {
+      margin: 0;
+      white-space: nowrap;
+    }
+    .about-story__badge.about-story__chip--badge {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      max-width: 100%;
+      margin: 0 !important;
+      padding: 5px 15px;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    @media (max-width: 575.98px) {
+      .about-story__milestone-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+      .about-story__milestone-row .about-story__milestone-note,
+      .about-story__badge.about-story__chip--badge {
+        white-space: normal;
+      }
+    }
+    .about-area .about__content .section__title {
+      margin: 0 0 22px;
+    }
+    .about-area .about__content .section__title .sub-title {
+      margin: 0 0 18px;
+    }
+    .about-area .about__content .section__title .title {
+      line-height: 1.38;
+    }
+    .about-area .about__content .desc {
+      line-height: 1.72;
+      margin: 0 0 18px;
+    }
+    .about-area .about__content .desc:last-of-type {
+      margin-bottom: 26px;
+    }
+    .about-area .about__content .about__info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .about-area .about__content .about__info-list-item {
+      margin: 0;
+    }
+    .features__area .section__title.white-title p {
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    @media (max-width: 767.98px) {
+      .features__area .section__title.white-title p {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+    }
+  </style>
   </Fragment>
 <!--Preloader-->
   <Preloader />
@@ -270,9 +348,10 @@ import ScrollTop from '../components/ScrollTop.astro';
         <div class="col-lg-6">
           <div class="about__content" id="about">
             <div class="section__title">
-              <span class="sub-title">Moments That Inspire</span>
+              <span class="sub-title">Get to Know Us</span>
               <h2 class="title">
-                Discover Vibrant Life with
+                Learn. Create. Grow.<br />
+                With
                 <span class="position-relative">
                   <svg x="0px" y="0px" preserveAspectRatio="none" viewBox="0 0 209 59" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
@@ -280,27 +359,32 @@ import ScrollTop from '../components/ScrollTop.astro';
                       d="M4.74438 7.70565C69.7006 -1.18799 136.097 -2.38304 203.934 4.1205C207.178 4.48495 209.422 7.14626 208.933 10.0534C206.793 23.6481 205.415 36.5704 204.801 48.8204C204.756 51.3291 202.246 53.5582 199.213 53.7955C136.093 59.7623 74.1922 60.5985 13.5091 56.3043C10.5653 56.0924 7.84371 53.7277 7.42158 51.0325C5.20725 38.2627 2.76333 25.6511 0.0898448 13.1978C-0.465589 10.5873 1.61173 8.1379 4.73327 7.70565"
                       fill="currentcolor" />
                   </svg>
-                  Skilled.U
+                  Technology.
                 </span>
               </h2>
             </div>
             <p class="desc">
-              Immerse yourself in a dynamic environment where innovation thrives,
-              collaboration shines, and every moment is a step toward greatness.
-              Life at Skilled.U is about making an impact, together.
+              At Skilled.U, we believe technology education should go beyond textbooks and theory. Based in Ujjain, we
+              create an engaging learning environment where aspiring developers can explore technology, strengthen their
+              foundations and turn curiosity into practical skills.
+            </p>
+            <p class="desc">
+              Our courses combine structured learning, hands-on coding, real-world projects and mentor guidance. Through
+              workshops and internship opportunities, students gain practical exposure and develop skills for the
+              evolving tech industry.
             </p>
             <ul class="about__info-list list-wrap">
               <li class="about__info-list-item">
                 <i class="flaticon-angle-right"></i>
-                <p class="content">A Culture of Innovation</p>
+                <p class="content">Learn by Doing &ndash; Hands-On Projects &amp; Coding</p>
               </li>
               <li class="about__info-list-item">
                 <i class="flaticon-angle-right"></i>
-                <p class="content">Continuous Learning</p>
+                <p class="content">Explore More &ndash; Modern Technologies &amp; Workshops</p>
               </li>
               <li class="about__info-list-item">
                 <i class="flaticon-angle-right"></i>
-                <p class="content">Future-Forward Approach</p>
+                <p class="content">Grow with Guidance &ndash; Mentorship &amp; Internships</p>
               </li>
             </ul>
             <div class="tg-button-wrap">
@@ -332,8 +416,8 @@ import ScrollTop from '../components/ScrollTop.astro';
         <span class="about-story__badge">Our Journey</span>
         <h2 id="about-story-title">Our Story &amp; History</h2>
 
-        <p class="about-story__description">From our beginnings in 2023 to the community we are building today,
-          practical learning continues to guide our journey.</p>
+        <p class="about-story__description">From our first cohort in 2023 to a growing technical community of 250+
+          learners, practical learning continues to guide every step we take.</p>
       </header>
       <div class="about-story__layout">
         <div class="about-story__row about-story__row--story">
@@ -343,40 +427,44 @@ import ScrollTop from '../components/ScrollTop.astro';
           </figure>
           <div class="about-story__copy">
             <h3>Our Story</h3>
-            <p>Skilled.U helps learners build practical, industry-relevant skills through hands-on, career-focused
-              education beyond the classroom. Skilled.U began its journey in 2023 with a vision to empower students
-              through practical, skill-based learning. We focus on bridging the gap between education and industry by
-              providing hands-on learning experiences, workshops, and career-focused opportunities. Today, we continue
-              to grow as a learning community, helping students build confidence, develop skills, and prepare for a
-              brighter future.</p>
+            <p>Skilled.U began in 2023 in Ujjain with a clear goal: to give students an alternative to passive,
+              textbook-only learning. Guided by our leadership and mentors, we built a supportive environment where
+              learners practice real tools, collaborate on live projects, and build the confidence needed to step into
+              modern tech roles. As our student community grew, our offerings expanded from core programming courses
+              into specialized tracks in AI, full-stack engineering, and mobile development—supported by workshops,
+              internship pathways, and weekly mentor-led sessions.</p>
           </div>
         </div>
         <div class="about-story__row about-story__row--history">
           <div class="about-story__copy">
             <h3>Our History</h3>
-            <p>Our journey reflects a continued commitment to practical learning, a growing student community, and
-              programs that help learners build skills for the future.</p>
+            <p>Our journey reflects steady, practical progress—growing our student community and expanding workshops,
+              certifications, and career-readiness programs each year.</p>
             <ol class="about-story__timeline" aria-label="Skilled.U milestones">
               <li class="about-story__milestone">
-                <time datetime="2018">2023</time>
+                <time datetime="2023">2023</time>
                 <h4>The Beginning</h4>
               </li>
               <li class="about-story__milestone">
-                <time datetime="2019">2024 </time>
-                <h4>25 certificate
-
-                </h4>
+                <time datetime="2024">2024</time>
                 <h4>Growing Our Community</h4>
+                <p class="about-story__milestone-note">25 Completion Certificates</p>
               </li>
               <li class="about-story__milestone">
-                <time datetime="2021">2025 </time>
-                <h4>34 certificate and 100+ webinar certificate</h4>
+                <time datetime="2025">2025</time>
                 <h4>Expanding Our Programs</h4>
+                <div class="about-story__milestone-row">
+                  <span class="about-story__milestone-note">34 Completion Certificates</span>
+                  <span class="about-story__badge about-story__chip--badge">50+ Workshop Certificates</span>
+                </div>
               </li>
               <li class="about-story__milestone">
-                <time datetime="2021">2026 </time>
-                <h4>52 certificate and 100+ webinar certificate</h4>
+                <time datetime="2026">2026</time>
                 <h4>Building a Skilled Future Together</h4>
+                <div class="about-story__milestone-row">
+                  <span class="about-story__milestone-note">50 Workshop Certificates</span>
+                  <span class="about-story__badge about-story__chip--badge">100+ Workshop Certificates</span>
+                </div>
               </li>
             </ol>
           </div>
@@ -389,468 +477,6 @@ import ScrollTop from '../components/ScrollTop.astro';
     </div>
 
   </section>
-
-
-
-  <!-- features-area -->
-  <section class="features__area">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-xl-8">
-          <div class="section__title white-title text-center mb-50">
-            <span class="sub-title">Our Purpose</span>
-            <h2 class="title">Our Mission &amp; Vision</h2>
-            <p>We help learners build practical, industry-relevant skills and turn education into meaningful career
-              opportunities.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="row justify-content-center grid-cols-4 features__cards-row">
-        <div class="col-xl-4 col-lg-5 col-md-6 col-12 d-flex">
-          <div class="features__item">
-            <div class="features__icon">
-              <img src="assets/img/icons/features_icon01.svg" alt="Our Mission" loading="lazy" decoding="async">
-            </div>
-            <div class="features__content">
-              <h4 class="title">Our Mission</h4>
-              <p>We provide affordable, in-demand technical training that prepares learners for strong careers.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-4 col-lg-5 col-md-6 col-12 d-flex">
-          <div class="features__item">
-            <div class="features__icon">
-              <img src="assets/img/icons/features_icon03.svg" alt="Our Vision" loading="lazy" decoding="async">
-            </div>
-            <div class="features__content">
-              <h4 class="title">Our Vision</h4>
-              <p>We connect education with industry-ready skills to create meaningful career opportunities.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- features-area-end -->
-
-  <!-- Header Text -->
-  <section class="pg pg-tw">
-    <div class="wrap"></div>
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <div
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue dark:text-cyan-400 text-xs font-bold mb-4 tracking-wider uppercase border border-brand-blue/20">
-        Learning Pathways
-      </div>
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-        Our Programs
-      </h1>
-      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg font-normal">
-        Learn, get inspired and grow with Skilled.U every week.
-      </p>
-    </div>
-
-    <!-- 4-Card Grid Container -->
-    <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
-
-      <!-- Card 1: Saturday Learning (SSL) -->
-      <div
-        class="program-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between card-hover-effect relative overflow-hidden group">
-        <div>
-          <!-- Top Image Banner Container -->
-          <div
-            class="relative w-full h-44 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50">
-            <img src="assets/img/ai courses/ssl.png" alt="Saturday Learning (SSL)"
-              class="w-full h-full object-cover img-zoom" data-sk-h="1" loading="lazy" decoding="async" />
-
-          </div>
-
-          <!-- Title & Description -->
-          <h2
-            class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-brand-blue transition-colors">
-            Saturday Learning <span class="text-brand-blue font-semibold text-sm">(SSL)</span>
-          </h2>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
-            Discover new technologies, useful tools and industry-relevant skills through engaging sessions every
-            Saturday.
-          </p>
-
-          <!-- Feature Bullet Highlights -->
-          <div class="space-y-2 mb-6">
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-brand-blue text-xs"></i>
-              <span>Hands-on Code Labs & Tools</span>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-brand-blue text-xs"></i>
-              <span>Live Q&amp;A with Experts</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action Button -->
-        <div>
-          <div class="tg-button-wrap">
-            <a href="ssl.html" class="btn arrow-btn" target="_blank" rel="noopener">
-              Explore SSL
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2: Monday Stories (SMS) -->
-      <div
-        class="program-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between card-hover-effect relative overflow-hidden group">
-        <div>
-          <!-- Top Image Banner Container -->
-          <div
-            class="relative w-full h-44 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50">
-            <img src="assets/img/logo/SMS.webp" alt="Monday Stories (SMS)" class="w-full h-full object-cover img-zoom"
-              loading="lazy" decoding="async" />
-
-          </div>
-
-          <!-- Title & Description -->
-          <h2
-            class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-brand-blue transition-colors">
-            Monday Stories <span class="text-brand-blue font-semibold text-sm">(SMS)</span>
-          </h2>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
-            Inspiring success stories, student achievements and learning journeys shared every Monday.
-          </p>
-
-          <!-- Feature Bullet Highlights -->
-          <div class="space-y-2 mb-6">
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-cyan-500 text-xs"></i>
-              <span>Real Student Career Roadmaps</span>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-cyan-500 text-xs"></i>
-              <span>Peer Growth &amp; Insights</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action Button -->
-        <div>
-          <div class="tg-button-wrap">
-            <a href="sms.html" class="btn arrow-btn" target="_blank" rel="noopener">
-              Explore SMS
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 3: Sunday Special (SSS) -->
-
-      <div
-        class="program-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between card-hover-effect relative overflow-hidden group">
-
-        <div>
-          <!-- Top Image Banner Container -->
-          <div
-            class="relative w-full h-44 rounded-2xl overflow-hidden mb-5 bg-white border border-slate-200/50 dark:border-slate-700/50 flex items-center justify-center p-3">
-
-            <img src="assets/img/logo/sss.jpg.webp" alt="Sunday Special (SSS)" class="w-full h-full object-contain"
-              loading="eager" decoding="async" style="image-rendering: auto;" />
-
-          </div>
-
-          <!-- Title & Description -->
-          <h2
-            class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-brand-blue transition-colors">
-            Sunday Special
-            <span class="text-brand-blue font-semibold text-sm">(SSS)</span>
-          </h2>
-
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
-            Free Sunday webinars and masterclasses on practical skills, tools and career guidance.
-          </p>
-
-          <!-- Feature Bullet Highlights -->
-          <div class="space-y-2 mb-6">
-
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-brand-orange text-xs"></i>
-              <span>Industry Mentor Webinars</span>
-            </div>
-
-            <div class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              <i class="fa-solid fa-circle-check text-brand-orange text-xs"></i>
-              <span>Resume &amp; Interview Tips</span>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Explore Button -->
-        <div>
-          <div class="tg-button-wrap">
-            <a href="sss.html" class="btn arrow-btn" target="_blank" rel="noopener">
-              Explore SSS
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-
-
-
-
-    </div>
-
-
-  </section>
-
-  <!-- blog-area -->
-  <!-- <section class="blog__post-area blog__post-area-two" aria-labelledby="workshop-cards-title">
-    <div class="container">
-      <div class="row justify-content-center">
-        <header class="about-extra-heading">
-          <span class="about-extra-eyebrow">Learning Beyond Campus</span>
-          <h2 id="workshop-cards-title">Workshops in Colleges</h2>
-          <p>Hands-on learning experiences designed to bring practical skills and fresh ideas to students.</p>
-        </header>
-      </div>
-    </div>
-    <div class="row gutter-20">
-      <div class="col-xl-3 col-md-6">
-        <div class="blog__post-item shine__animate-item">
-          <div class="blog__post-thumb">
-            <img src="assets/img/blog/blog_post01.webp" alt="Certificate ceremony" loading="lazy" decoding="async">
-            <a class="post-tag">Certificate Ceremony</a>
-          </div>
-          <div class="blog__post-content">
-            <div class="blog__post-meta">
-              <ul class="list-wrap">
-                <li><i class="flaticon-calendar"></i>Date to be added</li>
-                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
-              </ul>
-            </div>
-            <h3 class="title">Certificate Ceremony
-            </h3>
-            <p>Add a short description of the ceremony and learners being celebrated.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-3 col-md-6">
-        <div class="blog__post-item shine__animate-item">
-          <div class="blog__post-thumb">
-            <img src="assets/img/blog/blog_post02.webp" alt="College event" loading="lazy" decoding="async">
-            <a class="post-tag">College Event</a>
-          </div>
-          <div class="blog__post-content">
-            <div class="blog__post-meta">
-              <ul class="list-wrap">
-                <li><i class="flaticon-calendar"></i>Date to be added</li>
-                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
-              </ul>
-            </div>
-            <h3 class="title">College Event</h3>
-            <p>Add the college name and details of the workshop or session.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-3 col-md-6">
-        <div class="blog__post-item shine__animate-item">
-          <div class="blog__post-thumb">
-            <img src="assets/img/blog/blog_post03.webp" alt="Technical seminar" loading="lazy" decoding="async">
-            <a class="post-tag">Technical Seminar</a>
-          </div>
-          <div class="blog__post-content">
-            <div class="blog__post-meta">
-              <ul class="list-wrap">
-                <li><i class="flaticon-calendar"></i>Date to be added</li>
-                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
-              </ul>
-            </div>
-            <h3 class="title">Technical Seminar
-            </h3>
-            <p>Add the seminar topic, speaker, and a short session description.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-xl-3 col-md-6">
-        <div class="blog__post-item shine__animate-item">
-          <div class="blog__post-thumb">
-            <img src="assets/img/blog/blog_post04.webp" alt="Student activity" loading="lazy" decoding="async">
-            <a class="post-tag">Student Activity</a>
-          </div>
-          <div class="blog__post-content">
-            <div class="blog__post-meta">
-              <ul class="list-wrap">
-                <li><i class="flaticon-calendar"></i>Date to be added</li>
-                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
-              </ul>
-            </div>
-            <h3 class="title">Student Activities
-            </h3>
-            <p>Add the activity name and a short description of the students' experience.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-
-  </section> -->
-  <!-- blog-area-end -->
-
-  <!-- Event -->
-  <div class="section ceremony-gallery pt-90 pb-90 sk-inline-7 certificate-ceremony">
-
-    <div class="section__title pb-30 sk-inline-8">
-      <span class="sub-title">Glimpse Of</span>
-      <h2 class="title">
-        <span class="position-relative">
-          <svg x="0px" y="0px" preserveAspectRatio="none" viewBox="0 0 209 59" fill="none"
-            xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M4.74438 7.70565C69.7006 -1.18799 136.097 -2.38304 203.934 4.1205C207.178 4.48495 209.422 7.14626 208.933 10.0534C206.793 23.6481 205.415 36.5704 204.801 48.8204C204.756 51.3291 202.246 53.5582 199.213 53.7955C136.093 59.7623 74.1922 60.5985 13.5091 56.3043C10.5653 56.0924 7.84371 53.7277 7.42158 51.0325C5.20725 38.2627 2.76333 25.6511 0.0898448 13.1978C-0.465589 10.5873 1.61173 8.1379 4.73327 7.70565"
-              fill="currentcolor"></path>
-          </svg>
-          Skilled.U
-        </span>
-        Certificate Ceremony
-      </h2>
-    </div>
-
-    <!-- Row 1 -->
-    <div class="slider">
-      <div class="slide-track">
-        <div class="slide large"><img src="assets/img/ceremony1/DSC_7429.webp"
-            alt="Graduating students and faculty celebrating on stage" loading="lazy" decoding="async"></div>
-        <div class="slide medium"><img src="assets/img/ceremony2/DSC_7986.webp"
-            alt="Proud student receiving verified career certification credential on stage" loading="lazy"
-            decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceramony3/_DSC7763.webp"
-            alt="Group portrait of student achievers celebrating their certificate milestone with blue ribbons"
-            loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony1/DSC_7385.webp"
-            alt="Student smiling with certificate on ceremony stage" loading="lazy" decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceremony2/DSC_8188.webp"
-            alt="Featured certificate distribution ceremony highlight on main stage" loading="lazy" decoding="async">
-        </div>
-        <div class="slide medium"><img src="assets/img/ceramony3/_DSC7875.webp"
-            alt="Student Somya Maru receiving Frontend Advance certification honor on stage" loading="lazy"
-            decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceremony1/DSC_7401 - Copy.webp"
-            alt="Faculty mentor felicitating successful student batch" loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony2/DSC_8048.webp"
-            alt="Student receiving career skill certificate from faculty mentor" loading="lazy" decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceramony3/_DSC8355.webp"
-            alt="Proud group of students wearing graduation ribbons celebrating course completion" loading="lazy"
-            decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony1/DSC_7388.webp"
-            alt="Mentors presenting graduation certificate to student" loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony2/DSC_8090 - Copy.webp"
-            alt="Grand celebration honoring students receiving completion certificates" loading="lazy" decoding="async">
-        </div>
-        <div class="slide medium"><img src="assets/img/ceramony3/_DSC8295.webp"
-            alt="Student Aditya receiving graduation certificate award and memento from mentors" loading="lazy"
-            decoding="async"></div>
-      </div>
-    </div>
-
-    <!-- Row 2 -->
-    <div class="slider">
-      <div class="slide-track sk-inline-9">
-        <div class="slide large"><img src="assets/img/ceramony3/_DSC8423.webp"
-            alt="Complete graduating batch and faculty in a grand celebration group portrait marking completion of 52 certificates"
-            loading="lazy" decoding="async"></div>
-        <div class="slide medium"><img src="assets/img/ceremony1/DSC_7374.webp"
-            alt="Student receiving verified industry certificate credential on stage" loading="lazy" decoding="async">
-        </div>
-        <div class="slide large"><img src="assets/img/ceremony2/DSC_8117.webp"
-            alt="Mentors congratulating graduate on receiving course certificate" loading="lazy" decoding="async"></div>
-        <div class="slide medium"><img src="assets/img/ceramony3/_DSC7876.webp"
-            alt="Student receiving completion award and certificate honor on the main stage" loading="lazy"
-            decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceremony1/DSC_7417 - Copy.webp"
-            alt="Mentors congratulating graduate on receiving course certificate" loading="lazy" decoding="async"></div>
-        <div class="slide medium"><img src="assets/img/ceremony2/DSC_8036.webp"
-            alt="Student recognized for outstanding project capstone delivery" loading="lazy" decoding="async"></div>
-        <div class="slide large"><img src="assets/img/ceramony3/_DSC8184.webp"
-            alt="Distinguished faculty and dignitaries gathered on stage presenting ceremony award" loading="lazy"
-            decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony1/DSC_7391 - Copy.webp"
-            alt="Student celebrating verified certificate credential" loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony1/DSC_7362.webp"
-            alt="Student achiever holding certificate with mentors" loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony2/DSC_7993.webp"
-            alt="Student receiving professional career readiness credential" loading="lazy" decoding="async"></div>
-        <div class="slide medium"><img src="assets/img/ceramony3/_DSC7785.webp"
-            alt="Student demonstrating live agricultural technology web application project on smart screen during certificate ceremony"
-            loading="lazy" decoding="async"></div>
-        <div class="slide small"><img src="assets/img/ceremony2/DSC_8110.webp"
-            alt="Outstanding capstone project merit certificate presented to student achiever" loading="lazy"
-            decoding="async"></div>
-      </div>
-    </div>
-
-    <div class="certificate-ceremony__cta text-center">
-      <a href="ceremony.html" class="btn arrow-btn">
-        Explore Ceremony Gallery
-        <img src="assets/img/icons/right_arrow.svg" alt="" class="injectable" loading="lazy" decoding="async">
-      </a>
-    </div>
-  </div>
-
-
-
-
-
-
-
-  <!-- fact-area -->
-  <section class="fact__area">
-    <div class="container">
-      <header class="about-extra-heading">
-        <span class="about-extra-eyebrow">Our Impact</span>
-        <h2>Our Achievements</h2>
-        <p>A snapshot of the learners, programs and career connections built through Skilled.U.</p>
-      </header>
-      <div class="fact__inner-wrap">
-        <div class="row">
-          <div class="col-lg-3 col-sm-6">
-            <div class="fact__item">
-              <h2 class="count">
-                <span class="odometer" data-count="15"></span>+
-              </h2>
-              <p>Courses</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6">
-            <div class="fact__item">
-              <h2 class="count">
-                <span class="odometer" data-count="20"></span>+
-              </h2>
-              <p>Placed</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6">
-            <div class="fact__item">
-              <h2 class="count">
-                <span class="odometer" data-count="250"></span>+
-              </h2>
-              <p>Students</p>
-            </div>
-          </div>
-          <div class="col-lg-3 col-sm-6">
-            <div class="fact__item">
-              <h2 class="count">
-                <span class="odometer" data-count="10"></span>+
-              </h2>
-              <p>Companies</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </section>
-  <!-- fact-area-end -->
 
   <!-- Unified founders and team section -->
   <section class="leadership-showcase team-showcase" aria-label="Our Team">
@@ -952,6 +578,194 @@ import ScrollTop from '../components/ScrollTop.astro';
 
   </section>
 
+  <!-- features-area -->
+  <section class="features__area">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-8">
+          <div class="section__title white-title text-center mb-50">
+            <span class="sub-title">Our Purpose</span>
+            <h2 class="title">Bridging Education &amp; Industry</h2>
+            <p>Too many aspiring developers graduate with theoretical knowledge yet struggle when faced with real
+              codebases, modern frameworks, and technical interviews. Skilled.U exists to close that divide through
+              guided practice, project building, and direct mentorship.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center grid-cols-4 features__cards-row">
+        <div class="col-xl-4 col-lg-5 col-md-6 col-12 d-flex">
+          <div class="features__item">
+            <div class="features__icon">
+              <img src="assets/img/icons/features_icon01.svg" alt="Our Mission" loading="lazy" decoding="async">
+            </div>
+            <div class="features__content">
+              <h4 class="title">Our Mission</h4>
+              <p>To deliver affordable, mentor-led, and practical technical training across in-demand software, web,
+                mobile, and AI technologies—empowering learners through hands-on projects, workshops, and career
+                preparation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-lg-5 col-md-6 col-12 d-flex">
+          <div class="features__item">
+            <div class="features__icon">
+              <img src="assets/img/icons/features_icon03.svg" alt="Our Vision" loading="lazy" decoding="async">
+            </div>
+            <div class="features__content">
+              <h4 class="title">Our Vision</h4>
+              <p>To build a thriving learning community where every student can transform curiosity into industry-ready
+                skill—creating confident, adaptable tech talent prepared for long-term careers and meaningful
+                opportunities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- features-area-end -->
+
+  <!-- blog-area -->
+  <!-- <section class="blog__post-area blog__post-area-two" aria-labelledby="workshop-cards-title">
+    <div class="container">
+      <div class="row justify-content-center">
+        <header class="about-extra-heading">
+          <span class="about-extra-eyebrow">Learning Beyond Campus</span>
+          <h2 id="workshop-cards-title">Workshops in Colleges</h2>
+          <p>Hands-on learning experiences designed to bring practical skills and fresh ideas to students.</p>
+        </header>
+      </div>
+    </div>
+    <div class="row gutter-20">
+      <div class="col-xl-3 col-md-6">
+        <div class="blog__post-item shine__animate-item">
+          <div class="blog__post-thumb">
+            <img src="assets/img/blog/blog_post01.webp" alt="Certificate ceremony" loading="lazy" decoding="async">
+            <a class="post-tag">Certificate Ceremony</a>
+          </div>
+          <div class="blog__post-content">
+            <div class="blog__post-meta">
+              <ul class="list-wrap">
+                <li><i class="flaticon-calendar"></i>Date to be added</li>
+                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
+              </ul>
+            </div>
+            <h3 class="title">Certificate Ceremony
+            </h3>
+            <p>Add a short description of the ceremony and learners being celebrated.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="blog__post-item shine__animate-item">
+          <div class="blog__post-thumb">
+            <img src="assets/img/blog/blog_post02.webp" alt="College event" loading="lazy" decoding="async">
+            <a class="post-tag">College Event</a>
+          </div>
+          <div class="blog__post-content">
+            <div class="blog__post-meta">
+              <ul class="list-wrap">
+                <li><i class="flaticon-calendar"></i>Date to be added</li>
+                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
+              </ul>
+            </div>
+            <h3 class="title">College Event</h3>
+            <p>Add the college name and details of the workshop or session.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="blog__post-item shine__animate-item">
+          <div class="blog__post-thumb">
+            <img src="assets/img/blog/blog_post03.webp" alt="Technical seminar" loading="lazy" decoding="async">
+            <a class="post-tag">Technical Seminar</a>
+          </div>
+          <div class="blog__post-content">
+            <div class="blog__post-meta">
+              <ul class="list-wrap">
+                <li><i class="flaticon-calendar"></i>Date to be added</li>
+                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
+              </ul>
+            </div>
+            <h3 class="title">Technical Seminar
+            </h3>
+            <p>Add the seminar topic, speaker, and a short session description.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="blog__post-item shine__animate-item">
+          <div class="blog__post-thumb">
+            <img src="assets/img/blog/blog_post04.webp" alt="Student activity" loading="lazy" decoding="async">
+            <a class="post-tag">Student Activity</a>
+          </div>
+          <div class="blog__post-content">
+            <div class="blog__post-meta">
+              <ul class="list-wrap">
+                <li><i class="flaticon-calendar"></i>Date to be added</li>
+                <li><i class="flaticon-user-1"></i>College: College name to be added</li>
+              </ul>
+            </div>
+            <h3 class="title">Student Activities
+            </h3>
+            <p>Add the activity name and a short description of the students' experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  </section> -->
+  <!-- blog-area-end -->
+
+  <!-- fact-area -->
+  <section class="fact__area">
+    <div class="container">
+      <header class="about-extra-heading">
+        <span class="about-extra-eyebrow">Our Impact</span>
+        <h2>Our Achievements</h2>
+        <p>A snapshot of the learners, programs and career connections built through Skilled.U.</p>
+      </header>
+      <div class="fact__inner-wrap">
+        <div class="row">
+          <div class="col-lg-3 col-sm-6">
+            <div class="fact__item">
+              <h2 class="count">
+                <span class="odometer" data-count="15"></span>+
+              </h2>
+              <p>Courses</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="fact__item">
+              <h2 class="count">
+                <span class="odometer" data-count="20"></span>+
+              </h2>
+              <p>Placed</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="fact__item">
+              <h2 class="count">
+                <span class="odometer" data-count="250"></span>+
+              </h2>
+              <p>Students</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="fact__item">
+              <h2 class="count">
+                <span class="odometer" data-count="10"></span>+
+              </h2>
+              <p>Companies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <!-- fact-area-end -->
 
   <!-- Demo Class CTA Section -->
   <section class="find-courses">
