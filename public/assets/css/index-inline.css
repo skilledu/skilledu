@@ -1,1 +1,573 @@
-.sk-inline-1.sk-inline-1.sk-inline-1{margin-left:20px}.sk-inline-2.sk-inline-2.sk-inline-2{margin-right:20px}.sk-inline-3.sk-inline-3.sk-inline-3{margin-bottom:-15px}.sk-inline-4.sk-inline-4.sk-inline-4{margin-left:20px}.sk-inline-5.sk-inline-5.sk-inline-5{margin-right:20px}.sk-inline-6.sk-inline-6.sk-inline-6{margin-left:-55px}.sk-inline-7.sk-inline-7.sk-inline-7{max-width:100%;height:auto}.sk-inline-8.sk-inline-8.sk-inline-8{width:50px;height:50px;object-fit:contain}.sk-inline-9.sk-inline-9.sk-inline-9{width:50px;height:50px;object-fit:contain}.sk-inline-10.sk-inline-10.sk-inline-10{width:50px;height:50px;object-fit:contain}.sk-inline-11.sk-inline-11.sk-inline-11{width:50px;height:50px;object-fit:contain}.sk-inline-12.sk-inline-12.sk-inline-12{border-radius:200px!important}.sk-inline-13.sk-inline-13.sk-inline-13{color:var(--tg-primary);padding:0}.sk-inline-14.sk-inline-14.sk-inline-14{color:var(--tg-primary);padding:0}.sk-inline-15.sk-inline-15.sk-inline-15{margin-top:35px}.sk-inline-16.sk-inline-16.sk-inline-16{background-image:url('../img/banner/skilleduteam.webp')}.sk-inline-17.sk-inline-17.sk-inline-17{margin-bottom:70px}.sk-inline-18.sk-inline-18.sk-inline-18{margin-left:5px;margin-top:15px;font-size:18px;line-height:1.45}.sk-inline-19.sk-inline-19.sk-inline-19{margin-left:5px;margin-top:15px;font-size:18px;line-height:1.45}.sk-inline-20.sk-inline-20.sk-inline-20{margin-left:5px;margin-top:15px;font-size:18px;line-height:1.45}.sk-inline-21.sk-inline-21.sk-inline-21{padding-bottom:0}.sk-inline-22.sk-inline-22.sk-inline-22{margin-top:-60px}.sk-inline-23.sk-inline-23.sk-inline-23{padding-bottom:100px}.sk-inline-24.sk-inline-24.sk-inline-24{margin-bottom:60px}.sk-inline-25.sk-inline-25.sk-inline-25{padding:130px 0 120px}.sk-inline-26.sk-inline-26.sk-inline-26{color:#fff}.sk-inline-27.sk-inline-27.sk-inline-27{height:120px}
+.sk-inline-1.sk-inline-1.sk-inline-1 {
+  margin-left: 20px
+}
+
+.sk-inline-2.sk-inline-2.sk-inline-2 {
+  margin-right: 20px
+}
+
+.sk-inline-3.sk-inline-3.sk-inline-3 {
+  margin-bottom: -15px
+}
+
+.sk-inline-4.sk-inline-4.sk-inline-4 {
+  margin-left: 20px
+}
+
+.sk-inline-5.sk-inline-5.sk-inline-5 {
+  margin-right: 20px
+}
+
+.sk-inline-6.sk-inline-6.sk-inline-6 {
+  margin-left: -55px
+}
+
+.sk-inline-7.sk-inline-7.sk-inline-7 {
+  max-width: 100%;
+  height: auto
+}
+
+.sk-inline-8.sk-inline-8.sk-inline-8 {
+  width: 50px;
+  height: 50px;
+  object-fit: contain
+}
+
+.sk-inline-9.sk-inline-9.sk-inline-9 {
+  width: 50px;
+  height: 50px;
+  object-fit: contain
+}
+
+.sk-inline-10.sk-inline-10.sk-inline-10 {
+  width: 50px;
+  height: 50px;
+  object-fit: contain
+}
+
+.sk-inline-11.sk-inline-11.sk-inline-11 {
+  width: 50px;
+  height: 50px;
+  object-fit: contain
+}
+
+.sk-inline-12.sk-inline-12.sk-inline-12 {
+  border-radius: 200px !important
+}
+
+.sk-inline-13.sk-inline-13.sk-inline-13 {
+  color: var(--tg-primary);
+  padding: 0
+}
+
+.sk-inline-14.sk-inline-14.sk-inline-14 {
+  color: var(--tg-primary);
+  padding: 0
+}
+
+.sk-inline-15.sk-inline-15.sk-inline-15 {
+  margin-top: 35px
+}
+
+.sk-inline-16.sk-inline-16.sk-inline-16 {
+  background-image: url('../img/banner/skilleduteam.webp')
+}
+
+.sk-inline-17.sk-inline-17.sk-inline-17 {
+  margin-bottom: 70px
+}
+
+.sk-inline-18.sk-inline-18.sk-inline-18 {
+  margin-left: 5px;
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.45
+}
+
+.sk-inline-19.sk-inline-19.sk-inline-19 {
+  margin-left: 5px;
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.45
+}
+
+.sk-inline-20.sk-inline-20.sk-inline-20 {
+  margin-left: 5px;
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.45
+}
+
+.sk-inline-21.sk-inline-21.sk-inline-21 {
+  padding-bottom: 0
+}
+
+.sk-inline-22.sk-inline-22.sk-inline-22 {
+  margin-top: -60px
+}
+
+.sk-inline-23.sk-inline-23.sk-inline-23 {
+  padding-bottom: 100px
+}
+
+.sk-inline-24.sk-inline-24.sk-inline-24 {
+  margin-bottom: 60px
+}
+
+.sk-inline-25.sk-inline-25.sk-inline-25 {
+  padding: 130px 0 120px
+}
+
+.sk-inline-26.sk-inline-26.sk-inline-26 {
+  color: #fff
+}
+
+.sk-inline-27.sk-inline-27.sk-inline-27 {
+  height: 120px
+}
+
+/* Hero low-opacity spotlight architectural grid */
+.hero-banner-custom {
+  position: relative;
+  overflow: hidden
+}
+
+.hero-banner-custom .container {
+  position: relative;
+  z-index: 2
+}
+
+.hero-spotlight-grid-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden
+}
+
+.hero-grid-base,
+.hero-grid-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 36px 36px;
+  background-position: 0 0
+}
+
+.hero-grid-base {
+  background-image: linear-gradient(to right, rgba(37, 99, 235, .045) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, .045) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, transparent 94%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 35%, transparent 94%);
+  animation: heroSpotlightGridDrift 24s linear infinite
+}
+
+.hero-grid-spotlight {
+  background-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(37, 99, 235, .04) 0%, transparent 75%), linear-gradient(to right, rgba(37, 99, 235, .13) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, .13) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, .35) 45%, transparent 75%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  will-change: opacity;
+  animation: heroSpotlightGridDrift3 24s linear infinite
+}
+
+.hero-spotlight-grid-wrap.is-pointer-active .hero-grid-spotlight {
+  opacity: 1
+}
+
+@keyframes heroSpotlightGridDrift {
+  0% {
+    background-position: 0 0
+  }
+
+  100% {
+    background-position: 36px 36px
+  }
+}
+
+@keyframes heroSpotlightGridDrift3 {
+  0% {
+    background-position: 0 0, 0 0, 0 0
+  }
+
+  100% {
+    background-position: 0 0, 36px 36px, 36px 36px
+  }
+}
+
+@media (pointer:coarse) {
+  .hero-grid-base {
+    animation: none !important
+  }
+
+  .hero-grid-spotlight {
+    display: none !important
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .hero-grid-base,
+  .hero-grid-spotlight {
+    animation: none !important
+  }
+
+  .hero-grid-spotlight {
+    display: none !important
+  }
+}
+
+/* Hero cutout person responsive prominence & centering (< 1200px only; desktop >= 1200px unchanged) */
+@media (max-width:1199.98px) {
+  .hero-banner-custom .hero__visual-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden
+  }
+
+  .hero-banner-custom .hero-person-img {
+    width: 132% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: 460px !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    margin: 0 0 0 -28% !important;
+    display: block !important
+  }
+}
+
+@media (max-width:991.98px) {
+  .hero-banner-custom .hero__visual-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center
+  }
+
+  .hero-banner-custom .hero-person-img {
+    width: 128% !important;
+    max-width: 680px !important;
+    height: auto !important;
+    max-height: 440px !important;
+    margin: 0 0 0 -26% !important
+  }
+}
+
+@media (max-width:767.98px) {
+  .hero-banner-custom .hero-person-img {
+    width: 142% !important;
+    max-width: 600px !important;
+    height: auto !important;
+    max-height: 390px !important;
+    margin: 0 0 0 -38% !important
+  }
+}
+
+@media (max-width:575.98px) {
+  .hero-banner-custom .hero-person-img {
+    width: 148% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: 350px !important;
+    margin: 0 0 0 -46% !important
+  }
+}
+
+/* Decorative hero floating cards: remove hover/interactive effects while preserving float & entrance */
+.hero-banner-custom .hero-floating-cards .hero-card.card-learn,
+.hero-banner-custom .hero-floating-cards .hero-card.card-build,
+.hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+  pointer-events: none !important;
+  cursor: default !important;
+  user-select: none;
+}
+
+/* Custom subtle blue cursor-following dot */
+.su-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.45), 0 0 10px rgba(59, 130, 246, 0.22);
+  pointer-events: none;
+  z-index: 99990;
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.su-cursor-dot.is-visible {
+  opacity: 0.9;
+}
+
+@media (pointer: coarse),
+(hover: none) {
+  .su-cursor-dot {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* Hero bottom-right layered blue waves behind person */
+.hero-banner-custom .hero-person-img {
+  position: relative;
+  z-index: 2
+}
+
+.hero-banner-custom .hero-right-waves {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  max-width: 450px;
+  height: 66%;
+  max-height: 300px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-bottom-right-radius: 16px
+}
+
+.hero-banner-custom .hero-right-waves svg {
+  display: block;
+  width: 100%;
+  height: 100%
+}
+
+.hero-banner-custom .hero-right-waves .wave-layer-1 {
+  filter: drop-shadow(-6px -6px 14px rgba(8, 42, 94, .22))
+}
+
+.hero-banner-custom .hero-right-waves .wave-layer-2 {
+  filter: drop-shadow(-4px -4px 10px rgba(11, 102, 195, .2))
+}
+
+.hero-banner-custom .hero-right-waves .wave-layer-3 {
+  filter: drop-shadow(-3px -3px 8px rgba(37, 99, 235, .16))
+}
+
+@media (max-width:991.98px) {
+  .hero-banner-custom .hero-right-waves {
+    width: 62%;
+    max-width: 360px;
+    height: 54%;
+    max-height: 230px;
+    bottom: 68px
+  }
+}
+
+@media (max-width:575.98px) {
+  .hero-banner-custom .hero-right-waves {
+    width: 76%;
+    max-width: 270px;
+    height: 46%;
+    max-height: 190px;
+    bottom: 118px
+  }
+}
+
+/* Decorative hero floating cards: remove hover/interactive effects while preserving float & entrance */
+.hero-banner-custom .hero-floating-cards .hero-card.card-learn,
+.hero-banner-custom .hero-floating-cards .hero-card.card-build,
+.hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+  pointer-events: none !important;
+  cursor: default !important;
+  user-select: none;
+}
+
+/* Custom subtle blue cursor-following dot */
+.su-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.45), 0 0 10px rgba(59, 130, 246, 0.22);
+  pointer-events: none;
+  z-index: 99990;
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.su-cursor-dot.is-visible {
+  opacity: 0.9;
+}
+
+@media (pointer: coarse),
+(hover: none) {
+  .su-cursor-dot {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* === HERO SECTION FONT, SIZE & SPACING === */
+
+/* 1. Outer hero spacing & vertical centering between left content and right visual */
+.banner-area.hero-banner-custom {
+  padding-top: 30px !important;
+  padding-bottom: 56px !important;
+  min-height: auto;
+}
+
+.hero-banner-custom .hero-banner-row {
+  align-items: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.hero-banner-custom .hero-left-content {
+  transform: none !important;
+  padding-right: 28px;
+}
+
+/* 2. Heading (Master Skills at Skilled.U...) */
+.hero-banner-custom .hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 700;
+  line-height: 1.34 !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px !important;
+}
+
+/* 3. Description (Skilled.U opens doors...) */
+.hero-banner-custom .hero-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.72;
+  max-width: 530px;
+  margin-bottom: 32px !important;
+}
+
+/* 4. CTA Button (See Our Courses) */
+.hero-banner-custom .hero-cta-wrap .btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 28px;
+}
+
+/* 5. Laptop & Tablet spacing adjustments */
+@media (max-width: 1199.98px) {
+  .banner-area.hero-banner-custom {
+    padding-top: 44px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .hero-banner-custom .hero-left-content {
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .banner-area.hero-banner-custom {
+    padding-top: 42px !important;
+    padding-bottom: 52px !important;
+  }
+
+  .hero-banner-custom .hero-left-content {
+    padding-right: 0;
+    margin-bottom: 32px;
+  }
+
+  .hero-banner-custom .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 6. Mobile spacing adjustments */
+@media (max-width: 767px) {
+  .banner-area.hero-banner-custom {
+    padding-top: 38px !important;
+    padding-bottom: 48px !important;
+  }
+
+  .hero-banner-custom .hero-title {
+    line-height: 1.38 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .hero-banner-custom .hero-desc {
+    line-height: 1.68;
+    margin-bottom: 24px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-banner-custom .hero-title-line2 {
+    white-space: normal !important;
+  }
+}
+
+/* Floating hero cards: single vertically stacked, centered, equal-width group below 768px */
+@media (max-width: 767.98px) {
+  .hero-banner-custom .hero-floating-cards {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: min(290px, 100%) !important;
+    margin: 20px auto 0 !important;
+    padding: 0 !important;
+  }
+
+  .hero-banner-custom .hero-floating-cards .hero-card {
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 18px 10px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+    animation: floatCard 4.5s ease-in-out infinite alternate !important;
+  }
+
+  .hero-banner-custom .hero-floating-cards .hero-card.card-learn {
+    animation-delay: 0s !important;
+  }
+
+  .hero-banner-custom .hero-floating-cards .hero-card.card-build {
+    animation-delay: 1.4s !important;
+  }
+
+  .hero-banner-custom .hero-floating-cards .hero-card.card-grow {
+    animation-delay: 2.8s !important;
+  }
+}

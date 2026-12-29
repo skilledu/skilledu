@@ -273,6 +273,10 @@ import ScrollTop from '../components/ScrollTop.astro';
     <section class="banner-area hero-banner-custom">
       <!-- Background subtle organic curve decoration -->
       <div class="hero-bg-accent" aria-hidden="true"></div>
+      <div class="hero-spotlight-grid-wrap" aria-hidden="true">
+        <div class="hero-grid-base"></div>
+        <div class="hero-grid-spotlight"></div>
+      </div>
 
       <div class="container custom-container">
         <div class="row align-items-center justify-content-between hero-banner-row">
@@ -4626,4 +4630,158 @@ app.<span class="c-fn">get</span>(<span class="c-str">'/'</span>, (req, res) <sp
   <script is:inline src="/assets/js/jquery.lettering.min.js" defer></script>
   <script is:inline src="/assets/js/jquery.circleType.js" defer></script>
   <script is:inline src="/assets/js/main.js" defer></script>
+  <script is:inline>
+  (function () {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    var hero = document.querySelector('.hero-banner-custom');
+    if (!hero) return;
+    var wrap = hero.querySelector('.hero-spotlight-grid-wrap');
+    if (!wrap) return;
+
+    var lerp = 0.08;
+    var active = false;
+    var rafId = null;
+    var targetX = 0, targetY = 0;
+    var curX = 0, curY = 0;
+    var rect = null;
+
+    function tick() {
+      curX += (targetX - curX) * lerp;
+      curY += (targetY - curY) * lerp;
+
+      wrap.style.setProperty('--spot-x', curX.toFixed(1) + 'px');
+      wrap.style.setProperty('--spot-y', curY.toFixed(1) + 'px');
+
+      var settled =
+        Math.abs(targetX - curX) < 0.4 &&
+        Math.abs(targetY - curY) < 0.4;
+
+      if (!active && settled) {
+        rafId = null;
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function ensureLoop() {
+      if (rafId == null) rafId = window.requestAnimationFrame(tick);
+    }
+
+    hero.addEventListener('pointerenter', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      rect = hero.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+      if (!active) { curX = targetX; curY = targetY; }
+      active = true;
+      wrap.classList.add('is-pointer-active');
+      ensureLoop();
+    });
+
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      rect = rect || hero.getBoundingClientRect();
+      targetX = e.clientX - rect.left;
+      targetY = e.clientY - rect.top;
+      if (!active) {
+        active = true;
+        wrap.classList.add('is-pointer-active');
+      }
+      ensureLoop();
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', function () {
+      active = false;
+      rect = null;
+      wrap.classList.remove('is-pointer-active');
+      ensureLoop();
+    });
+
+    window.addEventListener('resize', function () { rect = null; }, { passive: true });
+  })();
+  </script>
+  <span class="su-cursor-dot" aria-hidden="true"></span>
+  <script is:inline>
+  (function () {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    if (typeof window.__skCursorDotCleanup === 'function') {
+      window.__skCursorDotCleanup();
+    }
+
+    var dot = document.querySelector('.su-cursor-dot');
+    if (!dot) return;
+
+    var lerp = 0.22;
+    var active = false;
+    var rafId = null;
+    var targetX = 0, targetY = 0;
+    var curX = 0, curY = 0;
+
+    function tick() {
+      curX += (targetX - curX) * lerp;
+      curY += (targetY - curY) * lerp;
+      dot.style.transform = 'translate3d(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px, 0)';
+
+      if (Math.abs(targetX - curX) < 0.25 && Math.abs(targetY - curY) < 0.25) {
+        rafId = null;
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function ensureLoop() {
+      if (rafId == null) rafId = window.requestAnimationFrame(tick);
+    }
+
+    function onPointerMove(e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!active) {
+        curX = targetX;
+        curY = targetY;
+        active = true;
+        dot.classList.add('is-visible');
+      }
+      ensureLoop();
+    }
+
+    function onMouseLeave() {
+      active = false;
+      dot.classList.remove('is-visible');
+    }
+
+    function onBlur() {
+      active = false;
+      dot.classList.remove('is-visible');
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', onMouseLeave);
+    window.addEventListener('blur', onBlur);
+
+    function cleanup() {
+      if (rafId != null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('mouseleave', onMouseLeave);
+      window.removeEventListener('blur', onBlur);
+      window.removeEventListener('pagehide', cleanup);
+      document.removeEventListener('astro:before-swap', cleanup);
+      window.__skCursorDotCleanup = null;
+    }
+
+    window.addEventListener('pagehide', cleanup, { once: true });
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    window.__skCursorDotCleanup = cleanup;
+  })();
+  </script>
 </BaseLayout>
