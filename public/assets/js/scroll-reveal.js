@@ -127,6 +127,8 @@
     if (el.closest(MARQUEE_SELECTOR)) return true;
     // Allow static CSS-grid course lists (.sk-course-list) even though they reuse .swiper-wrapper markup
     if (el.closest('.sk-course-list')) return false;
+    // Allow inner course & testimonial cards inside Swiper slides (never .swiper-slide itself)
+    if (el.matches('.courses__item, .testimonial__item')) return false;
     return !!el.closest('.swiper-wrapper, .swiper-slide');
   }
 
@@ -206,8 +208,13 @@
     '.webinar-card',
     '.choose__item-four',
     '.work__item',
+    '.work__list-box',
+    '.work_images',
     '.instructor__item',
     '.find-courses__item',
+    '.fact__item-two',
+    '.QR_parent_my',
+    '.feedback-points li',
     // Career page complete card & box components
     '.pillar-card',
     '.stand-out-pill-card',
@@ -264,13 +271,17 @@
       var el = raw[i];
       if (isExcluded(el)) continue;
       if (isInsideMovingTrack(el)) continue;
-      if (el.querySelector && el.querySelector('.odometer') && !el.classList.contains('fact__item')) {
+      if (el.querySelector && el.querySelector('.odometer') && !el.classList.contains('fact__item') && !el.classList.contains('fact__item-two')) {
         continue;
       }
       var r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-      if (el.tagName === 'IMG' && r.width < 36 && r.height < 36) continue;
-      if (r.height < 14 || r.width < 28) continue;
+      if (el.tagName === 'IMG') {
+        if (el.complete && (r.width === 0 || r.height === 0)) continue;
+        if (el.complete && r.width < 36 && r.height < 36) continue;
+      } else {
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.height < 14 || r.width < 28) continue;
+      }
       candidateSet.add(el);
     }
 

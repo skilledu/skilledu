@@ -614,3 +614,29 @@
     animation-delay: 2.8s !important;
   }
 }
+
+/* Spacing between stacked image and "Get More About Us" badge in choose-area-four */
+@media (max-width: 991.98px) {
+  .choose__area-four .choose__content-four {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .choose__area-four .choose__content-four {
+    margin-top: 24px;
+  }
+}
+
+/* Spacing between stacked image and "Get More About Us" badge in choose-area-four */
+@media (max-width: 991.98px) {
+  .choose__area-four .choose__content-four {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .choose__area-four .choose__content-four {
+    margin-top: 24px;
+  }
+}
