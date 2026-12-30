@@ -137,6 +137,7 @@ html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-mug-caption {
 
 /* Responsive hero animation distances for tablet & mobile (desktop >= 992px untouched) */
 @media (max-width: 991.98px) {
+
   html.hero-domino-init:not(.hero-domino-ready) .domino-word,
   html.hero-domino-init:not(.hero-domino-ready) .domino-sub,
   html.hero-domino-init:not(.hero-domino-ready) .domino-cta {
@@ -172,6 +173,7 @@ html.hero-domino-init.hero-domino-ready .hero-banner-custom .hero-mug-caption {
 }
 
 @media (max-width: 575.98px) {
+
   html.hero-domino-init:not(.hero-domino-ready) .domino-word,
   html.hero-domino-init:not(.hero-domino-ready) .domino-sub,
   html.hero-domino-init:not(.hero-domino-ready) .domino-cta {
@@ -220,16 +222,18 @@ html.bc-title-init.bc-title-ready .breadcrumb__area .breadcrumb__content .title 
    ========================================================================== */
 html.sr-ready body .sr-reveal.sr-reveal {
   opacity: 0 !important;
-  transform: perspective(1000px) rotateX(14deg) translateY(24px) scale(0.98) !important;
+  transform: perspective(800px) rotateX(34deg) translateY(28px) scale(0.96) !important;
   transform-origin: center bottom !important;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   transition-property: transform, opacity !important;
-  transition-duration: 1000ms, 1000ms !important;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition-duration: 1000ms, 550ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-out !important;
 }
 
 html.sr-ready body .sr-reveal.sr-reveal.is-visible {
   opacity: 1 !important;
-  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1) !important;
+  transform: perspective(800px) rotateX(0deg) translateY(0) scale(1) !important;
 }
 
 /* Instant state sync helper (used when resetting off-screen below viewport while scrolling UP) */
