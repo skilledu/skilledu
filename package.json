@@ -1,5 +1,9 @@
 {
+  "scripts": {
+    "dev": "php -S localhost:4321"
+  },
   "dependencies": {
-    "@twemoji/api": "^17.0.3"
+    "@twemoji/api": "^17.0.3",
+    "astro": "^7.5.5"
   }
 }
