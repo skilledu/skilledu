@@ -95,16 +95,60 @@ import ScrollTop from '../components/ScrollTop.astro';
       box-shadow: 0 20px 54px rgba(22, 20, 57, 0.18), 0 4px 14px rgba(22, 20, 57, 0.08);
     }
 
-    /* Accessible contrast for lightbox controls, caption & counter on light glass overlay */
+    /* Accessible, modern Skilled.U lightbox controls on light glass overlay */
     html.ceremony-page .mfp-image-holder .mfp-close,
     html.ceremony-page .mfp-iframe-holder .mfp-close {
-      color: #161439;
-      opacity: 0.82;
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      left: auto;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(11, 102, 195, 0.22);
+      background-color: rgba(255, 255, 255, 0.94);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161439' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 20px 20px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(22, 20, 57, 0.12), 0 2px 6px rgba(11, 102, 195, 0.08);
+      font-size: 0;
+      line-height: 0;
+      color: transparent;
+      opacity: 1;
+      cursor: pointer;
+      transition: background-color 0.22s ease, background-image 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
 
-    html.ceremony-page .mfp-image-holder .mfp-close:hover {
-      color: #0b66c3;
+    html.ceremony-page .mfp-image-holder .mfp-close:hover,
+    html.ceremony-page .mfp-iframe-holder .mfp-close:hover {
+      background-color: #0b66c3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+      border-color: #0b66c3;
+      box-shadow: 0 8px 22px rgba(11, 102, 195, 0.28);
+      transform: scale(1.06);
       opacity: 1;
+    }
+
+    html.ceremony-page .mfp-image-holder .mfp-close:focus-visible,
+    html.ceremony-page .mfp-iframe-holder .mfp-close:focus-visible {
+      outline: 0;
+      border-color: #0b66c3;
+      box-shadow: 0 0 0 3px rgba(11, 102, 195, 0.28), 0 6px 20px rgba(22, 20, 57, 0.12);
+    }
+
+    html.ceremony-page .mfp-image-holder .mfp-close:active,
+    html.ceremony-page .mfp-iframe-holder .mfp-close:active {
+      top: 22px;
+      transform: scale(0.95);
     }
 
     html.ceremony-page .mfp-title {
@@ -116,29 +160,76 @@ import ScrollTop from '../components/ScrollTop.astro';
       color: #6D6C80;
     }
 
-    html.ceremony-page .mfp-arrow {
-      opacity: 0.78;
+    /* Modern circular Previous & Next arrow buttons matching Skilled.U palette */
+    html.ceremony-page button.mfp-arrow {
+      position: fixed;
+      top: 50%;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(11, 102, 195, 0.22);
+      background-color: rgba(255, 255, 255, 0.94);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 22px 22px;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(22, 20, 57, 0.12), 0 2px 6px rgba(11, 102, 195, 0.08);
+      transform: translateY(-50%);
+      opacity: 1;
+      cursor: pointer;
+      transition: background-color 0.22s ease, background-image 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
 
-    html.ceremony-page .mfp-arrow:hover,
-    html.ceremony-page .mfp-arrow:focus {
+    html.ceremony-page button.mfp-arrow::before,
+    html.ceremony-page button.mfp-arrow::after {
+      content: none;
+      display: none;
+    }
+
+    html.ceremony-page button.mfp-arrow-left {
+      left: 24px;
+      right: auto;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b66c3' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+    }
+
+    html.ceremony-page button.mfp-arrow-right {
+      right: 24px;
+      left: auto;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b66c3' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    }
+
+    html.ceremony-page button.mfp-arrow:hover {
+      background-color: #0b66c3;
+      border-color: #0b66c3;
+      box-shadow: 0 10px 24px rgba(11, 102, 195, 0.28);
+      transform: translateY(-50%) scale(1.06);
       opacity: 1;
     }
 
-    html.ceremony-page .mfp-arrow-left::after {
-      border-right-color: #0b66c3;
+    html.ceremony-page button.mfp-arrow-left:hover {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
     }
 
-    html.ceremony-page .mfp-arrow-left::before {
-      border-right-color: rgba(255, 255, 255, 0.92);
+    html.ceremony-page button.mfp-arrow-right:hover {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
     }
 
-    html.ceremony-page .mfp-arrow-right::after {
-      border-left-color: #0b66c3;
+    html.ceremony-page button.mfp-arrow:focus-visible {
+      outline: 0;
+      border-color: #0b66c3;
+      box-shadow: 0 0 0 3px rgba(11, 102, 195, 0.28), 0 6px 20px rgba(22, 20, 57, 0.12);
     }
 
-    html.ceremony-page .mfp-arrow-right::before {
-      border-left-color: rgba(255, 255, 255, 0.92);
+    html.ceremony-page button.mfp-arrow:active {
+      margin: 0;
+      transform: translateY(-50%) scale(0.95);
     }
 
     html.ceremony-page .mfp-preloader,
@@ -146,22 +237,117 @@ import ScrollTop from '../components/ScrollTop.astro';
       color: #161439;
     }
 
+    @media (max-width: 900px) {
+      html.ceremony-page button.mfp-arrow {
+        width: 44px;
+        height: 44px;
+        background-size: 20px 20px;
+        transform: translateY(-50%);
+      }
+
+      html.ceremony-page button.mfp-arrow:hover {
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      html.ceremony-page button.mfp-arrow:active {
+        transform: translateY(-50%) scale(0.95);
+      }
+
+      html.ceremony-page button.mfp-arrow-left {
+        left: 14px;
+      }
+
+      html.ceremony-page button.mfp-arrow-right {
+        right: 14px;
+      }
+
+      html.ceremony-page .mfp-image-holder .mfp-close,
+      html.ceremony-page .mfp-iframe-holder .mfp-close {
+        top: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+        background-size: 19px 19px;
+      }
+
+      html.ceremony-page .mfp-image-holder .mfp-close:active,
+      html.ceremony-page .mfp-iframe-holder .mfp-close:active {
+        top: 16px;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      html.ceremony-page button.mfp-arrow {
+        width: 40px;
+        height: 40px;
+        background-size: 18px 18px;
+      }
+
+      html.ceremony-page button.mfp-arrow-left {
+        left: 10px;
+      }
+
+      html.ceremony-page button.mfp-arrow-right {
+        right: 10px;
+      }
+
+      html.ceremony-page .mfp-image-holder .mfp-close,
+      html.ceremony-page .mfp-iframe-holder .mfp-close {
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+        background-size: 18px 18px;
+      }
+
+      html.ceremony-page .mfp-image-holder .mfp-close:active,
+      html.ceremony-page .mfp-iframe-holder .mfp-close:active {
+        top: 14px;
+      }
+    }
+
     @media screen and (max-width: 800px) and (orientation: landscape),
     screen and (max-height: 300px) {
 
-      html.ceremony-page .mfp-img-mobile .mfp-bottom-bar,
-      html.ceremony-page .mfp-img-mobile .mfp-close {
+      html.ceremony-page .mfp-img-mobile .mfp-bottom-bar {
         background: rgba(247, 247, 249, 0.92);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
       }
 
       html.ceremony-page .mfp-img-mobile .mfp-close {
-        color: #161439;
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid rgba(11, 102, 195, 0.22);
       }
 
       html.ceremony-page .mfp-img-mobile .mfp-figure small {
         color: #6D6C80;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.ceremony-page .mfp-image-holder .mfp-close,
+      html.ceremony-page .mfp-iframe-holder .mfp-close,
+      html.ceremony-page button.mfp-arrow {
+        transition: none;
+      }
+
+      html.ceremony-page .mfp-image-holder .mfp-close:hover,
+      html.ceremony-page .mfp-iframe-holder .mfp-close:hover,
+      html.ceremony-page .mfp-image-holder .mfp-close:active,
+      html.ceremony-page .mfp-iframe-holder .mfp-close:active {
+        transform: none;
+      }
+
+      html.ceremony-page button.mfp-arrow:hover,
+      html.ceremony-page button.mfp-arrow:active {
+        transform: translateY(-50%);
       }
     }
 
