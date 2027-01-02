@@ -1,0 +1,1 @@
+window.onload=function(){Swal.fire({toast:!0,icon:"error",title:"File Upload Failed",text:"There was an issue uploading your file. Please try again.",position:"top-end",showConfirmButton:!1,timer:1500,timerProgressBar:!0}).then(function(){window.location.href="certificate-form.php"})};

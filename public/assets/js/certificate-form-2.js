@@ -1,0 +1,1 @@
+window.onload=function(){Swal.fire({toast:!0,icon:"error",title:"No File Uploaded",text:"Please upload a certificate file.",position:"top-end",showConfirmButton:!1,timer:1500,timerProgressBar:!0}).then(function(){window.location.href="certificate-form.php"})};
