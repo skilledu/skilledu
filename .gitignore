@@ -6,6 +6,7 @@ dist/
 
 # Astro generated types & cache
 .astro/
+.vite/
 
 # Environment variables & secrets
 .env
